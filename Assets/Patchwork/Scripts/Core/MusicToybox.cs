@@ -4,8 +4,8 @@ namespace Patchwork
 {
     public enum MusicTrack { Skiff, Toybox, Pod, Museum }
 
-    // Toybox Town's own soundtrack: a sweeping orchestral adventure theme (see the notes on
-    // ComposeToybox). It's built in layers that match the town band:
+    // Toybox Town's own soundtrack: "The Patchwork Crown", a grand overture and a medieval
+    // dance with a storybook sparkle (see the notes on ComposeToybox). It's built in layers that match the town band:
     //   Bed     - always on (the drummer's the only one whose instrument still works)
     //   Lute    - on once the lute's string is found
     //   Trumpet - on once the trumpet's valves are oiled
@@ -14,7 +14,8 @@ namespace Patchwork
     {
         enum ToyStem { Bed, Lute, Trumpet, Pipe }
         const int ToyStemCount = 4;
-        public const float ToyBpm = 132f;
+        // Dotted crotchets a minute (the piece is in 6/8): the beat the town's toys bob to.
+        public const float ToyBpm = 76f;
 
         static AudioClip[] toyStems;
         AudioSource[] toySources;
@@ -100,62 +101,122 @@ namespace Patchwork
 
         // ------------------------------------------------------------------ Composition
         //
-        // A sweeping orchestral adventure theme in D major, 4/4 at 132 BPM, 40 bars:
-        //   Intro (1-4)    harp and celesta twinkling, strings swelling, a timpani roll in
-        //   A     (5-12)   the main tune: big upward leaps and long held notes over a
-        //                  falling bass line
-        //   A'    (13-20)  again, lifting through two borrowed chords (Bb, C) into...
-        //   B     (21-28)  the big soaring section: the tune an octave up, horns singing
-        //                  underneath, timpani on every bar
-        //   C     (29-36)  a quiet, starry interlude: celesta, harp and low flute, no drums
-        //   Coda  (37-40)  the head of the tune once more, grandly, and round again
-        // The bed (always playing) is already the whole piece: bass, a pattering string
-        // ostinato, soft orchestral drums, held strings, and the tune on strings with a
-        // music box, glockenspiel or celesta on top. Each band member found adds a layer:
-        //   Lute    - harp arpeggios running up and down, and glissandos into each section
-        //   Trumpet - horn pads, fanfares, and the countermelody under the soaring section
-        //   Pipe    - the flute singing the tune, with trills into each new section
+        // "The Patchwork Crown": a grand overture, then a medieval dance with a storybook sparkle
+        // on it. 6/8, 76 dotted crotchets a minute, mostly D Dorian, 64 bars:
+        //   Overture (1-8)   the Crown theme: a boom of drums, a tolling bell, timpani, the
+        //                    choir, shivering strings, and the theme on low horns, strings and
+        //                    (for its answer) flutes; then it falls away to a twinkle
+        //   A        (9-16)  the town: a lilting dance on fiddle and recorder over the
+        //                    hurdy-gurdy's drone, the lute, a frame drum and tambourine
+        //   A'      (17-24)  again, the hurdy-gurdy joining an octave down, lifting into...
+        //   B       (25-32)  the soaring part: strings and flute up high, a choir, harp
+        //                    rolling, the heralds' countermelody and timpani every bar
+        //   C       (33-40)  a starlit interlude in D major: celesta, music box, a low flute
+        //   March   (41-48)  the knights ride out: the Crown theme in the minor, cellos
+        //                    driving underneath, snare and timpani, a fife over the top
+        //   Dance   (49-56)  the inn: hurdy-gurdy, shawm and recorder, strummed lute,
+        //                    sackbuts on the off-beat, tambourine on every quaver
+        //   Coda    (57-64)  up a step into E for the town tune with the whole band, and a
+        //                    great roll back up into the overture
+        // Times are counted in quavers (six a bar). The bed (always playing) is the whole piece
+        // on its own. Each band member found adds a layer:
+        //   Lute    - the lute's picking and strumming, harp in the overture and the soaring
+        //             part, and harp glissandos into each new part
+        //   Trumpet - the heralds: the Crown theme on horns, calls at the big moments, sackbuts,
+        //             the countermelody when it soars, chords in the coda
+        //   Pipe    - recorder, flute, fife and shawm singing the tune, and trills into the
+        //             soaring part and the coda
+        // Inspired by the court-and-tavern music of old Bohemia, by the choirs and tolling bells
+        // of dark fantasy epics, and by the starry, sweeping waltzes of storybook space
+        // adventures.
 
         static readonly string[] ToyChords =
         {
-            "D", "G", "D", "A7",
-            "D", "A", "Bm", "F#m", "G", "D", "Em7", "A7",
-            "D", "A", "Bm", "F#m", "G", "D", "Bb", "C",
-            "G", "A", "F#m", "Bm", "G", "A", "D", "D",
-            "Bm", "G", "D", "A", "Bm", "G", "Em7", "A7",
-            "D", "G", "D A7", "D",
+            // Overture (bars 1-8)
+            "Dm", "C", "Bb", "A", "Dm", "C", "Gm", "A",
+            // A, A' (9-24)
+            "Dm", "C", "Dm", "Am", "F", "C", "G", "A",
+            "Dm", "C", "Dm", "Am", "Bb", "C", "A7", "Dm",
+            // B, C (25-40)
+            "Bb", "F", "C", "Dm", "Bb", "F", "Gm", "A",
+            "D", "C", "G", "D", "Bm", "C", "Em", "A",
+            // March, dance (41-56)
+            "Dm", "Bb", "C", "Dm", "Gm", "Dm", "Bb", "A",
+            "Dm", "C", "Dm", "C", "F", "C", "Dm C", "A",
+            // Coda (57-64), in E
+            "Em", "D", "Em", "Bm", "G", "D", "C", "D",
         };
 
-        // One bar per entry, lengths in beats (4 a bar).
+        // One bar per entry, lengths in quavers (6 a bar).
         static readonly string[] ToyTune =
         {
-            "r:4", "r:4", "r:2 A4:1 D5:1", "E5:1 G5:1 A5:1 C#6:1",
-
-            "A4:1 D5:1 F#5:1.5 A5:0.5", "A5:2 G5:0.5 F#5:0.5 E5:1", "D5:1 F#5:1 B5:1.5 A5:0.5", "A5:2 F#5:1 C#5:1",
-            "B4:1 D5:1 G5:1.5 B5:0.5", "A5:2 F#5:1 D5:1", "E5:1 G5:1 B5:1 D6:1", "C#6:1.5 B5:0.5 A5:1 E5:1",
-
-            "A4:1 D5:1 F#5:1.5 A5:0.5", "A5:2 G5:0.5 F#5:0.5 E5:1", "D5:1 F#5:1 B5:1.5 A5:0.5", "A5:2 F#5:1 C#5:1",
-            "B4:1 D5:1 G5:1.5 B5:0.5", "A5:2 F#5:1 D5:1", "D5:1 F5:1 Bb5:1 D6:1", "E6:1.5 D6:0.5 C6:1 E6:1",
-
-            "D6:1.5 B5:0.5 G5:1 B5:1", "C#6:1.5 A5:0.5 E5:1 A5:1", "A5:1 C#6:1 F#6:2", "F#6:1 E6:0.5 D6:0.5 B5:2",
-            "D6:1.5 B5:0.5 G5:1 B5:1", "C#6:1 E6:1 A6:1.5 G6:0.5", "F#6:3 D6:1", "A5:1 D6:1 F#6:1 A6:1",
-
-            "F#5:1 B5:1 D6:2", "D6:1 B5:1 G5:2", "F#5:1 A5:1 D6:1.5 E6:0.5", "E6:2 C#6:1 A5:1",
-            "F#5:1 B5:1 D6:1 F#6:1", "G6:1.5 F#6:0.5 D6:1 B5:1", "G5:1 B5:1 E6:1 G6:1", "A6:2 G6:1 E6:1",
-
-            "A5:1 D6:1 F#6:1.5 A6:0.5", "B6:2 G6:1 D6:1", "F#6:1 D6:1 E6:1 C#6:1", "D6:3 r:1",
+            // Overture: the Crown theme
+            "D4:2 F4:1 A4:3", "G4:2 E4:1 C5:3", "Bb4:2 A4:1 F4:3", "E4:3 C#4:2 E4:1",
+            "A4:2 D5:1 F5:3", "E5:2 D5:1 C5:3", "D5:2 Bb4:1 G4:3", "A4:6",
+            // A: the town dance
+            "D5:2 E5:1 F5:2 A5:1", "G5:2 F5:1 E5:2 C5:1", "D5:2 E5:1 F5:2 G5:1", "A5:3 E5:2 r:1",
+            "F5:2 G5:1 A5:2 C6:1", "C6:2 B5:1 G5:2 E5:1", "D5:2 G5:1 B5:2 A5:1", "A5:3 C#5:2 E5:1",
+            // A'
+            "D5:2 E5:1 F5:2 A5:1", "G5:2 F5:1 E5:1 D5:1 C5:1", "D5:2 E5:1 F5:1 G5:1 A5:1", "C6:2 B5:1 A5:2 G5:1",
+            "D5:2 F5:1 Bb5:2 A5:1", "G5:2 E5:1 C6:2 B5:1", "A5:2 G5:1 E5:2 C#5:1", "D5:3 A5:1 Bb5:1 C6:1",
+            // B: soaring
+            "D6:3 F6:2 D6:1", "C6:4 A5:2", "G5:2 C6:1 E6:2 G6:1", "F6:3 D6:2 E6:1",
+            "D6:3 Bb5:2 D6:1", "C6:2 A5:1 F5:2 A5:1", "Bb5:2 D6:1 G6:2 F6:1", "E6:3 C#6:2 A5:1",
+            // C: starlit
+            "F#5:3 A5:3", "G5:3 E5:3", "D5:2 G5:1 B5:3", "A5:6",
+            "F#5:2 B5:1 D6:3", "C6:2 B5:1 G5:3", "B5:2 G5:1 E5:3", "E5:3 C#5:2 A4:1",
+            // March: the Crown theme in the minor
+            "D4:2 F4:1 A4:3", "Bb4:2 A4:1 F4:3", "G4:2 E4:1 C5:3", "D5:2 A4:1 F4:3",
+            "G4:2 Bb4:1 D5:3", "F5:2 E5:1 D5:3", "D5:2 C5:1 Bb4:3", "A4:3 C#5:2 E5:1",
+            // Dance
+            "A5:1 G5:1 F5:1 D5:1 E5:1 F5:1", "E5:1 F5:1 G5:1 C5:1 E5:1 G5:1", "A5:1 B5:1 A5:1 F5:1 G5:1 E5:1", "G5:1 E5:1 C5:1 E5:1 G5:1 C6:1",
+            "A5:1 C6:1 A5:1 F5:1 A5:1 C6:1", "C6:1 B5:1 C6:1 G5:1 E5:1 G5:1", "D6:1 C6:1 A5:1 C6:1 B5:1 G5:1", "A5:2 E5:1 C#5:2 E5:1",
+            // Coda, up a step in E
+            "E5:2 F#5:1 G5:2 B5:1", "A5:2 G5:1 F#5:2 D5:1", "E5:2 F#5:1 G5:2 A5:1", "B5:3 F#5:2 r:1",
+            "G5:2 A5:1 B5:2 D6:1", "D6:2 C#6:1 A5:2 F#5:1", "E6:3 G6:2 E6:1", "F#6:3 A6:3",
         };
 
-        // The horns' countermelody under the soaring section (bars 21-28).
-        static readonly string[] ToyBrassC =
+        // The heralds' countermelody under the soaring part (bars 25-32).
+        static readonly string[] ToyHornsB =
         {
-            "B4:4", "A4:2 C#5:2", "C#5:2 A4:2", "D5:2 B4:2", "B4:2 D5:2", "E5:2 C#5:2", "D5:2 A4:2", "F#4:2 A4:2",
+            "F4:3 Bb4:3", "A4:6", "G4:3 C5:3", "A4:3 D5:3", "F4:3 Bb4:3", "C5:6", "D5:3 Bb4:3", "C#5:3 E5:3",
         };
 
-        // Which part of the piece a bar belongs to: 0 intro, 1 A, 2 A', 3 B (soaring), 4 C (quiet), 5 coda.
+        // The first bar of each part after the overture.
+        static readonly int[] ToyStarts = { 8, 16, 24, 32, 40, 48, 56 };
+
+        // Which part a bar belongs to: 0 overture, 1 A, 2 A', 3 B (soaring), 4 C (starlit),
+        // 5 march, 6 dance, 7 coda.
         static int ToySection(int bar)
         {
-            return bar < 4 ? 0 : bar < 12 ? 1 : bar < 20 ? 2 : bar < 28 ? 3 : bar < 36 ? 4 : 5;
+            int s = 0;
+            for (int i = 0; i < ToyStarts.Length; i++) if (bar >= ToyStarts[i]) s = i + 1;
+            return s;
+        }
+
+        static bool ToySectionStart(int bar) { return System.Array.IndexOf(ToyStarts, bar) >= 0; }
+
+        // The scale each part is in (as pitch classes), for the shawm's harmony and the grace
+        // notes: D Dorian, and E Dorian for the coda.
+        static readonly int[] DDorian = { 2, 4, 5, 7, 9, 11, 0 };
+        static readonly int[] EDorian = { 4, 6, 7, 9, 11, 1, 2 };
+
+        // The note a third under this one, in the scale.
+        static int ThirdBelow(int m, int[] scale)
+        {
+            int pc = m % 12;
+            int i = System.Array.IndexOf(scale, pc);
+            if (i < 0) return m - 3;
+            int t = scale[(i + 5) % 7];
+            return m - ((pc - t + 12) % 12);
+        }
+
+        // The next note up the scale.
+        static int StepUp(int m, int[] scale)
+        {
+            for (int k = 1; k <= 3; k++)
+                if (System.Array.IndexOf(scale, (m + k) % 12) >= 0) return m + k;
+            return m + 2;
         }
 
         // Flutes and horns take a moment to "speak", so their notes are started this much early
@@ -165,10 +226,10 @@ namespace Patchwork
 
         static AudioClip[] ComposeToybox()
         {
-            float beat = 60f / ToyBpm;
-            float bar = beat * 4f;
+            float q = 60f / (ToyBpm * 3f);   // one quaver
+            const int Bar = 6;
             int bars = ToyChords.Length;
-            int n = Mathf.CeilToInt(bar * bars * Rate);
+            int n = Mathf.CeilToInt(q * Bar * bars * Rate);
             var data = new float[ToyStemCount][];
             for (int i = 0; i < ToyStemCount; i++) data[i] = new float[n];
             var bed = data[(int)ToyStem.Bed];
@@ -176,138 +237,284 @@ namespace Patchwork
             var brass = data[(int)ToyStem.Trumpet];
             var pipe = data[(int)ToyStem.Pipe];
 
+            // ----- Drones: the hurdy-gurdy's two strings, held under the town's parts. They stop
+            // for the A-major bar at the end of a part (its C# would rub on the D), which also
+            // gives each part a breath before the next.
+            // (first bar, bar after the last, low note, loudness, fade-in seconds)
+            float[,] drones = { { 8, 15, 50, 0.044f, 0.6f }, { 16, 22, 50, 0.044f, 0.4f }, { 32, 39, 50, 0.028f, 1.2f }, { 48, 55, 50, 0.052f, 0.3f }, { 56, 62, 52, 0.05f, 0.3f } };
+            for (int d = 0; d < drones.GetLength(0); d++)
+            {
+                float t0 = drones[d, 0] * Bar * q, dur = (drones[d, 1] - drones[d, 0]) * Bar * q + 0.3f;
+                AddDrone(bed, t0, dur, Freq(drones[d, 2]), drones[d, 3], drones[d, 4]);
+                AddDrone(bed, t0, dur, Freq(drones[d, 2] + 7), drones[d, 3] * 0.7f, drones[d, 4]);
+            }
+
             for (int b = 0; b < bars; b++)
             {
                 int section = ToySection(b);
-                bool quiet = section == 0 || section == 4;
-                bool big = section == 3 || section == 5;
-                bool sectionStart = b == 4 || b == 12 || b == 20 || b == 28 || b == 36;
-                bool sectionEnd = b == 3 || b == 11 || b == 19 || b == 27 || b == 35 || b == bars - 1;
-                float b0 = b * 4f;
+                bool grand = section == 0 || section == 5;
+                bool quiet = section == 4;
+                bool big = section == 3 || section == 7;
+                bool dance = section == 6;
+                bool start = ToySectionStart(b);
+                bool end = ToySectionStart(b + 1) || b == bars - 1;
+                float b0 = b * Bar;
                 var names = ToyChords[b].Split(' ');
                 string first = names[0], second = names.Length > 1 ? names[1] : names[0];
+                string next = ToyChords[(b + 1) % bars].Split(' ')[0];
 
                 // ----- Bed -----
-                // Bass: root on 1, fifth on 3 (pizzicato in the quiet parts, bowed otherwise).
                 int r1 = Root(first, 38), r2 = Root(second, 38);
-                if (quiet)
+                int r2b = first != second ? r2 : r1 + 7;
+                if (grand)
                 {
-                    AddPizz(bed, b0 * beat, Freq(r1), 0.1f, 1000 + b * 4);
-                    AddPizz(bed, (b0 + 2f) * beat, Freq(first == second ? r1 + 7 : r2), 0.08f, 1001 + b * 4);
+                    // Bowed basses, a whole bar, doubled an octave down at the top of each phrase.
+                    AddBass(bed, b0 * q, q * 5.8f, Freq(r1), 0.085f);
+                    if (b % 4 == 0) AddBass(bed, b0 * q, q * 5.8f, Freq(r1 - 12), 0.05f);
+                }
+                else if (quiet) AddPizz(bed, b0 * q, Freq(r1), 0.09f, 1000 + b * 4);
+                else if (dance)
+                {
+                    AddBass(bed, b0 * q, q * 2.6f, Freq(r1), 0.085f);
+                    AddBass(bed, (b0 + 3f) * q, q * 2.6f, Freq(r2b), 0.072f);
+                    AddPizz(bed, (b0 + 5f) * q, Freq(r2 + 7), 0.045f, 1002 + b * 4);
                 }
                 else
                 {
-                    AddBass(bed, b0 * beat, beat * 1.8f, Freq(r1), 0.1f);
-                    AddBass(bed, (b0 + 2f) * beat, beat * 1.8f, Freq(first == second ? r1 + 7 : r2), 0.085f);
-                    AddPizz(bed, (b0 + 3.5f) * beat, Freq(r2 + 7), 0.05f, 1002 + b * 4);
+                    AddBass(bed, b0 * q, q * 2.8f, Freq(r1), 0.085f);
+                    AddBass(bed, (b0 + 3f) * q, q * 2.8f, Freq(r2b), 0.068f);
                 }
 
                 for (int half = 0; half < 2; half++)
                 {
-                    string name = half == 0 ? first : second;
-                    var ch = Ch(name, 57);
-                    float h0 = b0 + half * 2f;
-                    // Held strings: the warm cushion under everything (fuller in the big parts).
-                    foreach (int c in ch) AddPad(bed, h0 * beat, beat * 2f, Freq(c - 12), big ? 0.022f : 0.016f);
-                    if (big) AddPad(bed, h0 * beat, beat * 2f, Freq(ch[0] - 24), 0.018f);
-                    if (!quiet)
+                    var ch = Ch(half == 0 ? first : second, 57);
+                    float h0 = b0 + half * 3f;
+                    // Held strings: a warm cushion (fullest in the grand and soaring parts).
+                    float pv = grand ? 0.024f : big ? 0.022f : dance ? 0.01f : quiet ? 0.012f : 0.014f;
+                    foreach (int c in ch) AddPad(bed, h0 * q, q * 3f, Freq(c - 12), pv);
+                    if (big || grand) AddPad(bed, h0 * q, q * 3f, Freq(ch[0] - 24), 0.018f);
+                    // The choir: full in the grand parts (with the low voices), an "ah" when it
+                    // soars, a hush of it under the stars.
+                    if (grand)
                     {
-                        // The pattering string ostinato: light plucked off-beats that keep it galloping.
-                        for (int e8 = 0; e8 < 4; e8++)
-                        {
-                            if (e8 % 2 == 0) AddPizz(bed, (h0 + e8 * 0.5f) * beat, Freq(ch[(e8 / 2) % ch.Length]), 0.028f, 1500 + b * 16 + half * 8 + e8);
-                            else foreach (int c in ch) AddPizz(bed, (h0 + e8 * 0.5f) * beat, Freq(c), 0.022f, 1600 + b * 16 + half * 8 + e8 + c);
-                        }
+                        foreach (int c in ch) AddChoir(bed, h0 * q, q * 3f, Freq(c), section == 5 || b >= 4 ? 0.026f : 0.018f);
+                        for (int i = 0; i < 2; i++) AddChoir(bed, h0 * q, q * 3f, Freq(ch[i] - 12), 0.02f);
                     }
-                    else
+                    else if (big) foreach (int c in ch) AddChoir(bed, h0 * q, q * 3f, Freq(c), 0.02f);
+                    else if (quiet)
                     {
-                        // Celesta rippling up and back down the chord, like stars coming out.
-                        int[] order = { 0, 1, 2, 1 };
-                        for (int e8 = 0; e8 < 4; e8++) AddCelesta(bed, (h0 + e8 * 0.5f) * beat, beat * 0.7f, Freq(ch[order[e8] % ch.Length] + 12), 0.018f);
+                        for (int i = 0; i < 2; i++) AddChoir(bed, h0 * q, q * 3f, Freq(ch[i]), 0.011f);
+                        // Celesta rippling up the chord, like stars coming out.
+                        for (int e = 0; e < 3; e++) AddCelesta(bed, (h0 + e) * q, q * 1.5f, Freq(ch[e % ch.Length] + 12), 0.016f);
                     }
                 }
 
-                // Drums: soft and orchestral. A little march on the snare, brushes, and timpani
-                // marking the big moments. None at all in the quiet interlude.
-                if (!quiet)
+                // Strings shivering on the root under the overture's first phrase, and the
+                // cellos driving the march along.
+                if (section == 0 && b < 4)
                 {
-                    AddKick(bed, b0 * beat, 0.09f);
-                    AddKick(bed, (b0 + 2f) * beat, 0.05f);
-                    AddSnare(bed, (b0 + 1f) * beat, 0.03f, 1100 + b);
-                    AddSnare(bed, (b0 + 3f) * beat, 0.035f, 1200 + b);
-                    AddSnare(bed, (b0 + 3.75f) * beat, 0.014f, 1250 + b);
-                    for (int e8 = 0; e8 < 8; e8++) AddBrush(bed, (b0 + e8 * 0.5f) * beat, 0.05f, e8 % 2 == 0 ? 0.009f : 0.014f, 1300 + b * 8 + e8);
+                    AddTremolo(bed, b0 * q, q * 6f, Freq(r1 + 12), 0.03f);
+                    AddTremolo(bed, b0 * q, q * 6f, Freq(r1 + 19), 0.02f);
                 }
-                if (big) AddTimpani(bed, b0 * beat, Freq(Root(first, 38)), 0.1f);
-                if (sectionStart && !quiet) AddTimpani(bed, b0 * beat, Freq(Root(first, 38)), 0.13f);
-                if (sectionEnd)
-                {
-                    // A snare roll swelling into the next section, with a timpani roll under it.
-                    for (int s16 = 0; s16 < 8; s16++) AddSnare(bed, (b0 + 2f + s16 * 0.25f) * beat, 0.012f + s16 * 0.004f, 1400 + b * 8 + s16);
-                    int roll = Root(ToyChords[(b + 1) % bars].Split(' ')[0], 38);
-                    for (int s16 = 0; s16 < 6; s16++) AddTimpani(bed, (b0 + 2.5f + s16 * 0.25f) * beat, Freq(roll), 0.03f + s16 * 0.012f);
-                }
-                // Glockenspiel sparkles high above, every other bar.
-                if (b % 2 == 1 && !quiet)
-                {
-                    var g = Ch(second, 84);
-                    for (int i = 0; i < 3; i++) AddGlock(bed, (b0 + 2f + i * 0.25f) * beat, Freq(g[i % g.Length]), 0.012f);
-                }
+                if (section == 5)
+                    for (int e = 0; e < 6; e++)
+                        AddFiddle(bed, (b0 + e) * q, q * 0.8f, Freq(e != 3 ? r1 + 12 : r1 + 19), e % 3 == 0 ? 0.05f : 0.03f);
 
-                // ----- Lute (harp) -----
-                var hc = Ch(first, 50);
-                var hc2 = Ch(second, 50);
-                int[] order8 = big ? new[] { 0, 1, 2, 3, 4, 5, 4, 3 } : new[] { 0, 1, 2, 3, 2, 1, 2, 3 };
-                for (int e8 = 0; e8 < 8; e8++)
+                // ----- Drums -----
+                if (section == 0)
                 {
-                    var c = e8 < 4 ? hc : hc2;
-                    int idx = order8[e8];
-                    int note = c[idx % 3] + 12 * (idx / 3) + (big ? 12 : 0);
-                    AddPluck(lute, (b0 + e8 * 0.5f) * beat, beat * 1.3f, Freq(note), quiet ? 0.06f : 0.05f, 2100 + b * 8 + e8);
-                }
-                if (sectionEnd)
-                {
-                    var into = Ch(ToyChords[(b + 1) % bars].Split(' ')[0], 62);
-                    var run = new int[14];
-                    for (int i = 0; i < run.Length; i++) run[i] = into[i % 3] + 12 * (i / 3) - 12;
-                    AddGliss(lute, (b0 + 3f) * beat, run, beat * 0.95f, 0.05f, 2500 + b * 14);
-                }
-
-                // ----- Trumpet (horns and brass) -----
-                if (section == 1 || section == 2)
-                {
-                    // Horns holding a soft open fifth, and a little fanfare every four bars.
-                    int r = Root(first, 50);
-                    AddBrass(brass, b0 * beat - BrassLead, beat * 3.7f, Freq(r), 0.022f);
-                    AddBrass(brass, b0 * beat - BrassLead, beat * 3.7f, Freq(r + 7), 0.016f);
+                    // The overture's great drums: timpani on the first and fourth beats, and at the
+                    // top of each phrase a boom of the bass drum and a bell tolling.
+                    AddTimpani(bed, b0 * q, Freq(r1), 0.13f);
+                    AddTimpani(bed, (b0 + 3f) * q, Freq(r1 + 7 < 50 ? r1 + 7 : r1 - 5), 0.09f);
                     if (b % 4 == 0)
                     {
-                        var bc = Ch(first, 62);
-                        foreach (int c in bc) AddBrass(brass, b0 * beat - BrassLead, beat * 0.3f, Freq(c), 0.028f);
-                        foreach (int c in bc) AddBrass(brass, (b0 + 0.75f) * beat - BrassLead, beat * 0.2f, Freq(c), 0.02f);
-                        foreach (int c in bc) AddBrass(brass, (b0 + 1f) * beat - BrassLead, beat * 0.8f, Freq(c), 0.026f);
+                        AddGranCassa(bed, b0 * q, b == 0 ? 0.14f : 0.11f, 3000 + b);
+                        AddBell(bed, b0 * q, Freq(50), 0.05f);
+                        AddBell(bed, b0 * q, Freq(62), 0.025f);
                     }
-                    if (b == 18 || b == 19)
+                    if (b % 4 == 3 && b != 7)
+                        for (int s = 0; s < 5; s++) AddTimpani(bed, (b0 + 3.5f + s * 0.5f) * q, Freq(Root(next, 38)), 0.04f + s * 0.02f);
+                }
+                else if (section == 5)
+                {
+                    // The march: timpani, a snare on the off-beats, a boom and a bell every four bars.
+                    AddTimpani(bed, b0 * q, Freq(r1), 0.1f);
+                    AddTimpani(bed, (b0 + 3f) * q, Freq(r1), 0.07f);
+                    AddSnare(bed, (b0 + 2f) * q, 0.03f, 1250 + b * 2 + 2);
+                    AddSnare(bed, (b0 + 5f) * q, 0.03f, 1250 + b * 2 + 5);
+                    AddSnare(bed, (b0 + 4.5f) * q, 0.015f, 1270 + b);
+                    if (b % 4 == 0)
                     {
-                        // The lift through the borrowed chords: brass swelling up.
-                        foreach (int c in Ch(first, 58)) AddBrass(brass, b0 * beat - BrassLead, beat * 3.8f, Freq(c), 0.03f);
+                        AddGranCassa(bed, b0 * q, 0.11f, 3000 + b);
+                        AddBell(bed, b0 * q, Freq(50), 0.04f);
+                    }
+                }
+                else if (section == 1 || section == 2 || section == 7)
+                {
+                    // A frame drum and a tambourine, like a band in the square.
+                    AddBodhran(bed, b0 * q, 0.11f, 1100 + b);
+                    AddBodhran(bed, (b0 + 3f) * q, 0.075f, 1150 + b);
+                    AddBodhran(bed, (b0 + 5f) * q, 0.03f, 1180 + b);
+                    foreach (int e in new[] { 1, 2, 4, 5 }) AddTambourine(bed, (b0 + e) * q, section == 1 ? 0.026f : 0.04f, 1200 + b * 6 + e);
+                }
+                else if (dance)
+                {
+                    AddBodhran(bed, b0 * q, 0.12f, 1100 + b);
+                    AddBodhran(bed, (b0 + 2f) * q, 0.045f, 1130 + b);
+                    AddBodhran(bed, (b0 + 3f) * q, 0.09f, 1150 + b);
+                    AddBodhran(bed, (b0 + 5f) * q, 0.045f, 1180 + b);
+                    for (int e = 0; e < 6; e++) AddTambourine(bed, (b0 + e) * q, e % 3 == 0 ? 0.03f : 0.06f, 1200 + b * 6 + e);
+                }
+                else if (big)
+                {
+                    AddBodhran(bed, b0 * q, 0.07f, 1100 + b);
+                    AddBodhran(bed, (b0 + 3f) * q, 0.045f, 1150 + b);
+                    AddTimpani(bed, b0 * q, Freq(r1), 0.09f);
+                    AddSnare(bed, (b0 + 2f) * q, 0.012f, 1250 + b * 2 + 2);
+                    AddSnare(bed, (b0 + 5f) * q, 0.012f, 1250 + b * 2 + 5);
+                }
+                if (start && !quiet && !grand) AddTimpani(bed, b0 * q, Freq(r1), 0.12f);
+                if (end && section != 0 && section != 4)
+                {
+                    // A roll swelling into the next part: snare and timpani. (The last one, back
+                    // up into the overture, is the longest and biggest.)
+                    bool last = b == bars - 1;
+                    for (int s = 0; s < (last ? 12 : 6); s++)
+                        AddSnare(bed, (b0 + (last ? 0f : 3f) + s * 0.5f) * q, (0.008f + s * 0.004f) * (last ? 1.4f : 1f), 1400 + b * 16 + s);
+                    for (int s = 0; s < (last ? 10 : 5); s++)
+                        AddTimpani(bed, (b0 + (last ? 1f : 3.5f) + s * 0.5f) * q, Freq(Root(next, 38)), 0.02f + s * (last ? 0.009f : 0.012f));
+                }
+                // Glockenspiel twinkles high up, every other bar: the storybook sparkle.
+                if (b % 2 == 1 && (section == 1 || section == 2 || section == 3 || section == 7))
+                {
+                    var g = Ch(second, 84);
+                    for (int i = 0; i < 3; i++) AddGlock(bed, (b0 + 4f + i * 0.5f) * q, Freq(g[i % g.Length]), 0.011f);
+                }
+                if (b == 7)
+                {
+                    // The overture falls away to a twinkle: the curtain going up on the town.
+                    var g = Ch("D", 74);
+                    for (int i = 0; i < 6; i++) AddCelesta(bed, (b0 + 3f + i * 0.5f) * q, q * 1.2f, Freq(g[i % 3] + 12 * (i / 3)), 0.02f);
+                }
+
+                // ----- Lute -----
+                var lc = Ch(first, 50);
+                var lc2 = Ch(second, 50);
+                if (grand)
+                {
+                    // Big rolled chords: harp in the overture, the lute's hard strokes in the march.
+                    for (int e = 0; e < 6; e += 3)
+                    {
+                        if (e == 3 && section != 5) break;
+                        var cc = e < 3 ? lc : lc2;
+                        int[] roll = { cc[0] - 12, cc[0], cc[1], cc[2], cc[0] + 12, cc[1] + 12, cc[2] + 12 };
+                        for (int k = 0; k < roll.Length; k++)
+                        {
+                            if (section == 0) AddPluck(lute, (b0 + e) * q + k * 0.03f, q * 5f, Freq(roll[k]), 0.07f, 2100 + b * 20 + k);
+                            else AddLute(lute, (b0 + e) * q + k * 0.01f, q * 2.4f, Freq(roll[k]), 0.07f, 2100 + b * 20 + e * 8 + k);
+                        }
+                    }
+                }
+                else if (dance)
+                {
+                    // Strummed chords on the dance's lilt: 1 . 3 4 . 6
+                    int[] at = { 0, 2, 3, 5 };
+                    float[] loud = { 0.05f, 0.032f, 0.045f, 0.032f };
+                    for (int k = 0; k < at.Length; k++)
+                    {
+                        int e = at[k];
+                        var cc = e < 3 ? lc : lc2;
+                        int[] strum = { cc[0], cc[1], cc[2], cc[0] + 12, cc[1] + 12 };
+                        for (int j = 0; j < strum.Length; j++)
+                            AddLute(lute, (b0 + e) * q + j * 0.012f, q * 1.6f, Freq(strum[j]), loud[k] * 1.2f, 2100 + b * 40 + e * 6 + j);
                     }
                 }
                 else if (section == 3)
                 {
-                    foreach (var nt in Line(ToyBrassC[b - 20], b0)) AddBrass(brass, nt.Beat * beat - BrassLead, nt.Len * beat * 0.96f, Freq(nt.Midi), 0.055f);
-                    if (b == 20)
-                        foreach (int c in Ch(first, 62)) AddBrass(brass, b0 * beat - BrassLead, beat * 0.5f, Freq(c), 0.035f);
+                    // Harp, rolling up and over the chord, two octaves.
+                    for (int e = 0; e < 6; e++)
+                    {
+                        var cc = e < 3 ? lc : lc2;
+                        AddPluck(lute, (b0 + e) * q, q * 2.5f, Freq(cc[e % 3] + 12 * (e / 3) + 12), 0.075f, 2100 + b * 8 + e);
+                    }
                 }
-                else if (section == 5)
+                else
                 {
-                    foreach (int c in Ch(first, 58)) AddBrass(brass, b0 * beat - BrassLead, beat * (first == second ? 3.6f : 1.8f), Freq(c), 0.034f);
-                    if (first != second) foreach (int c in Ch(second, 58)) AddBrass(brass, (b0 + 2f) * beat - BrassLead, beat * 1.8f, Freq(c), 0.034f);
+                    // The lute picking a lilting pattern: low root, fifth, octave, third, fifth, octave.
+                    for (int e = 0; e < 6; e++)
+                    {
+                        var cc = e < 3 ? lc : lc2;
+                        int[] pat = { cc[0], cc[2], cc[0] + 12, cc[1] + 12, cc[2], cc[0] + 12 };
+                        float v = (e == 0 || e == 3 ? 0.1f : 0.07f) * (quiet ? 1.1f : 1f);
+                        AddLute(lute, (b0 + e) * q, q * 2.2f, Freq(pat[e]), v, 2100 + b * 8 + e);
+                    }
                 }
-                else if (section == 4 && b >= 34)
+                if (end || b == 3 || b == 7)
                 {
-                    // Horns creeping back in under the end of the interlude.
-                    AddBrass(brass, b0 * beat - BrassLead, beat * 3.8f, Freq(Root(first, 50)), 0.018f + (b - 34) * 0.008f);
+                    var into = Ch(next, 62);
+                    var run = new int[12];
+                    for (int i = 0; i < run.Length; i++) run[i] = into[i % 3] + 12 * (i / 3) - 12;
+                    AddGliss(lute, (b0 + 4f) * q, run, q * 1.8f, 0.045f, 2500 + b * 14);
+                }
+
+                // ----- Trumpet (the heralds) -----
+                if (grand)
+                {
+                    // The horns carry the Crown theme (with the low brass an octave under), and
+                    // the trumpets ring out the chord every other bar.
+                    foreach (var nt in Line(ToyTune[b], b0))
+                    {
+                        AddBrass(brass, nt.Beat * q - BrassLead, nt.Len * q * 0.95f, Freq(nt.Midi), 0.05f);
+                        AddBrass(brass, nt.Beat * q - BrassLead, nt.Len * q * 0.95f, Freq(nt.Midi - 12), 0.04f);
+                    }
+                    if (b % 2 == 0 || b == 7)
+                        foreach (int c in Ch(first, 62)) AddBrass(brass, b0 * q - BrassLead, q * (b == 7 ? 5.5f : 1.4f), Freq(c), 0.03f);
+                }
+                else if (section == 1 || section == 2)
+                {
+                    // Sackbuts holding a soft open fifth.
+                    int r = Root(first, 50);
+                    AddBrass(brass, b0 * q - BrassLead, q * 5.6f, Freq(r), 0.018f);
+                    AddBrass(brass, b0 * q - BrassLead, q * 5.6f, Freq(r + 7), 0.013f);
+                }
+                if (b == 8 || b == 16 || b == 48 || b == 52 || b == 56)
+                {
+                    // A herald's call: two quick notes and a long one, then up a fifth and an
+                    // octave, in fourths and fifths like trumpets from a tower.
+                    int r = Root(first, 62);
+                    float[] at = { 0f, 0.5f, 1f, 3f, 4f };
+                    float[] len = { 0.4f, 0.4f, 1.6f, 0.9f, 1.8f };
+                    float[] dv = { 0.9f, 0.8f, 1f, 0.85f, 1f };
+                    int[] up = { 0, 0, 0, 7, 12 };
+                    for (int k = 0; k < at.Length; k++)
+                    {
+                        int top = r + up[k];
+                        AddBrass(brass, (b0 + at[k]) * q - BrassLead, len[k] * q, Freq(top), 0.032f * dv[k]);
+                        AddBrass(brass, (b0 + at[k]) * q - BrassLead, len[k] * q, Freq(top - (k == 3 ? 7 : 5)), 0.032f * dv[k] * 0.7f);
+                    }
+                }
+                if (section == 3)
+                {
+                    foreach (var nt in Line(ToyHornsB[b - 24], b0)) AddBrass(brass, nt.Beat * q - BrassLead, nt.Len * q * 0.96f, Freq(nt.Midi), 0.05f);
+                    if (b == 24) foreach (int c in Ch(first, 62)) AddBrass(brass, b0 * q - BrassLead, q * 1.2f, Freq(c), 0.032f);
+                }
+                else if (section == 7)
+                {
+                    // Chords for the coda, swelling over the last two bars.
+                    float swell = 1f + Mathf.Max(0, b - 61) * 0.35f;
+                    foreach (int c in Ch(first, 58)) AddBrass(brass, b0 * q - BrassLead, q * 5.6f, Freq(c), 0.03f * swell);
+                }
+                else if (quiet && b >= 38)
+                {
+                    // Horns creeping back in under the end of the starlit part.
+                    AddBrass(brass, b0 * q - BrassLead, q * 5.7f, Freq(Root(first, 50)), 0.016f + (b - 38) * 0.008f);
+                }
+                else if (dance)
+                {
+                    // Sackbuts on the off-beat, oom-pa style.
+                    for (int k = 0; k < 2; k++)
+                        foreach (int c in k == 0 ? lc : lc2) AddBrass(brass, (b0 + 1.5f + k * 3f) * q - BrassLead, q * 0.7f, Freq(c + 12), 0.009f);
                 }
             }
 
@@ -315,41 +522,73 @@ namespace Patchwork
             for (int b = 0; b < bars; b++)
             {
                 int section = ToySection(b);
-                foreach (var nt in Line(ToyTune[b], b * 4f))
+                var scale = section == 7 ? EDorian : DDorian;
+                foreach (var nt in Line(ToyTune[b], b * Bar))
                 {
-                    float t = nt.Beat * beat;
-                    float len = nt.Len * beat;
+                    float t = nt.Beat * q;
+                    float len = nt.Len * q;
                     float f = Freq(nt.Midi);
-                    // In the bed: strings carry the long notes, with something bright on top
-                    // of every note so the tune speaks clearly.
-                    if (section == 4 || section == 0)
+                    // In the bed: the Crown theme on strings in octaves, celesta and music box
+                    // under the stars, strings, fiddle and glockenspiel when it soars, the
+                    // hurdy-gurdy at the dance, and the fiddle (with a music box twinkling on it)
+                    // in the town parts.
+                    if (section == 0 || section == 5)
+                    {
+                        AddStrings(bed, t - 0.06f, len, f, 0.036f);
+                        AddStrings(bed, t - 0.06f, len, f * 0.5f, 0.026f);
+                    }
+                    else if (section == 4)
                     {
                         AddCelesta(bed, t, len + 0.4f, f, 0.03f);
                         AddMusicBox(bed, t, len + 0.3f, f * 0.5f, 0.012f);
                     }
+                    else if (section == 3 || section == 7)
+                    {
+                        if (nt.Len >= 2f)
+                        {
+                            AddStrings(bed, t - 0.06f, len, f, 0.034f);
+                            AddStrings(bed, t - 0.06f, len, f * 0.5f, 0.022f);
+                        }
+                        AddFiddle(bed, t, len * 0.95f, f, 0.022f);
+                        AddGlock(bed, t, f, 0.02f);
+                    }
+                    else if (section == 6)
+                    {
+                        AddHurdy(bed, t, len * 0.92f, f, 0.045f);
+                        AddFiddle(bed, t, len * 0.9f, f * 0.5f, 0.02f);
+                    }
                     else
                     {
-                        if (nt.Len >= 1f) AddStrings(bed, t - 0.06f, len, f, section == 3 || section == 5 ? 0.034f : 0.028f);
-                        if (section == 3 || section == 5)
-                        {
-                            if (nt.Len >= 1f) AddStrings(bed, t - 0.06f, len, f * 0.5f, 0.024f);
-                            AddGlock(bed, t, f, 0.024f);
-                        }
-                        else AddMusicBox(bed, t, len + 0.3f, f, 0.024f);
+                        AddFiddle(bed, t, len * 0.95f, f, section == 1 ? 0.04f : 0.034f);
+                        if (section == 2) AddHurdy(bed, t, len * 0.92f, f * 0.5f, 0.03f);
+                        AddMusicBox(bed, t, len + 0.3f, f, 0.012f);
                     }
-                    // The pipe: the flute sings the tune (an octave down, soft and breathy, in
-                    // the quiet interlude), with a grace note into the long notes.
-                    if (section == 4) AddFlute(pipe, t - FluteLead, len * 0.95f + 0.05f, f * 0.5f, 0.07f);
-                    else if (section != 0)
+
+                    // The pipe: flutes over the overture's answer, a fife over the march, a
+                    // recorder in the town parts (with a grace note into the long notes), a flute
+                    // when it soars or under the stars, and a shawm a third under the recorder at
+                    // the dance.
+                    if (section == 0) { if (b >= 4) AddFlute(pipe, t - FluteLead, len * 0.95f + 0.05f, f * 2f, 0.05f); }
+                    else if (section == 5) AddWhistle(pipe, t - FluteLead, len * 0.9f + 0.03f, f * 2f, b < 44 ? 0.03f : 0.042f);
+                    else if (section == 1 || section == 2 || section == 7)
                     {
-                        AddFlute(pipe, t - FluteLead, len * 0.95f + 0.05f, f, 0.065f);
-                        if (nt.Len >= 1.5f) AddFlute(pipe, t - FluteLead - 0.05f, 0.05f, Freq(nt.Midi + 2), 0.03f);
+                        AddRecorder(pipe, t - FluteLead, len * 0.95f + 0.04f, f, 0.06f);
+                        if (nt.Len >= 2f) AddRecorder(pipe, t - FluteLead - 0.06f, 0.06f, Freq(StepUp(nt.Midi, scale)), 0.035f);
+                    }
+                    else if (section == 3) AddFlute(pipe, t - FluteLead, len * 0.95f + 0.05f, f, 0.065f);
+                    else if (section == 4) AddFlute(pipe, t - FluteLead, len * 0.95f + 0.05f, f * 0.5f, 0.06f);
+                    else
+                    {
+                        AddRecorder(pipe, t - FluteLead, len * 0.9f + 0.03f, f, 0.05f);
+                        AddShawm(pipe, t - FluteLead, len * 0.9f, Freq(ThirdBelow(nt.Midi, scale)), 0.04f);
                     }
                 }
             }
-            // Piccolo trills fluttering into the soaring section and the coda.
-            foreach (int tb in new[] { 19, 35 })
-                for (int i = 0; i < 8; i++) AddFlute(pipe, (tb * 4f + 3f + i * 0.125f) * beat - FluteLead, beat * 0.13f, Freq(i % 2 == 0 ? 86 : 88), 0.035f);
+            // Trills fluttering into the soaring part and into the coda.
+            int[] trillBar = { 23, 55 }, trillNote = { 86, 88 };
+            for (int k = 0; k < 2; k++)
+                for (int i = 0; i < 8; i++)
+                    AddRecorder(pipe, (trillBar[k] * Bar + 4f + i * 0.25f) * q - FluteLead, q * 0.26f, Freq(trillNote[k] + (i % 2 == 0 ? 0 : 2)), 0.03f);
 
             return FinishStems(data, "pw_toybox_", new[] { "bed", "lute", "trumpet", "pipe" }, 7500f);
         }

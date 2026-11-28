@@ -324,6 +324,198 @@ namespace Patchwork
                 AddPluck(data, start + span * i / notes.Length, 1.2f, Freq(notes[i]), vol * (0.6f + 0.4f * i / notes.Length), seed + i);
         }
 
+        // ------------------------------------------------------------------ Medieval instruments
+
+        // Hurdy-gurdy melody string: bowed by a turning wheel, nasal and a little buzzy, with the
+        // wheel's uneven wobble in it.
+        protected static void AddHurdy(float[] data, float start, float dur, float f, float vol)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.06f) * Rate);
+            var nasal = new float[10];
+            for (int h = 1; h <= 9; h++) nasal[h] = (1f + 1.1f * Mathf.Exp(-(h - 4.5f) * (h - 4.5f) / 3f)) / h;
+            float phase = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                phase += 2f * Mathf.PI * f * (1f + 0.004f * Mathf.Sin(2f * Mathf.PI * 6.2f * t) * Mathf.Clamp01((t - 0.1f) * 5f)) / Rate;
+                float w = 0f;
+                for (int h = 1; h <= 9; h++) w += Mathf.Sin(phase * h) * nasal[h];
+                w *= 1f + 0.05f * Mathf.Sin(2f * Mathf.PI * 7.3f * t) + 0.03f * Mathf.Sin(2f * Mathf.PI * 11.1f * t);
+                float env = Mathf.Clamp01(t / 0.02f) * Mathf.Clamp01((dur + 0.06f - t) / 0.06f);
+                Add(data, s0 + i, w * 0.45f * env * vol);
+            }
+        }
+
+        // The hurdy-gurdy's drone strings: a dark, steady bowed tone, held for a whole section.
+        protected static void AddDrone(float[] data, float start, float dur, float f, float vol, float attack)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt(dur * Rate);
+            var amp = new float[7];
+            for (int h = 1; h <= 6; h++) amp[h] = 1f / Mathf.Pow(h, 1.4f);
+            float phase = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                phase += 2f * Mathf.PI * f * (1f + 0.002f * Mathf.Sin(2f * Mathf.PI * 0.7f * t)) / Rate;
+                float w = 0f;
+                for (int h = 1; h <= 6; h++) w += Mathf.Sin(phase * h) * amp[h];
+                w *= 1f + 0.06f * Mathf.Sin(2f * Mathf.PI * 5.1f * t) + 0.04f * Mathf.Sin(2f * Mathf.PI * 0.9f * t);
+                float env = Mathf.Clamp01(t / attack) * Mathf.Clamp01((dur - t) / 0.4f);
+                Add(data, s0 + i, w * 0.5f * env * vol);
+            }
+        }
+
+        // Recorder: a pure, breathy wooden pipe with a little "chiff" as each note speaks.
+        protected static void AddRecorder(float[] data, float start, float dur, float f, float vol)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt(dur * Rate);
+            float phase = 0f;
+            uint noise = 9091u;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float vib = 1f + 0.004f * Mathf.Sin(2f * Mathf.PI * 5.5f * t) * Mathf.Clamp01((t - 0.25f) * 3f);
+                phase += 2f * Mathf.PI * f * vib / Rate;
+                noise = noise * 1664525u + 1013904223u;
+                float n = (noise >> 9) / 4194304f - 1f;
+                float chiff = Mathf.Sin(phase * 3f) * n * Mathf.Exp(-t * 60f) * 0.5f;
+                float env = Mathf.Clamp01(t / 0.025f) * Mathf.Clamp01((dur - t) / 0.06f);
+                float w = Mathf.Sin(phase) + 0.12f * Mathf.Sin(phase * 2f) + 0.05f * Mathf.Sin(phase * 3f) + n * 0.03f + chiff;
+                Add(data, s0 + i, w * env * vol);
+            }
+        }
+
+        // Shawm: the medieval double reed, reedy and nasal (kept soft, as a harmony voice).
+        protected static void AddShawm(float[] data, float start, float dur, float f, float vol)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.04f) * Rate);
+            var form = new float[11];
+            for (int h = 1; h <= 10; h++)
+            {
+                float fh = f * h, a = (fh - 1300f) / 500f, b = (fh - 2600f) / 600f;
+                form[h] = (0.25f + Mathf.Exp(-a * a) + 0.5f * Mathf.Exp(-b * b)) / Mathf.Sqrt(h);
+            }
+            float phase = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float vib = 1f + 0.005f * Mathf.Sin(2f * Mathf.PI * 5.2f * t) * Mathf.Clamp01((t - 0.15f) * 3f);
+                phase += 2f * Mathf.PI * f * vib / Rate;
+                float w = 0f;
+                for (int h = 1; h <= 10; h++) w += Mathf.Sin(phase * h) * form[h];
+                float env = Mathf.Clamp01(t / 0.03f) * Mathf.Clamp01((dur + 0.04f - t) / 0.04f) * (0.85f + 0.15f * Mathf.Exp(-t * 5f));
+                Add(data, s0 + i, w * 0.35f * env * vol);
+            }
+        }
+
+        // Lute: paired strings (courses) plucked together, the second a hair sharp and a moment late.
+        protected static void AddLute(float[] data, float start, float dur, float f, float vol, int seed)
+        {
+            AddPluck(data, start, dur, f, vol, seed);
+            AddPluck(data, start + 0.004f, dur, f * 1.0025f, vol * 0.55f, seed + 7919);
+        }
+
+        // Tambourine: a slap of skin and a shimmer of little cymbals.
+        protected static void AddTambourine(float[] data, float start, float vol, int seed)
+        {
+            var rng = new System.Random(seed);
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt(0.16f * Rate);
+            float lp = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float x = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp += 0.3f * (x - lp);
+                float jingle = Mathf.Sin(2f * Mathf.PI * 5300f * t) + 0.8f * Mathf.Sin(2f * Mathf.PI * 7150f * t) + 0.6f * Mathf.Sin(2f * Mathf.PI * 8900f * t);
+                float env = Mathf.Clamp01(t / 0.002f) * Mathf.Exp(-t * 26f);
+                Add(data, s0 + i, ((x - lp) * 0.8f + jingle * 0.25f * (0.6f + 0.4f * x)) * env * vol);
+            }
+        }
+
+        // A soft choir singing "ah": two voices a little apart, shaped like a sung vowel.
+        protected static void AddChoir(float[] data, float start, float dur, float f, float vol)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.4f) * Rate);
+            int harmonics = Mathf.Clamp(Mathf.FloorToInt(4000f / f), 1, 10);
+            var vowel = new float[harmonics + 1];
+            for (int h = 1; h <= harmonics; h++)
+            {
+                float fh = f * h, a = (fh - 700f) / 220f, b = (fh - 1150f) / 260f, c = (fh - 2700f) / 400f;
+                vowel[h] = (0.08f + Mathf.Exp(-a * a) + 0.7f * Mathf.Exp(-b * b) + 0.25f * Mathf.Exp(-c * c)) / h;
+            }
+            float p0 = 0f, p1 = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                p0 += 2f * Mathf.PI * f * 0.997f * (1f + 0.005f * Mathf.Sin(2f * Mathf.PI * 4.6f * t)) / Rate;
+                p1 += 2f * Mathf.PI * f * 1.003f * (1f + 0.005f * Mathf.Sin(2f * Mathf.PI * 5.1f * t + 1f)) / Rate;
+                float w = 0f;
+                for (int h = 1; h <= harmonics; h++) w += (Mathf.Sin(p0 * h) + Mathf.Sin(p1 * h)) * vowel[h];
+                float env = Mathf.Clamp01(t / 0.3f) * Mathf.Clamp01((dur + 0.4f - t) / 0.4f);
+                Add(data, s0 + i, w * 0.6f * env * vol);
+            }
+        }
+
+        // A church bell: a hum below the note and a cluster of out-of-tune partials that ring on.
+        protected static void AddBell(float[] data, float start, float f, float vol)
+        {
+            float[] ratio = { 0.5f, 1f, 1.19f, 1.5f, 2f, 2.52f, 3.01f };
+            float[] amp = { 0.55f, 1f, 0.5f, 0.35f, 0.45f, 0.22f, 0.15f };
+            float[] decay = { 0.6f, 0.9f, 1.4f, 1.8f, 1.6f, 2.6f, 3.4f };
+            var rng = new System.Random(77 + (int)f);
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt(4f * Rate);
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float w = 0f;
+                for (int k = 0; k < ratio.Length; k++) w += Mathf.Sin(2f * Mathf.PI * f * ratio[k] * t) * amp[k] * Mathf.Exp(-t * decay[k]);
+                w += (float)(rng.NextDouble() * 2.0 - 1.0) * Mathf.Exp(-t * 90f) * 0.4f;
+                Add(data, s0 + i, w * Mathf.Clamp01(t / 0.002f) * vol);
+            }
+        }
+
+        // The big orchestral bass drum: a deep boom that rolls on.
+        protected static void AddGranCassa(float[] data, float start, float vol, int seed)
+        {
+            var rng = new System.Random(seed);
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt(1.6f * Rate);
+            float phase = 0f, rumble = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                phase += 2f * Mathf.PI * (42f + 30f * Mathf.Exp(-t * 18f)) / Rate;
+                rumble = 0.98f * rumble + 0.02f * (float)(rng.NextDouble() * 2.0 - 1.0);
+                float env = Mathf.Clamp01(t / 0.004f) * Mathf.Exp(-t * 2.2f);
+                Add(data, s0 + i, (Mathf.Sin(phase) + rumble * 6f) * env * vol);
+            }
+        }
+
+        // Strings shivering on a held note (fast bowing): tension under a big moment.
+        protected static void AddTremolo(float[] data, float start, float dur, float f, float vol)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.2f) * Rate);
+            float pa = 0f, pb = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float env = Mathf.Clamp01(t / 0.15f) * Mathf.Clamp01((dur + 0.2f - t) / 0.2f) * (0.55f + 0.45f * Mathf.Abs(Mathf.Sin(2f * Mathf.PI * 7.5f * t)));
+                pa += 2f * Mathf.PI * f / Rate;
+                pb += 2f * Mathf.PI * f * 1.006f / Rate;
+                float w = 0f;
+                for (int h = 1; h <= 6; h++) w += (Mathf.Sin(pa * h) + Mathf.Sin(pb * h)) / h;
+                Add(data, s0 + i, w * 0.4f * env * vol);
+            }
+        }
+
         // Peak-normalises a set of stems together and turns them into looping clips.
         protected static AudioClip[] FinishStems(float[][] data, string prefix, string[] names, float cutoff)
         {

@@ -2,6 +2,21 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## November 28, 2026
+
+### "The Patchwork Crown": a new theme for Toybox Town
+Toybox Town has a new soundtrack: a grand overture followed by a medieval dance with a storybook sparkle, in 6/8 and mostly D Dorian.
+- **Overture.** A boom of bass drum and timpani, a tolling bell, a full choir and shivering strings. Low horns and strings play the new Crown theme. Flutes join for its answer, then it all falls away to a celesta twinkle as the town's music begins.
+- **The town dance.** A fiddle and recorder play the tune over a hurdy-gurdy drone, with a picked lute, frame drum and tambourine. Herald calls ring out at each new part.
+- **The soaring part.** Strings, flute, choir and harp, with the heralds' countermelody underneath.
+- **A starlit interlude** in D major, on celesta and music box.
+- **The knights' march.** The Crown theme comes back in the minor, with cellos driving underneath, snare, timpani and a fife on top.
+- **The dance at the inn.** Hurdy-gurdy, shawm and recorder, a strummed lute, sackbuts on the off-beat and tambourine on every quaver.
+- **Coda.** It goes up a step into E for the whole band, then a long roll builds back up into the overture.
+- **The band layers still work as before.** Find the lute player, trumpeter and piper and their layers join the music: lute and harp, the heralds' brass, then the recorder, flute, fife and shawm.
+- **New instruments.** Ten new synthesised instruments: hurdy-gurdy, drone strings, recorder, shawm, lute, tambourine, choir, church bell, big bass drum and string tremolo.
+- **Toys keep time.** The townsfolk bob along at the new tempo.
+
 ## November 26, 2026
 
 ### Every part of Toybox Town gets something to find
