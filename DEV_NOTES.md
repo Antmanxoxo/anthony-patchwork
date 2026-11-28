@@ -219,7 +219,7 @@ Stuff I need to remember about how Patchwork is put together.
 - The map: fill `LevelInfo.MapPins` (and MapTitle / MapNote / MapArea / MapCameraHeight).
   `MapScreen` paints the level once from above (camera below any clouds) and stylises it.
 - Music: tunes are written as text in `MusicKit` ("C5:0.5 F5:1 r:1"), chords by name ("Gm7").
-  Hub shanty: `MusicPlayer.Compose`. Toybox: `MusicToybox.ComposeToybox` (`ToyBpm` 76, dotted crotchets in 6/8).
+  Hub shanty: `MusicPlayer.Compose`. Toybox: `MusicToybox.ComposeToybox` (`ToyBpm` 84).
 - Toybox Town's dressing is in `Level1Details.cs` (same `Level1Builder` partial class). The
   first-visit cutscene is `ToyboxIntro` (saved as hint id "L1_intro_seen"); it uses
   `PatchworkGame.StartScriptedCutscene` + `SetCutsceneCamera` to move the camera itself.
@@ -313,15 +313,13 @@ Stuff I need to remember about how Patchwork is put together.
 - If the whole game looks soft in the editor, check the Game view's Scale slider is at 1x.
 - In IMGUI code never use `GUIUtility.RotateAroundPivot` (it turns about a screen pixel and
   breaks under the UI scale); use `MapScreen.Turn` / `UIKit.IconTransformed` style matrices.
-- Toybox music ("The Patchwork Crown"): `MusicToybox.ComposeToybox`, 64 bars of 6/8. Sections
-  come from `ToySection(bar)` and `ToyStarts` (0 overture, 1 A, 2 A', 3 B, 4 C, 5 march, 6 dance,
-  7 coda in E). Chords, tune and horn line are the string tables above it, one bar per entry,
-  lengths in quavers (6 a bar). Keep tune notes on the 1st and 4th quaver inside the bar's
-  chord. Scales for the shawm's harmony and grace notes: `DDorian`, `EDorian`. `AddPad` is the
-  cheap string pad; heavy use of `AddStrings` or `AddChoir` makes the first load of the level
-  slower. The medieval instruments (`AddHurdy`, `AddDrone`, `AddRecorder`, `AddShawm`,
-  `AddLute`, `AddTambourine`, `AddChoir`, `AddBell`, `AddGranCassa`, `AddTremolo`) are in
-  `MusicKit`.
+- Toybox music ("The Patchwork Crown"): `MusicToybox.ComposeToybox`, 36 bars of 4/4 at
+  `ToyBpm` 84. Sections come from `ToySection(bar)` and `ToyStarts` (0 introit, 1 hymn quiet,
+  2 hymn full, 3 procession, 4 gloria). Chords and tune are the string tables above it, one bar per
+  entry, lengths in crotchets. Keep tune notes on beats 1 and 3 inside the bar's chord.
+  Every stem goes through `Reverb` (MusicKit) before `FinishStems`; the reverb runs round the
+  loop twice so it's seamless. `AddOrgan`, `AddMarcato` and `AddChorus` read from wavetables
+  (`Wavetable` / `Lookup`) to keep the build quick.
 - `Emote.Show(pos, kind)` pops a felt emote anywhere. `Puffballs.Ensure(kit).Add(...)` adds a
   puffball; `ChimneySmoke.Add` is called by `TownKit` for every chimney.
 - `MusicPlayer.Hush()` fades the music out and keeps it silent until the next loading screen

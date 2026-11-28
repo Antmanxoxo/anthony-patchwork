@@ -13,17 +13,13 @@ Collectibles now suit the world they're in. Golden buttons are the same everywhe
 - **Dialogue to match.** Townsfolk now talk about crown jewels instead of marbles, and a couple of lines about bubbles now say coins or pearls. The "Marble Master" and "Marble Hunter" merits are now "Crown Keeper" and "Treasure Hunter".
 
 ### "The Patchwork Crown": a new theme for Toybox Town
-Toybox Town has a new soundtrack: a grand overture followed by a medieval dance with a storybook sparkle, in 6/8 and mostly D Dorian.
-- **Overture.** A boom of bass drum and timpani, a tolling bell, a full choir and shivering strings. Low horns and strings play the new Crown theme. Flutes join for its answer, then it all falls away to a celesta twinkle as the town's music begins.
-- **The town dance.** A fiddle and recorder play the tune over a hurdy-gurdy drone, with a picked lute, frame drum and tambourine. Herald calls ring out at each new part.
-- **The soaring part.** Strings, flute, choir and harp, with the heralds' countermelody underneath.
-- **A starlit interlude** in D major, on celesta and music box.
-- **The knights' march.** The Crown theme comes back in the minor, with cellos driving underneath, snare, timpani and a fife on top.
-- **The dance at the inn.** Hurdy-gurdy, shawm and recorder, a strummed lute, sackbuts on the off-beat and tambourine on every quaver.
-- **Coda.** It goes up a step into E for the whole band, then a long roll builds back up into the overture.
-- **The band layers still work as before.** Find the lute player, trumpeter and piper and their layers join the music: lute and harp, the heralds' brass, then the recorder, flute, fife and shawm.
-- **New instruments.** Ten new synthesised instruments: hurdy-gurdy, drone strings, recorder, shawm, lute, tambourine, choir, church bell, big bass drum and string tremolo.
-- **Toys keep time.** The townsfolk bob along at the new tempo.
+Toybox Town has a new soundtrack: a holy hymn for a cathedral-sized toybox, grand but with a smile. It turns from D minor to D major, and every layer rings in a cathedral reverb.
+- **Introit.** One great chord of organ, drums and low voices together. Then bells toll over the organ's pedal while the low voices chant.
+- **The hymn.** A new hymn tune, sung by sopranos and tenors in octaves over the organ and a held choir. Strings pulse underneath, a harp rolls chords and a celesta twinkles at the end of each bar. Its answer brings in the whole cathedral: full organ, the choir in all its parts, driving strings, horns, trumpets, glockenspiel, bells and the great drums.
+- **The procession.** The toys parade in, in D major. A toy piano and glockenspiel play the tune over plucked strings going oom-pah. Flute and piccolo skip along, with a toy-soldier snare and horns on the off-beat.
+- **Gloria.** The hymn's answer once more, now in the major, with everything at once. Then a last great chord and the bells fall back to the introit.
+- **Band layers.** As the band comes home, its layers join: the harp (lute), the brass (trumpet) and the woodwinds (pipe). The organ, choir, strings and drums play the whole piece even before then.
+- **New sounds** behind it all: a pipe organ, a four-voice cathedral choir, biting string ostinatos, church bells, a big orchestral bass drum, and a reverb that wraps round the loop so the last echo rings on into the first bar.
 
 ## November 26, 2026
 

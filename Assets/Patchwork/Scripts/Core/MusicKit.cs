@@ -516,6 +516,163 @@ namespace Patchwork
             }
         }
 
+        // ------------------------------------------------------------------ Wavetables
+        //
+        // Tones whose harmonics don't change through the note (organ pipes, a choir's vowel,
+        // bowed strings) are cheaper to build from one cycle worked out in advance and read
+        // back at the note's pitch than by adding up their harmonics sample by sample.
+        const int TableSize = 2048;
+
+        // One cycle of a tone made of these harmonics (amps[0] is the fundamental).
+        protected static float[] Wavetable(float[] amps)
+        {
+            var t = new float[TableSize + 1];
+            for (int k = 0; k <= TableSize; k++)
+            {
+                float x = 2f * Mathf.PI * k / TableSize;
+                float v = 0f;
+                for (int h = 0; h < amps.Length; h++) if (amps[h] != 0f) v += amps[h] * Mathf.Sin(x * (h + 1));
+                t[k] = v;
+            }
+            return t;
+        }
+
+        // Reads a wavetable at a phase given in cycles (0..1).
+        protected static float Lookup(float[] tab, float cycles)
+        {
+            float p = cycles * TableSize;
+            int i = (int)p;
+            if (i >= TableSize) i = TableSize - 1;
+            float fr = p - i;
+            return tab[i] * (1f - fr) + tab[i + 1] * fr;
+        }
+
+        static float[] organTable, marcatoTable;
+
+        // A church organ: a principal with its octave, twelfth, fifteenth and mixture stops, a
+        // second rank tuned a hair sharp so it shimmers, and a little chiff as the pipes speak.
+        protected static void AddOrgan(float[] data, float start, float dur, float f, float vol)
+        {
+            if (organTable == null) organTable = Wavetable(new[] { 1f, 0.6f, 0.32f, 0.28f, 0f, 0.12f, 0f, 0.08f });
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.25f) * Rate);
+            float pa = 0f, pb = 0f, step = f / Rate;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                pa += step; if (pa >= 1f) pa -= 1f;
+                pb += step * 1.003f; if (pb >= 1f) pb -= 1f;
+                float v = Lookup(organTable, pa) + 0.35f * Lookup(organTable, pb);
+                if (t < 0.15f) v += Mathf.Sin(2f * Mathf.PI * pa * 5f) * Mathf.Exp(-t * 40f) * 0.25f;
+                float env = Mathf.Clamp01(t / 0.07f) * Mathf.Clamp01((dur + 0.25f - t) / 0.25f);
+                Add(data, s0 + i, v * 0.32f * env * vol);
+            }
+        }
+
+        // Strings digging in: a short, biting bowed note (two desks a hair apart), for ostinatos.
+        protected static void AddMarcato(float[] data, float start, float dur, float f, float vol)
+        {
+            if (marcatoTable == null)
+            {
+                var amps = new float[8];
+                for (int h = 0; h < 8; h++) amps[h] = 1f / (h + 1);
+                marcatoTable = Wavetable(amps);
+            }
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.05f) * Rate);
+            float pa = 0f, pb = 0f, step = f / Rate;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                pa += step; if (pa >= 1f) pa -= 1f;
+                pb += step * 1.004f; if (pb >= 1f) pb -= 1f;
+                float env = Mathf.Clamp01(t / 0.012f) * (0.6f + 0.4f * Mathf.Exp(-t * 14f)) * Mathf.Clamp01((dur + 0.05f - t) / 0.05f);
+                Add(data, s0 + i, (Lookup(marcatoTable, pa) + Lookup(marcatoTable, pb)) * 0.4f * env * vol);
+            }
+        }
+
+        // A cathedral choir: four voices a little apart, singing "ah" (or a darker "oh").
+        protected static void AddChorus(float[] data, float start, float dur, float f, float vol, bool dark)
+        {
+            int s0 = Mathf.FloorToInt(start * Rate);
+            int count = Mathf.CeilToInt((dur + 0.5f) * Rate);
+            float f1 = dark ? 450f : 730f, f2 = dark ? 800f : 1090f, f3 = dark ? 2830f : 2440f;
+            int nh = Mathf.Clamp(Mathf.FloorToInt(4500f / f), 1, 12);
+            var amps = new float[nh];
+            for (int h = 1; h <= nh; h++)
+            {
+                float fh = f * h, a = (fh - f1) / 180f, b = (fh - f2) / 220f, c = (fh - f3) / 350f;
+                amps[h - 1] = (0.06f + Mathf.Exp(-a * a) + 0.6f * Mathf.Exp(-b * b) + 0.2f * Mathf.Exp(-c * c)) / Mathf.Pow(h, 0.6f);
+            }
+            var tab = Wavetable(amps);
+            float[] det = { 0.996f, 0.999f, 1.002f, 1.005f };
+            var phase = new float[4];
+            uint noise = 5151u;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)Rate;
+                float settle = Mathf.Clamp01(t / 0.4f);
+                float w = 0f;
+                for (int k = 0; k < 4; k++)
+                {
+                    float vib = 1f + 0.006f * Mathf.Sin(2f * Mathf.PI * (4.4f + 0.4f * k) * t + k * 1.7f) * settle;
+                    phase[k] += f * det[k] * vib / Rate;
+                    if (phase[k] >= 1f) phase[k] -= 1f;
+                    w += Lookup(tab, phase[k]);
+                }
+                noise = noise * 1664525u + 1013904223u;
+                float breath = ((noise >> 9) / 4194304f - 1f) * 0.02f * Mathf.Exp(-t * 6f);
+                float env = Mathf.Clamp01(t / 0.18f) * Mathf.Clamp01((dur + 0.5f - t) / 0.5f);
+                Add(data, s0 + i, (w * 0.22f + breath) * env * vol);
+            }
+        }
+
+        // ------------------------------------------------------------------ Reverb
+        //
+        // A cathedral-sized reverb: eight damped comb filters feeding four allpasses (the
+        // classic "Freeverb" design). It runs round the loop twice and only keeps the second
+        // time, so the echo of the last bars rings on into the first.
+        static readonly int[] CombTuning = { 1557, 1617, 1491, 1422, 1277, 1356, 1188, 1116 };
+        static readonly int[] AllpassTuning = { 556, 441, 341, 225 };
+
+        protected static void Reverb(float[] data, float size, float damp, float wet, float feedback = 0.9f)
+        {
+            int n = data.Length;
+            float scale = Rate / 44100f;
+            var echo = new float[n];
+            foreach (int tuning in CombTuning)
+            {
+                int d = (int)(tuning * scale * size);
+                var buf = new float[d];
+                int idx = 0;
+                float lp = 0f;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int i = 0; i < n; i++)
+                    {
+                        float o = buf[idx];
+                        lp = (1f - damp) * o + damp * lp;
+                        buf[idx] = data[i] + feedback * lp;
+                        if (++idx >= d) idx = 0;
+                        if (pass == 1) echo[i] += o * 0.04f;
+                    }
+            }
+            foreach (int tuning in AllpassTuning)
+            {
+                int d = (int)(tuning * scale);
+                var buf = new float[d];
+                int idx = 0;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int i = 0; i < n; i++)
+                    {
+                        float x = echo[i], old = buf[idx];
+                        buf[idx] = x + old * 0.5f;
+                        if (++idx >= d) idx = 0;
+                        if (pass == 1) echo[i] = old - x;
+                    }
+            }
+            for (int i = 0; i < n; i++) data[i] += echo[i] * wet;
+        }
+
         // Peak-normalises a set of stems together and turns them into looping clips.
         protected static AudioClip[] FinishStems(float[][] data, string prefix, string[] names, float cutoff)
         {
