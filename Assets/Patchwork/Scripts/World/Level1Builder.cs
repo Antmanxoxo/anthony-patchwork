@@ -164,6 +164,7 @@ namespace Patchwork
             CityClearance(kit);
             Depth(kit);   // (after the tidy-up, which would otherwise clear some of it away)
             Cohesion(kit);   // the old town's lanes and terraces, filled in round everything else
+            Countryways(kit);   // fingerposts and names for the ways through the country
             Declutter.Run(kit.Root);   // props built by different parts of the level, kept out of each other
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");

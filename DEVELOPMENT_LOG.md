@@ -4,6 +4,18 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 28, 2026
 
+### The country round the town, joined up
+The countryside now hangs together the way the town does: everywhere out there is on a way to somewhere, and every way says where it goes.
+- **Two kinds of way.** Lanes are earth tracks with grassy verges, like the King's Road and the gate tracks; they run between the gates and the farmland. Footpaths are stepping stones, mossy in the woods; they wander through the wilder land.
+- **The East Lane** (new) runs outside the east wall, from the Pod's meadow path past the Tilting Rings to the East Gate, then north past the Wildflower Meadow to Patchwork Farm.
+- **New footpaths:**
+  - **West of the ravine:** from the clothesline crossing, round the foot of Spindle Hill to the Woodcutters' Camp and the old watchtower. From there one path goes north through Westwood to Toadstool Dell, and another goes south into Whispering Wood by its camp. A path down the ravine's edge joins the Whispering Wood paths, and another runs from the Dell past the button stones and the tape-measure bridge. Everything west of the ravine is now one walkable country.
+  - **The South Bank:** from the Button Orchard down behind the Lists' stand, then along the river past the Weft Mill and round behind the windmill to the Pod's meadow.
+  - **The Ford Path:** from the North Gate track, through the North Orchard, over the Weft Ford and round the north fields to the farm.
+- **Fingerposts** stand where the ways meet. Each arm is painted the colour of where it goes, in the same language as the town's fingerposts: red to town, green to the woods, pink to Spindle Hill and the Dell, wheat to the fields and the farm, teal to the river and the South Bank, and cream to the Pod. The gate tracks' own signposts use the same colours now.
+- **Trees, fields and everything else out in the country keep off the ways**, so no path runs under a tree or through a hedge.
+- **Every stretch of country is named on the map.** New names are Westwood, Weft Fields, the North Orchard and the South Bank, and the East Lane is marked.
+
 ### Toybox Town reads as one town
 The town has been pulled together so it feels like a place that grew up over the years, not a heap of things put down in a field.
 - **Two quarters, two looks.** The Old Town inside the old walls flies red: warm red tile roofs, cream and rose plaster, red and green shutters, and red and gold bunting. The Common Quarter across the canal flies blue: blue-grey slate, white and ochre limewash, blue and teal shutters, and blue and cream bunting. The battlements were already painted red and blue, so the walls, roofs and flags now all agree. The keep's end of town has grey slate, and the cottages out in the country keep their thatch. Both quarters are named on the map.
@@ -11,9 +23,9 @@ The town has been pulled together so it feels like a place that grew up over the
   - **Chimney Lane** runs along the front of the Chimney Lane terraces and out to the south bridge.
   - **The Old Quay** runs down the old town's side of the canal, tying together all four ways across it: the south, east and north bridges and the xylophone bridge.
   - **Tower Walk** goes from the square, through the clock tower's arch, to the barracks.
-  - **Postern Lane** leaves the square's north-west corner, climbs up the inside of the west wall and goes out through the postern to the carousel and the Tournament Green.
+  - **Maze Lane** leaves the square's north-west corner and leads round to the gate of the Bramble Maze, which keeps the green inside the west wall.
   - **Domino Lane** leads in from the quay to the start of the domino run.
-- **New terraces** line the lanes where the Old Town was still bare grass: a row along the inside of the west wall, another across Postern Lane backing onto the barracks hedge, and a row facing the old terraces across Chimney Lane. There are 15 houses, with a spool-maker's and a hatter's among them. Each is only built if its plot is clear. Small plain things in the way (a crate, a flower pot) are moved aside, but anything that does something, or anything big, keeps the plot empty.
+- **New terraces** line Chimney Lane where the Old Town was still bare grass: a row of five houses, a hatter's among them, facing the old terraces across the lane. Each is only built if its plot is clear. Small plain things in the way (a crate, a flower pot) are moved aside, but anything that does something, or anything big, keeps the plot empty.
 - **Street furniture with a rhythm.** Lamps stand at a steady pace along the new lanes; on the quay they hang out over the water. Red and gold bunting crosses the lanes between the houses. Fingerposts stand at the junctions, each arm painted the colour of where it points: red for the Old Town's lanes, blue for the Common Quarter across the canal, gold for the Wedding Square.
 - **Tidier corners.** Small things standing in the middle of the new lanes are moved out of the way, and two of the square's outer corner trees now stand clear of the new streets.
 

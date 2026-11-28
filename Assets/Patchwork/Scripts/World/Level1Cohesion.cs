@@ -16,10 +16,10 @@ namespace Patchwork
     //       the Old Quay   down the old town's side of the canal, tying together all four ways
     //                      across it (the south, east and north bridges and the xylophone bridge)
     //       Tower Walk     from the square through the clock tower's arch to the barracks
-    //       Postern Lane   from the square's north-west corner, up the inside of the west wall
-    //                      and out through the postern to the carousel and the Tournament Green
+    //       Maze Lane      from the square's north-west corner round to the gate of the
+    //                      Bramble Maze, which keeps the green inside the west wall
     //       Domino Lane    a short way in from the quay to the start of the domino run
-    //   - Terraces along those lanes, where the old town was still bare grass, so the streets
+    //   - Terraces along Chimney Lane, where the old town was still bare grass, so the streets
     //     have walls and the old town fills its walls the way a real one does. Each house is
     //     only built if its plot is clear: small plain things (a crate, a flower pot) are moved
     //     out of the way, but anything that does something, and anything big, keeps the plot
@@ -116,7 +116,7 @@ namespace Patchwork
 
         const float ChimneyLaneZ = -39.8f, ChimneyLaneWidth = 4.4f;
         const float QuayX = 30f, QuayWidth = 3f;
-        const float PosternX = -27.4f, PosternWidth = 3.6f;
+        const float MazeLaneWidth = 3.6f;
         const float TerraceGap = 0.2f;
 
         static readonly Vector2[] ChimneyLaneWest = { new Vector2(-34.6f, ChimneyLaneZ), new Vector2(-4.2f, ChimneyLaneZ) };
@@ -124,11 +124,11 @@ namespace Patchwork
         static readonly Vector2[] OldQuay = { new Vector2(QuayX, ChimneyLaneZ + ChimneyLaneWidth * 0.5f), new Vector2(QuayX, 62f) };
         static readonly Vector2[] TowerWalk = { new Vector2(0f, 16f), new Vector2(0f, 33.5f) };
         // (It starts under the square and comes out at its north-west corner, between the bakery
-        // and the corner tree, then turns up the inside of the west wall to the postern.)
-        static readonly Vector2[] PosternLane =
+        // and the corner tree, then turns to stop just short of the maze's gate at (-26.3, 31).)
+        static readonly Vector2[] MazeLane =
         {
-            new Vector2(-11.5f, 13.8f), new Vector2(-16f, 19.2f), new Vector2(-18.2f, 23.6f), new Vector2(-26f, 23.6f),
-            new Vector2(PosternX, 25.2f), new Vector2(PosternX, 51f), new Vector2(-30.4f, 55f), new Vector2(-30.4f, 61.5f),
+            new Vector2(-11.5f, 13.8f), new Vector2(-16f, 19.2f), new Vector2(-18.2f, 23.6f), new Vector2(-24.6f, 23.6f),
+            new Vector2(-26.3f, 25.4f), new Vector2(-26.3f, 29.5f),
         };
         static readonly Vector2[] DominoLane = { new Vector2(QuayX - QuayWidth * 0.5f, 30.4f), new Vector2(22f, 30.4f) };
 
@@ -161,23 +161,16 @@ namespace Patchwork
             PaveLane(kit, "ChimneyLane", ChimneyLaneWest, ChimneyLaneWidth, setts, null);
             PaveLane(kit, "ChimneyLane", ChimneyLaneEast, ChimneyLaneWidth, setts, null);
             PaveLane(kit, "OldQuay", OldQuay, QuayWidth, flags, null);
-            // (Where Tower Walk and Postern Lane run under the square, nothing on the square is
+            // (Where Tower Walk and Maze Lane run under the square, nothing on the square is
             // moved: only from its edge on.)
             PaveLane(kit, "TowerWalk", TowerWalk, 3.4f, setts, new Vector2(0f, 19.4f));
-            PaveLane(kit, "PosternLane", PosternLane, PosternWidth, setts, new Vector2(-12.5f, 15f));
+            PaveLane(kit, "MazeLane", MazeLane, MazeLaneWidth, setts, new Vector2(-12.5f, 15f));
             PaveLane(kit, "DominoLane", DominoLane, 3f, setts, null);
 
             // ---- The terraces. Fronts line up along the lane; heights change from house to house
             // (no two neighbours the same, so their roofs never lie in one plane). Everything
             // from here on is new, and doesn't count against the next plot.
             firstNew = kit.Root.childCount;
-            float westFront = PosternX - PosternWidth * 0.5f - 0.3f, eastFront = PosternX + PosternWidth * 0.5f + 0.4f;
-            // Along the west wall, facing east (round the wall tower at z 38).
-            var wallA = Terrace(kit, 90f, westFront, 26.4f, new[] { 4.6f, 4.8f }, new[] { 7.2f, 6.4f }, new[] { 6f, 6f }, null);
-            var wallB = Terrace(kit, 90f, westFront, 40.4f, new[] { 5f, 4.6f }, new[] { 6.6f, 7.8f }, new[] { 6f, 6f }, null);
-            // Across the lane, backing onto the barracks hedge, facing west.
-            var postern = Terrace(kit, -90f, eastFront, 27f, new[] { 5f, 4.4f, 5.2f, 4.6f, 5f, 4f }, new[] { 6.8f, 7.6f, 6.2f, 7f, 8f, 6.4f },
-                new[] { 6.4f, 6.2f, 6.4f, 6f, 6.4f, 6.2f }, new[] { TownKit.Sign.None, TownKit.Sign.Spool });
             // The north side of Chimney Lane, facing the old terraces across it.
             float chimneyFront = ChimneyLaneZ + ChimneyLaneWidth * 0.5f + 0.2f;
             var chimneyWest = Terrace(kit, 180f, chimneyFront, -33.3f, new[] { 4.8f, 4.6f, 4.8f }, new[] { 6.6f, 7.4f, 6.2f }, new[] { 6f, 6f, 6f },
@@ -191,7 +184,7 @@ namespace Patchwork
             {
                 new Vector3(-30f, 0f, ChimneyLaneZ + 1.8f), new Vector3(-16f, 0f, ChimneyLaneZ - 1.8f), new Vector3(10.5f, 0f, ChimneyLaneZ + 1.8f), new Vector3(22.4f, 0f, ChimneyLaneZ - 1.8f),
                 new Vector3(QuayX + 1.1f, 0f, -28f), new Vector3(QuayX + 1.1f, 0f, -16f), new Vector3(QuayX + 1.1f, 0f, 14f), new Vector3(QuayX + 1.1f, 0f, 27f), new Vector3(QuayX + 1.1f, 0f, 50f),
-                new Vector3(PosternX - 1.4f, 0f, 31.1f), new Vector3(PosternX - 1.4f, 0f, 38.2f), new Vector3(PosternX - 1.4f, 0f, 45.5f), new Vector3(-23f, 0f, 25f),
+                new Vector3(-23f, 0f, 25f),
                 new Vector3(25f, 0f, 29.3f),
             };
             int lit = 0;
@@ -199,9 +192,6 @@ namespace Patchwork
                 if (SpotFree(p, 0.35f)) { TownKit.StreetLamp(kit, new Vector3(p.x, 0.03f, p.z)); lit++; }
 
             // ---- Bunting across the lanes, where there are houses on both sides to hang it from.
-            if (wallA[0] && postern[0]) kit.Bunting(new Vector3(westFront - 0.1f, 5.2f, 29.2f), new Vector3(eastFront + 0.1f, 5.2f, 29.6f), OldTownBunting);
-            if (wallB[0] && postern[3]) kit.Bunting(new Vector3(westFront - 0.1f, 5.2f, 43f), new Vector3(eastFront + 0.1f, 5.2f, 43.4f), OldTownBunting);
-            if (wallB[1] && postern[4]) kit.Bunting(new Vector3(westFront - 0.1f, 5.2f, 48.2f), new Vector3(eastFront + 0.1f, 5.2f, 48.6f), OldTownBunting);
             float southFronts = ChimneyLaneZ - ChimneyLaneWidth * 0.5f - 0.1f;
             if (chimneyWest[1]) kit.Bunting(new Vector3(-26f, 5.2f, southFronts), new Vector3(-26.2f, 5.2f, chimneyFront + 0.1f), OldTownBunting);
             if (chimneyWest[2]) kit.Bunting(new Vector3(-19.6f, 5.2f, southFronts), new Vector3(-19.8f, 5.2f, chimneyFront + 0.1f), OldTownBunting);
@@ -221,8 +211,8 @@ namespace Patchwork
             pins.Add(new MapPin("Common Quarter", new Vector3(64f, 0f, 66f), MapPin.Kind.Area));
             pins.Add(new MapPin("Old Quay", new Vector3(QuayX, 0f, 20f)));
 
-            int built = HowMany(wallA) + HowMany(wallB) + HowMany(postern) + HowMany(chimneyWest) + HowMany(chimneyEast);
-            Debug.Log("[Level1] Old town: " + built + " of 15 new houses built, " + lit + " lamps lit.");
+            int built = HowMany(chimneyWest) + HowMany(chimneyEast);
+            Debug.Log("[Level1] Old town: " + built + " of 5 new houses built, " + lit + " lamps lit.");
             plotRenderers = null;
             clearableCache.Clear();
             meshVerts.Clear();

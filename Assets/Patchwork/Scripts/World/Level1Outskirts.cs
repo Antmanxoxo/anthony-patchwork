@@ -28,6 +28,7 @@ namespace Patchwork
             lanes.Clear();
             foreach (var t in TrailLines()) Lane(t);
             foreach (var t in ForestPaths) Lane(t);
+            foreach (var t in CountryLaneLines()) Lane(t);   // (the East Lane, built later with the gate tracks)
             Physics.SyncTransforms();
             RavineCrossings(kit);
             Physics.SyncTransforms();
@@ -1406,7 +1407,7 @@ namespace Patchwork
         // Every trail between the areas (kept clear of trees and props, then laid with stones).
         static Vector3[][] TrailLines()
         {
-            return new[]
+            var lines = new List<Vector3[]>
             {
                 // The Pod's meadow, over the canal footbridge, through the orchard, over the ravine
                 // footbridge and into the wood.
@@ -1422,6 +1423,9 @@ namespace Patchwork
                 // The picnic park west to the button-stones postern (and over the ravine to the dell).
                 new[] { new Vector3(-16f, 0f, 82f), new Vector3(-26f, 0f, 81f), new Vector3(-34f, 0f, 80.5f) },
             };
+            // ...and the footpaths that join up the rest of the country (see Level1Countryways).
+            lines.AddRange(Footpaths);
+            return lines.ToArray();
         }
 
         static void Trails(LevelKit kit)
