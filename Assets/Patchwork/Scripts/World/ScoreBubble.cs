@@ -130,27 +130,74 @@ namespace Patchwork
         ScoreBubble Make(Vector3 pos, int value, bool forPool)
         {
             float r = value >= 50 ? 0.5f : 0.33f;
+            var theme = CollectibleTheme.Current;
             var b = kit.Volume<ScoreBubble>(pos, Vector3.one * (value >= 50 ? 1.7f : 1.35f), value >= 100 ? "GoldBubble" : "ScoreBubble");
             b.transform.SetParent(transform, true);
             b.Value = value;
             b.FromBurst = forPool;
             b.Home = pos;
             b.Phase = (pos.x * 0.37f + pos.z * 0.61f) % 6.28f;
-            Color tint = value >= 100 ? new Color(1f, 0.82f, 0.3f) : value >= 50 ? new Color(1f, 0.62f, 0.78f) : new Color(0.6f, 0.85f, 1f);
+            Color tint = theme.PointTint(value);
             b.Tint = tint;
             var vis = new GameObject("Visual").transform;
             vis.SetParent(b.transform, false);
             b.Visual = vis;
-            var skin = value >= 100 ? PatchworkAssets.Glow(tint, 0.9f) : PatchworkAssets.Bubble(new Color(tint.r, tint.g, tint.b, 0.55f));
-            var shell = kit.Deco(PrimitiveType.Sphere, Vector3.zero, Vector3.one * r * 2f, skin, default(Vector3), vis);
-            shell.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var core = kit.Deco(PrimitiveType.Sphere, Vector3.zero, Vector3.one * r * 0.9f, PatchworkAssets.Glow(tint, 1.2f), default(Vector3), vis);
-            core.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var shine = kit.Deco(PrimitiveType.Sphere, new Vector3(-r * 0.4f, r * 0.45f, -r * 0.4f), new Vector3(r * 0.4f, r * 0.25f, r * 0.12f), PatchworkAssets.Glow(Color.white, 1f), new Vector3(0f, 0f, 35f), vis);
-            shine.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (theme.Points == PointsLook.Coins) CoinLook(vis, r, value, tint);
+            else if (theme.Points == PointsLook.Pearls) PearlLook(vis, r, value, tint);
+            else BubbleLook(vis, r, value, tint);
             if (forPool) b.gameObject.SetActive(false);
             else all.Add(b);
             return b;
+        }
+
+        Transform Part(PrimitiveType type, Vector3 at, Vector3 size, Material mat, Vector3 euler, Transform parent)
+        {
+            var t = kit.Deco(type, at, size, mat, euler, parent);
+            t.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return t;
+        }
+
+        // A see-through bubble with a glowing heart (the gold one glows all through).
+        void BubbleLook(Transform vis, float r, int value, Color tint)
+        {
+            var skin = value >= 100 ? PatchworkAssets.Glow(tint, 0.9f) : PatchworkAssets.Bubble(new Color(tint.r, tint.g, tint.b, 0.55f));
+            Part(PrimitiveType.Sphere, Vector3.zero, Vector3.one * r * 2f, skin, default(Vector3), vis);
+            Part(PrimitiveType.Sphere, Vector3.zero, Vector3.one * r * 0.9f, PatchworkAssets.Glow(tint, 1.2f), default(Vector3), vis);
+            Part(PrimitiveType.Sphere, new Vector3(-r * 0.4f, r * 0.45f, -r * 0.4f), new Vector3(r * 0.4f, r * 0.25f, r * 0.12f), PatchworkAssets.Glow(Color.white, 1f), new Vector3(0f, 0f, 35f), vis);
+        }
+
+        // Toybox Town: a coin standing on its edge, turning. A copper penny, a silver groat, or a
+        // big gold crown with a little crown stamped on it.
+        void CoinLook(Transform vis, float r, int value, Color tint)
+        {
+            float d = r * 2.1f;
+            var metal = PatchworkAssets.Glow(tint, value >= 100 ? 0.75f : 0.45f);
+            var rim = PatchworkAssets.Glow(Color.Lerp(tint, Color.black, 0.25f), 0.35f);
+            var face = PatchworkAssets.Glow(Color.Lerp(tint, Color.white, 0.35f), value >= 100 ? 0.9f : 0.55f);
+            Part(PrimitiveType.Cylinder, Vector3.zero, new Vector3(d, r * 0.1f, d), rim, new Vector3(90f, 0f, 0f), vis);
+            Part(PrimitiveType.Cylinder, Vector3.zero, new Vector3(d * 0.86f, r * 0.13f, d * 0.86f), metal, new Vector3(90f, 0f, 0f), vis);
+            Part(PrimitiveType.Cylinder, Vector3.zero, new Vector3(d * 0.5f, r * 0.16f, d * 0.5f), face, new Vector3(90f, 0f, 0f), vis);
+            if (value >= 100)
+            {
+                // The crown stamped on both faces.
+                for (int s = -1; s <= 1; s += 2)
+                {
+                    float z = s * r * 0.17f;
+                    Part(PrimitiveType.Cube, new Vector3(0f, -r * 0.08f, z), new Vector3(r * 0.62f, r * 0.2f, r * 0.04f), metal, default(Vector3), vis);
+                    for (int k = -1; k <= 1; k++)
+                        Part(PrimitiveType.Cube, new Vector3(k * r * 0.24f, r * (k == 0 ? 0.2f : 0.12f), z), new Vector3(r * 0.13f, r * (k == 0 ? 0.36f : 0.24f), r * 0.04f), metal, default(Vector3), vis);
+                }
+            }
+            Part(PrimitiveType.Sphere, new Vector3(-r * 0.35f, r * 0.4f, -r * 0.12f), new Vector3(r * 0.3f, r * 0.16f, r * 0.08f), PatchworkAssets.Glow(Color.white, 1f), new Vector3(0f, 0f, 35f), vis);
+        }
+
+        // The Oceanic Museum: a pearl, white, pink or gold, with a soft sheen.
+        void PearlLook(Transform vis, float r, int value, Color tint)
+        {
+            float d = r * (value >= 100 ? 1.9f : 1.6f);
+            Part(PrimitiveType.Sphere, Vector3.zero, Vector3.one * d, PatchworkAssets.Glow(tint, value >= 100 ? 0.7f : 0.35f), default(Vector3), vis);
+            Part(PrimitiveType.Sphere, new Vector3(r * 0.06f, -r * 0.05f, r * 0.06f), Vector3.one * d * 1.04f, PatchworkAssets.Bubble(new Color(1f, 0.9f, 0.97f, 0.25f)), default(Vector3), vis);
+            Part(PrimitiveType.Sphere, new Vector3(-d * 0.2f, d * 0.24f, -d * 0.24f), new Vector3(d * 0.22f, d * 0.14f, d * 0.08f), PatchworkAssets.Glow(Color.white, 1.1f), new Vector3(0f, 0f, 35f), vis);
         }
 
         // Throws a handful of bubbles out of a spot; they fly back to Patch on their own.
@@ -362,6 +409,12 @@ namespace Patchwork
 
         static void Wobble(ScoreBubble b, float t)
         {
+            // Coins turn; bubbles and pearls wobble.
+            if (CollectibleTheme.Current.Points == PointsLook.Coins)
+            {
+                b.Visual.localRotation = Quaternion.Euler(0f, t * 150f + b.Phase * 57f, 0f);
+                return;
+            }
             float w = Mathf.Sin(t * 5f + b.Phase) * 0.06f;
             b.Visual.localScale = new Vector3(1f + w, 1f - w, 1f + w);
         }

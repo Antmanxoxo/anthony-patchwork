@@ -1186,14 +1186,31 @@ namespace Patchwork
             var vis = new GameObject("Visual").transform;
             vis.SetParent(h.transform, false);
             HeartShape(kit, vis, 0.9f, PatchworkAssets.Glow(new Color(1f, 0.78f, 0.35f), 0.45f));
-            // A loop of pink thread circling it.
+            // A loop of pink thread circling it (strung with pearls in the museum).
             var ring = new GameObject("Ring").transform;
             ring.SetParent(vis, false);
+            var look = CollectibleTheme.Current.Heart;
             var pink = PatchworkAssets.Glow(new Color(1f, 0.55f, 0.7f), 0.6f);
+            var pearl = PatchworkAssets.Glow(new Color(0.97f, 0.95f, 0.92f), 0.5f);
             for (int i = 0; i < 14; i++)
             {
                 float a = i / 14f * Mathf.PI * 2f;
-                kit.Deco(PrimitiveType.Sphere, new Vector3(Mathf.Cos(a) * 1.05f, 0f, Mathf.Sin(a) * 1.05f), Vector3.one * 0.13f, pink, default(Vector3), ring);
+                bool isPearl = look == HeartLook.Pearled && i % 2 == 0;
+                kit.Deco(PrimitiveType.Sphere, new Vector3(Mathf.Cos(a) * 1.05f, 0f, Mathf.Sin(a) * 1.05f), Vector3.one * (isPearl ? 0.17f : 0.13f), isPearl ? pearl : pink, default(Vector3), ring);
+            }
+            if (look == HeartLook.Crowned)
+            {
+                // Toybox Town: a little gold crown on top, set with a red jewel.
+                var gold = PatchworkAssets.Glow(new Color(1f, 0.8f, 0.3f), 0.7f);
+                kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.62f, 0f), new Vector3(0.62f, 0.07f, 0.4f), gold, default(Vector3), vis);
+                for (int k = 0; k < 5; k++)
+                {
+                    float a = k / 5f * Mathf.PI * 2f;
+                    var p = new Vector3(Mathf.Cos(a) * 0.29f, 0.78f, Mathf.Sin(a) * 0.18f);
+                    kit.Deco(PrimitiveType.Cube, p, new Vector3(0.08f, 0.2f, 0.08f), gold, new Vector3(0f, -a * Mathf.Rad2Deg, 0f), vis);
+                    kit.Deco(PrimitiveType.Sphere, p + Vector3.up * 0.12f, Vector3.one * 0.07f, gold, default(Vector3), vis);
+                }
+                kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.64f, -0.2f), Vector3.one * 0.1f, PatchworkAssets.Glow(new Color(0.9f, 0.2f, 0.3f), 1.1f), default(Vector3), vis);
             }
             var lightGo = new GameObject("Glow");
             lightGo.transform.SetParent(h.transform, false);

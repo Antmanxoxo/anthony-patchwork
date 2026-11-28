@@ -98,7 +98,7 @@ namespace Patchwork
             {
                 string[][] hints =
                 {
-                    new[] { "Welcome, welcome! Mind the shelves, everything's for sale. Except the marble on the top shelf. That's a secret.", "There are fourteen secret marbles hidden in Toybox Town, you know. Hardly anyone finds them all." },
+                    new[] { "Welcome, welcome! Mind the shelves, everything's for sale. Except the jewel on the top shelf. That's a secret.", "There are twenty-seven jewels from the old crown hidden round Toybox Town, you know. Hardly anyone finds them all." },
                     new[] { "Ever played the music box? Lovely little tune. I hear someone wrote it on a sign by the xylophone bridge..." },
                     new[] { "A little jack-in-the-box keeps hiding round town. Listen for giggling!" },
                     new[] { "Things sparkle in the grass sometimes. Have a dig with your hands!" },

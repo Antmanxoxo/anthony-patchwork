@@ -406,7 +406,7 @@ namespace Patchwork
             Person(kit, new Vector3(6.5f, 0f, -118.5f), 200f, ToyNpc.Kind.Nutcracker, "Ticket-master Tock", new Color(0.2f, 0.25f, 0.55f), new Color(1f, 0.8f, 0.35f), 0.82f, () => new[]
             {
                 "Evening! We're closed, strictly speaking. But the fish don't keep hours, and neither do I.",
-                "In you go. Atrium first, then the Hall of Deep Time on your left. Follow the bubbles and you can't go wrong.",
+                "In you go. Atrium first, then the Hall of Deep Time on your left. Follow the pearls and you can't go wrong.",
                 "The Observatory lift wants three Heartstrings before it'll budge. Don't ask me why. It's older than I am."
             });
             Plaque(kit, new Vector3(-6.5f, 0f, -118.5f), 180f, "The Oceanic Museum",

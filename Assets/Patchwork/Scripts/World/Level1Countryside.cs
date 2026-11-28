@@ -243,7 +243,7 @@ namespace Patchwork
             var herald = Toy(kit, c + new Vector3(-2f, 1.52f, halfW + 3.8f), 180f, ToyNpc.Kind.Bird, "Herald Fanfaronne", new Color(0.95f, 0.78f, 0.3f), KnightRed, ToyNpc.Instrument.Trumpet, 1.3f, new Color(0.85f, 0.65f, 0.25f));
             herald.Lines = () => new[] { "Hear ye, hear ye! Welcome to the Lists, where the bravest toys in the box ride at the tilt!",
                                          "Sir Thimble of the Red rides against Dame Bobbin of the Blue, at noon. Or whenever the Fray stops blowing their tents about.",
-                                         "No horse? No matter! Run the lane to the quintain and catch every bubble. That's how the squires practise." };
+                                         "No horse? No matter! Run the lane to the quintain and catch every coin. That's how the squires practise." };
             var knight = Toy(kit, c + new Vector3(-halfL - 0.6f, 0.05f, 0.6f), 90f, ToyNpc.Kind.TinSoldier, "Sir Thimble", KnightRed, new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.72f, new Color(0.7f, 0.25f, 0.25f));
             knight.Lines = () => new[] { "Sir Thimble of the Red, champion of the Lists three years running! Well, two. Dame Bobbin had a very good year.",
                                          "A knight's lance is just a very long knitting needle, if you think about it. Which I try not to." };

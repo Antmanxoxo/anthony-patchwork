@@ -220,7 +220,7 @@ namespace Patchwork
             {
                 case 1: UIKit.Heart(ic, 30f, new Color(1f, 0.72f, 0.3f, a)); break;
                 case 2: UIKit.Icon(new Rect(ic.x - 16f, ic.y - 16f, 32f, 32f), PatchworkAssets.IconButton, new Color(1f, 1f, 1f, a)); break;
-                case 3: DrawMarbleIcon(ic, 30f, Time.unscaledTime * 0.3f); break;
+                case 3: CollectibleTheme.Current.DrawSecretIcon(ic, 30f, Time.unscaledTime * 0.3f); break;
                 case 4: UIKit.Icon(new Rect(ic.x - 15f, ic.y - 15f, 30f, 30f), PatchworkAssets.IconYarn, new Color(1f, 1f, 1f, a)); break;
                 default: UIKit.Icon(new Rect(ic.x - 15f, ic.y - 15f, 30f, 30f), UIArt.IconNote, new Color(0.75f, 0.35f, 0.3f, a)); break;
             }
@@ -575,7 +575,7 @@ namespace Patchwork
             {
                 var mr = new Rect(28f, y, 230f, 70f);
                 UIKit.Panel(mr, new Color(0.93f, 0.97f, 1f, 0.94f), new Color(0.4f, 0.65f, 0.95f, 0.9f), 20f);
-                DrawMarbleIcon(new Vector2(mr.x + 42f, mr.y + 35f), 48f, Time.unscaledTime * 0.3f);
+                CollectibleTheme.Current.DrawSecretIcon(new Vector2(mr.x + 42f, mr.y + 35f), 48f, Time.unscaledTime * 0.3f);
                 UIKit.Label(new Rect(mr.x + 80f, mr.y + 10f, 140f, 50f), level.SecretCount() + " / " + level.SecretIds.Count,
                     UIKit.Style(28, true, TextAnchor.MiddleLeft, new Color(0.2f, 0.3f, 0.55f)));
                 y += 82f;
@@ -1129,22 +1129,12 @@ namespace Patchwork
             float y = 130f - (1f - tin) * 260f - tout * 260f;
             var r = new Rect((UIKit.Width - 560f) * 0.5f, y, 560f, 150f);
             UIKit.Panel(r, new Color(0.93f, 0.97f, 1f, 0.97f), new Color(0.4f, 0.65f, 0.95f, 0.9f), 24f);
-            DrawMarbleIcon(new Vector2(r.x + 80f, r.y + 75f), 104f, age);
+            CollectibleTheme.Current.DrawSecretIcon(new Vector2(r.x + 80f, r.y + 75f), 104f, age);
             var ink = UIKit.Ink;
             UIKit.Label(new Rect(r.x + 160f, r.y + 18f, 380f, 34f), "SECRET!", UIKit.Style(24, true, TextAnchor.MiddleLeft, new Color(0.3f, 0.5f, 0.85f)));
-            UIKit.Label(new Rect(r.x + 160f, r.y + 52f, 380f, 46f), "Secret Marble", UIKit.Style(34, true, TextAnchor.MiddleLeft, ink));
+            UIKit.Label(new Rect(r.x + 160f, r.y + 52f, 380f, 46f), CollectibleTheme.Current.SecretName, UIKit.Style(CollectibleTheme.Current.SecretName.Length > 14 ? 28 : 34, true, TextAnchor.MiddleLeft, ink));
             UIKit.Label(new Rect(r.x + 160f, r.y + 98f, 380f, 30f), Game.Level.SecretCount() + " of " + Game.Level.SecretIds.Count + " found",
                 UIKit.Style(20, false, TextAnchor.MiddleLeft, new Color(ink.r, ink.g, ink.b, 0.75f)));
-        }
-
-        // A glass marble with a swirl, drawn flat.
-        static void DrawMarbleIcon(Vector2 c, float d, float spin)
-        {
-            UIKit.Circle(c, d, new Color(0.75f, 0.88f, 1f));
-            UIKit.Circle(c + new Vector2(Mathf.Cos(spin * 3f) * d * 0.12f, Mathf.Sin(spin * 3f) * d * 0.12f), d * 0.55f, new Color(1f, 0.55f, 0.7f, 0.9f));
-            UIKit.Circle(c - new Vector2(Mathf.Cos(spin * 3f) * d * 0.14f, Mathf.Sin(spin * 3f) * d * 0.14f), d * 0.35f, new Color(0.45f, 0.8f, 1f, 0.9f));
-            UIKit.Circle(c + new Vector2(-d * 0.2f, -d * 0.22f), d * 0.2f, new Color(1f, 1f, 1f, 0.85f));
-            UIKit.CircleOutline(c, d, new Color(1f, 1f, 1f, 0.7f), 3f);
         }
 
         void DrawPrizeCard()
@@ -1288,8 +1278,8 @@ namespace Patchwork
                         UIKit.Icon(new Rect(ic.x - 32f, ic.y - 32f, 64f, 64f), PatchworkAssets.IconYarn, Color.white);
                         num = Game.ThreadsCollected + " / " + Game.Level.ThreadTotal; label = "threads"; break;
                     default:
-                        DrawMarbleIcon(ic, 60f, Time.unscaledTime * 0.3f);
-                        num = Game.Level.SecretCount() + " / " + Game.Level.SecretIds.Count; label = "secret marbles"; break;
+                        CollectibleTheme.Current.DrawSecretIcon(ic, 60f, Time.unscaledTime * 0.3f);
+                        num = Game.Level.SecretCount() + " / " + Game.Level.SecretIds.Count; label = CollectibleTheme.Current.SecretPlural.ToLowerInvariant(); break;
                 }
                 UIKit.Label(new Rect(tile.x, tile.y + 88f, tile.width, 36f), num, count);
                 UIKit.Label(new Rect(tile.x, tile.y + 122f, tile.width, 24f), label, what);

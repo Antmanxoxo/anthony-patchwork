@@ -183,8 +183,8 @@ namespace Patchwork
                 if (level.SecretIds.Count > 0)
                     log.Add(new QuestEntry
                     {
-                        Id = "marbles", Type = QuestEntry.Kind.Collection, Title = "Secret Marbles", Giver = "Tucked away",
-                        Summary = "Glass marbles hidden in the places people don't usually look.",
+                        Id = "marbles", Type = QuestEntry.Kind.Collection, Title = CollectibleTheme.Current.SecretPlural, Giver = "Tucked away",
+                        Summary = CollectibleTheme.Current.SecretSummary,
                         Done = level.SecretCount() >= level.SecretIds.Count,
                     }.Step(level.SecretCount() + " of " + level.SecretIds.Count + " found", level.SecretCount() >= level.SecretIds.Count));
             }

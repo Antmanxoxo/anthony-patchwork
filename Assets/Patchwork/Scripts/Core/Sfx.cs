@@ -56,6 +56,8 @@ namespace Patchwork
         Chime,         // one wind-chime tube (pitch it)
         // Score, prizes and stickers
         ScoreBubble,   // a score bubble (pitched up the scale as a chain builds)
+        CoinClink,     // a coin, in Toybox Town (as ScoreBubble)
+        PearlPlink,    // a pearl, in the Oceanic Museum (as ScoreBubble)
         PrizeFanfare,  // a prize bubble popping open
         StickerSlap,   // a sticker going on
         StickerPeel,   // a sticker coming off
@@ -548,6 +550,11 @@ namespace Patchwork
                 (Sine(t, 1046.5f) + Sine(t, 1046.5f * 2.76f) * 0.3f * Mathf.Exp(-t * 4f)) * Mathf.Clamp01(t / 0.002f) * Mathf.Exp(-t * 2.4f) * 0.35f, 10000f);
             clips[SfxId.ScoreBubble] = Make("scorebubble", 0.22f, (t, d) =>
                 (Sine(t, 880f) * 0.6f + Sine(t, 1760f) * 0.25f * Mathf.Exp(-t * 30f) + Bloop(t, 600f, 0.05f) * 0.3f) * Mathf.Clamp01(t / 0.002f) * Mathf.Exp(-t * 14f) * 0.45f, 9000f);
+            clips[SfxId.CoinClink] = Make("coinclink", 0.3f, (t, d) =>
+                (Sine(t, 1567.98f) * 0.5f + Sine(t, 1567.98f * 2.71f) * 0.35f * Mathf.Exp(-t * 18f) + Sine(t, 1567.98f * 4.13f) * 0.18f * Mathf.Exp(-t * 30f)
+                 + Sine(t - 0.045f, 2093f) * 0.35f * (t > 0.045f ? 1f : 0f)) * Mathf.Clamp01(t / 0.001f) * Mathf.Exp(-t * 11f) * 0.4f, 10000f);
+            clips[SfxId.PearlPlink] = Make("pearlplink", 0.25f, (t, d) =>
+                (Sine(t, 1318.5f) * 0.6f + Sine(t, 2637f) * 0.15f * Mathf.Exp(-t * 20f) + Bloop(t, 900f, 0.04f) * 0.25f) * Mathf.Clamp01(t / 0.003f) * Mathf.Exp(-t * 12f) * 0.42f, 8000f);
             clips[SfxId.PrizeFanfare] = Make("prizefanfare", 1.4f, (t, d) =>
                 Bell(t, 523.25f, d) * 0.3f + Bell(t - 0.1f, 659.25f, d) * 0.3f + Bell(t - 0.2f, 783.99f, d) * 0.3f + Bell(t - 0.34f, 1046.5f, d) * 0.35f
                 + Noise(t) * Mathf.Exp(-t * 18f) * 0.08f, 8000f);

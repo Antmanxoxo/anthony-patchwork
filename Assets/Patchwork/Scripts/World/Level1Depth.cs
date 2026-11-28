@@ -353,7 +353,7 @@ namespace Patchwork
                 "Shh! Close that grate behind you! ...Oh. It doesn't close. Never mind.",
                 "Captain Treacle, at your service. Smuggler of the finest sweets, past the Mayor's toll and up the canal, by night.",
                 "These old cellars run under half the town. The first toymakers dug them to keep the jam cool. Then the Fray came, and everyone forgot. Except me.",
-                "Somebody's stacked my crates up like a staircase over there. There's a marble on the top shelf. Not mine. Probably.",
+                "Somebody's stacked my crates up like a staircase over there. There's a jewel on the top shelf. Not mine. Probably.",
             };
 
             // The way out: a stout door up a step, back to the quay.
@@ -504,7 +504,7 @@ namespace Patchwork
                 "I used to mind the seams, back when the town was young. Little thin places where the world's stitching wears through. That's where the Fray come from.",
                 "From the Underside, see. The back of the cloth. All knots and loose ends and not a speck of colour anywhere. No wonder they're hungry for ours.",
                 "Their King never comes close. Stands off and watches, with our colours in little jars on his coat. I pinched a few back. They're on the mantel.",
-                "There's a marble up on my root shelf, found it in a seam. Hop up the toadstools, they're sturdier than they look.",
+                "There's a crown jewel up on my root shelf, found it in a seam. Hop up the toadstools, they're sturdier than they look.",
             };
             kit.Hint(o + new Vector3(-5.6f, 1.5f, -4f), new Vector3(4f, 3f, 4f), "Hob's Burrow",
                 "A snug burrow behind the round door, lit by glowing toadstools. The door is the way back out.");
@@ -641,11 +641,11 @@ namespace Patchwork
             gardener.Lines = () => new[]
             {
                 "Welcome to the Bramble Maze! Planted by the very first Mayor, and clipped by me every Tuesday for forty years.",
-                "There's a marble at the heart of it. The trick is to keep one hand on the hedge and never let go. Or so my granny said. She was in there a week.",
+                "There's a crown jewel at the heart of it. The trick is to keep one hand on the hedge and never let go. Or so my granny said. She was in there a week.",
                 "Mind the Fray. One wandered in last spring and still hasn't found its way out.",
             };
             kit.Hint(new Vector3(x0 + (gateCell + 0.5f) * cell, 1.5f, z0 - 1.5f), new Vector3(4f, 3f, 3f), "The Bramble Maze",
-                "Tall hedges, a dozen dead ends, and a marble somewhere in the middle.");
+                "Tall hedges, a dozen dead ends, and a crown jewel somewhere in the middle.");
             kit.AddCameraZone(centre + Vector3.up * 3f, new Vector3(W * cell + 1f, 7f, H * cell + 1f), 2f, 16f);
             kit.Info.MapPins.Add(new MapPin("Bramble Maze", centre));
         }
@@ -695,7 +695,7 @@ namespace Patchwork
                 "Squire Bodkin, of the Blue! Well, squire-in-training. Well, I've applied.",
                 "The trial's simple: step on the stopwatch, run up the lane, round the quintain, back down the other side. Catch every bubble on the way.",
                 "Over the hay bales, mind. Dame Bobbin did it in nineteen seconds. On a hobby horse.",
-                "Beat the clock and there's a marble in it for you. That's what Sir Thimble says, anyway.",
+                "Beat the clock and there's a jewel in it for you. That's what Sir Thimble says, anyway.",
             };
         }
 
@@ -749,7 +749,7 @@ namespace Patchwork
             miller.Lines = () => new[]
             {
                 "Grist's the name, flour's the game! Every loaf in Toybox Town starts as a sack from my mill.",
-                "The Fray blew through and spun my sails so fast the whole mill hummed. Shook my best marble right off the gallery. It's still up there, round the back.",
+                "The Fray blew through and spun my sails so fast the whole mill hummed. Shook a crown jewel I'd found right off the gallery. It's still up there, round the back.",
                 "Take the steps round the back, and keep well away from the sails. They don't stop for anybody.",
             };
             Vector3 foot = feet + Quaternion.Euler(0f, 140f, 0f) * Vector3.forward * 5.4f;
@@ -835,7 +835,7 @@ namespace Patchwork
             {
                 "Ho there! Burl's the name. I cut the wood that builds the town, and plant two saplings for every tree I fell.",
                 "The old watchtower further west was built when the first toys came. There are steps round the outside, if your legs are springy.",
-                "I buried my lucky marble by the stump with the red ribbon, so the Fray wouldn't find it. You have it. Grab where the ground glints, and dig.",
+                "I buried my lucky jewel by the stump with the red ribbon, so the Fray wouldn't find it. You have it. Grab where the ground glints, and dig.",
             };
             kit.Info.MapPins.Add(new MapPin("Woodcutters' Camp", c));
         }
@@ -1085,7 +1085,7 @@ namespace Patchwork
             {
                 "Boing! A visitor! Nobody visits the bottom of a well. They just drop wishes on my head.",
                 "I keep every one. That's a wish for a pony, that's a wish for rain, and that one's for a better hat.",
-                "Somebody wished for a marble once, then dropped it in by mistake. It's up on the top ledge. You have it; it was never really wished for.",
+                "Somebody wished for a crown jewel once, then dropped it in by mistake. It's up on the top ledge. You have it; it was never really wished for.",
                 "Ride the bucket back up when you're done. Mind your head on the way.",
             };
             kit.Hint(o + new Vector3(-3.6f, 1.5f, -3.6f), new Vector3(4f, 3f, 4f), "The Bottom of the Well",
@@ -1240,7 +1240,7 @@ namespace Patchwork
                 {
                     "Furrow's the name, cabbages are the game. Best cabbages in the box, and the only ones, if I'm honest.",
                     "Harvest's in, and the bubbles have got into the rows again. Step on the stopwatch and clear the furrows for me, quick as you can.",
-                    "Up one furrow, down the next, all the way to the far hedge. Beat the clock and there's a marble for your trouble.",
+                    "Up one furrow, down the next, all the way to the far hedge. Beat the clock and there's a jewel for your trouble.",
                 };
             }
         }
@@ -1260,8 +1260,8 @@ namespace Patchwork
                 "The masons on the keep say their apprentice left something shiny on top of the scaffold. Too frightened to fetch it!",
                 "Humming heard under the quay at night! Some say smugglers. Some say frogs. Something runny could find out.",
                 "A little round door in Thread Ravine! Nobody's knocked on it in years.",
-                "Mistress Clipwell swears there's a marble in the heart of the Bramble Maze. Bring string!",
-                "The squires are running their trial at the Lists. Beat the stopwatch and you'll be knighted! Well. Given a marble.",
+                "Mistress Clipwell swears there's a crown jewel in the heart of the Bramble Maze. Bring string!",
+                "The squires are running their trial at the Lists. Beat the stopwatch and you'll be knighted! Well. Given a jewel.",
                 "And the miller's lost something up on his windmill, and Burl the woodcutter's buried something in the west wood. Busy town, this!",
                 "Out by the Pod's meadow, a lookout in the old oak can see the whole toybox. And in Gate Hamlet, they say the well grants wishes. To the right sort of visitor.",
                 "Tilda Tench at the north ford has lost her lucky float on the willow island. Hop the lily pads, she says. Don't dawdle, she says.",

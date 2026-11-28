@@ -1141,7 +1141,7 @@ namespace Patchwork
             }
             if (level.SecretIds.Count > 0)
             {
-                Progress(px, y, pw, level.SecretCount(), level.SecretIds.Count, "Secret Marbles", new Color(0.55f, 0.75f, 1f), k, 2);
+                Progress(px, y, pw, level.SecretCount(), level.SecretIds.Count, CollectibleTheme.Current.SecretPlural, new Color(0.55f, 0.75f, 1f), k, 2);
                 y += 40f;
             }
             int bands = 0, bandGot = 0;

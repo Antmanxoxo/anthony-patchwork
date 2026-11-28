@@ -128,6 +128,7 @@ namespace Patchwork
         {
             Instance = this;
             currentLevel = levelId;
+            CollectibleTheme.Use(levelId);
             MusicPlayer.SetTrack(levelId == LevelId.Level1 ? MusicTrack.Toybox : levelId == LevelId.Level2 ? MusicTrack.Museum : MusicTrack.Pod);
             Time.timeScale = 1f;
             // VSync is on in Quality settings; this cap only matters if a graphics driver forces it off,

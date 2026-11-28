@@ -77,7 +77,7 @@ namespace Patchwork
             Total += value;
             GameState.EarnPoints(value);
             Pop = 1f;
-            Sfx.PlayPitched(SfxId.ScoreBubble, 0.32f, Steps[(Chain - 1) % Steps.Length]);
+            Sfx.PlayPitched(CollectibleTheme.Current.PointSound, 0.32f, Steps[(Chain - 1) % Steps.Length]);
             AddPopup(at, "+" + value, Multiplier > 1 ? new Color(1f, 0.82f, 0.3f) : Color.white);
             if (Sparks.Count >= 40) Sparks.RemoveAt(0);
             Sparks.Add(new Spark { World = at, Age = 0f, Color = Multiplier > 1 ? new Color(1f, 0.82f, 0.3f) : new Color(0.6f, 0.85f, 1f) });

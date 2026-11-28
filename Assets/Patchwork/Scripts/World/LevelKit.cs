@@ -942,9 +942,33 @@ namespace Patchwork
             var vis = new GameObject("Visual").transform;
             vis.SetParent(t.transform, false);
             var wood = PatchworkAssets.Wood(new Color(0.85f, 0.68f, 0.45f));
-            Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.2f, 0f), new Vector3(0.42f, 0.03f, 0.42f), wood, default(Vector3), vis);
-            Deco(PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.32f, 0.17f, 0.32f), PatchworkAssets.Glow(color, 0.35f), default(Vector3), vis);
-            Deco(PrimitiveType.Cylinder, new Vector3(0f, -0.2f, 0f), new Vector3(0.42f, 0.03f, 0.42f), wood, default(Vector3), vis);
+            var wound = PatchworkAssets.Glow(color, 0.35f);
+            switch (CollectibleTheme.Current.Threads)
+            {
+                case ThreadLook.Bobbin:
+                    // Toybox Town: a turned wooden bobbin with a little pennant on top.
+                    Deco(PrimitiveType.Sphere, new Vector3(0f, 0.22f, 0f), new Vector3(0.34f, 0.1f, 0.34f), wood, default(Vector3), vis);
+                    Deco(PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.3f, 0.19f, 0.3f), wound, default(Vector3), vis);
+                    Deco(PrimitiveType.Sphere, new Vector3(0f, -0.22f, 0f), new Vector3(0.34f, 0.1f, 0.34f), wood, default(Vector3), vis);
+                    Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.4f, 0f), new Vector3(0.03f, 0.16f, 0.03f), wood, default(Vector3), vis);
+                    Deco(PrimitiveType.Cube, new Vector3(0.1f, 0.5f, 0f), new Vector3(0.2f, 0.1f, 0.02f), PatchworkAssets.Glow(Color.Lerp(color, Color.white, 0.3f), 0.5f), new Vector3(0f, 0f, -8f), vis);
+                    break;
+                case ThreadLook.Shell:
+                    // The Oceanic Museum: thread wound round a little scallop shell.
+                    var shell = PatchworkAssets.Felt(new Color(1f, 0.88f, 0.8f));
+                    Deco(PrimitiveType.Sphere, new Vector3(0f, 0.04f, 0f), new Vector3(0.5f, 0.46f, 0.16f), shell, default(Vector3), vis);
+                    for (int i = -2; i <= 2; i++)
+                        Deco(PrimitiveType.Cube, new Vector3(i * 0.08f, 0.06f, 0f), new Vector3(0.025f, 0.36f, 0.18f), PatchworkAssets.Felt(new Color(0.95f, 0.75f, 0.68f)), new Vector3(0f, 0f, i * -14f), vis);
+                    Deco(PrimitiveType.Cube, new Vector3(0f, -0.2f, 0f), new Vector3(0.18f, 0.08f, 0.14f), shell, default(Vector3), vis);
+                    Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.02f, 0f), new Vector3(0.52f, 0.05f, 0.52f), wound, new Vector3(90f, 0f, 0f), vis);
+                    Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.02f, 0f), new Vector3(0.52f, 0.05f, 0.52f), wound, new Vector3(90f, 0f, 60f), vis);
+                    break;
+                default:
+                    Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.2f, 0f), new Vector3(0.42f, 0.03f, 0.42f), wood, default(Vector3), vis);
+                    Deco(PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.32f, 0.17f, 0.32f), wound, default(Vector3), vis);
+                    Deco(PrimitiveType.Cylinder, new Vector3(0f, -0.2f, 0f), new Vector3(0.42f, 0.03f, 0.42f), wood, default(Vector3), vis);
+                    break;
+            }
             t.Setup(vis, color);
             return t;
         }

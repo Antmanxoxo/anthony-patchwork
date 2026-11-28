@@ -3,8 +3,9 @@ using UnityEngine;
 
 namespace Patchwork
 {
-    // A secret marble: a glass marble with a coloured swirl, hidden somewhere clever. Found ones
-    // stay saved; going back shows a pale "already found" one worth a few points.
+    // A level's secret: a glass marble with a coloured swirl, hidden somewhere clever (a crown
+    // jewel in Toybox Town, a message in a bottle in the museum: see CollectibleTheme). Found
+    // ones stay saved; going back shows a pale "already found" one worth a few points.
     public class SecretMarble : PlayerVolume
     {
         public static new readonly List<SecretMarble> All = new List<SecretMarble>();
@@ -23,21 +24,78 @@ namespace Patchwork
             m.had = GameState.IsCollected(id);
             m.visual = kit.Group("Visual", pos);
             m.visual.SetParent(m.transform, true);
-            var glass = PatchworkAssets.Bubble(m.had ? new Color(0.85f, 0.88f, 0.95f, 0.2f) : new Color(0.9f, 0.95f, 1f, 0.38f));
-            var shell = kit.Deco(PrimitiveType.Sphere, Vector3.zero, Vector3.one * 1.0f, glass, default(Vector3), m.visual);
-            shell.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            // What it looks like depends on the world (see CollectibleTheme); "swirl" is the part
+            // that tumbles.
             m.swirl = kit.Group("Swirl", pos);
             m.swirl.SetParent(m.visual, true);
-            var glow = PatchworkAssets.Glow(m.had ? Color.Lerp(swirlColor, Color.white, 0.6f) : swirlColor, m.had ? 0.4f : 1.3f);
-            for (int i = 0; i < 3; i++)
+            switch (CollectibleTheme.Current.Secret)
             {
-                var s = kit.Deco(PrimitiveType.Sphere, Vector3.zero, new Vector3(0.18f, 0.72f, 0.28f), glow, new Vector3(i * 60f, i * 40f, 30f), m.swirl);
-                s.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                case SecretLook.Jewel: JewelLook(kit, m, swirlColor); break;
+                case SecretLook.Bottle: BottleLook(kit, m, swirlColor); break;
+                default: MarbleLook(kit, m, swirlColor); break;
             }
-            var shine = kit.Deco(PrimitiveType.Sphere, new Vector3(-0.2f, 0.24f, -0.24f), new Vector3(0.2f, 0.12f, 0.06f), PatchworkAssets.Glow(Color.white, 1.2f), new Vector3(0f, 0f, 35f), m.visual);
-            shine.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             if (hidden) m.gameObject.SetActive(false);
             return m;
+        }
+
+        static Transform Part(LevelKit kit, PrimitiveType type, Vector3 at, Vector3 size, Material mat, Vector3 euler, Transform parent)
+        {
+            var t = kit.Deco(type, at, size, mat, euler, parent);
+            t.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return t;
+        }
+
+        // A glass marble with a coloured swirl turning inside.
+        static void MarbleLook(LevelKit kit, SecretMarble m, Color swirlColor)
+        {
+            var glass = PatchworkAssets.Bubble(m.had ? new Color(0.85f, 0.88f, 0.95f, 0.2f) : new Color(0.9f, 0.95f, 1f, 0.38f));
+            Part(kit, PrimitiveType.Sphere, Vector3.zero, Vector3.one * 1.0f, glass, default(Vector3), m.visual);
+            var glow = PatchworkAssets.Glow(m.had ? Color.Lerp(swirlColor, Color.white, 0.6f) : swirlColor, m.had ? 0.4f : 1.3f);
+            for (int i = 0; i < 3; i++)
+                Part(kit, PrimitiveType.Sphere, Vector3.zero, new Vector3(0.18f, 0.72f, 0.28f), glow, new Vector3(i * 60f, i * 40f, 30f), m.swirl);
+            Part(kit, PrimitiveType.Sphere, new Vector3(-0.2f, 0.24f, -0.24f), new Vector3(0.2f, 0.12f, 0.06f), PatchworkAssets.Glow(Color.white, 1.2f), new Vector3(0f, 0f, 35f), m.visual);
+        }
+
+        // Toybox Town: a cut jewel from the old crown, in a little gold setting, turning.
+        static void JewelLook(LevelKit kit, SecretMarble m, Color gemColor)
+        {
+            Color c = m.had ? Color.Lerp(gemColor, Color.white, 0.6f) : gemColor;
+            var gem = PatchworkAssets.Glow(c, m.had ? 0.4f : 1.1f);
+            var facet = PatchworkAssets.Glow(Color.Lerp(c, Color.white, 0.45f), m.had ? 0.4f : 1.3f);
+            var gold = PatchworkAssets.Glow(m.had ? new Color(0.95f, 0.92f, 0.85f) : new Color(1f, 0.8f, 0.3f), m.had ? 0.3f : 0.7f);
+            // The stone: a cube stood on its point, with a second turned through it for more facets.
+            Part(kit, PrimitiveType.Cube, Vector3.zero, Vector3.one * 0.5f, gem, new Vector3(45f, 0f, 35.26f), m.swirl);
+            Part(kit, PrimitiveType.Cube, Vector3.zero, Vector3.one * 0.44f, facet, new Vector3(45f, 45f, 35.26f), m.swirl);
+            // The setting: a gold band round its middle with four claws.
+            Part(kit, PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.66f, 0.03f, 0.66f), gold, default(Vector3), m.swirl);
+            for (int k = 0; k < 4; k++)
+            {
+                Vector3 at = Quaternion.Euler(0f, k * 90f + 45f, 0f) * new Vector3(0f, 0.1f, 0.28f);
+                Part(kit, PrimitiveType.Cube, at, new Vector3(0.06f, 0.22f, 0.06f), gold, new Vector3(-20f, k * 90f + 45f, 0f), m.swirl);
+            }
+            Part(kit, PrimitiveType.Sphere, new Vector3(-0.14f, 0.2f, -0.2f), new Vector3(0.12f, 0.07f, 0.04f), PatchworkAssets.Glow(Color.white, 1.4f), new Vector3(0f, 0f, 35f), m.visual);
+            // A faint glassy halo, so it reads from a distance like the marbles did.
+            Part(kit, PrimitiveType.Sphere, Vector3.zero, Vector3.one * 1.0f, PatchworkAssets.Bubble(new Color(1f, 0.95f, 0.85f, m.had ? 0.1f : 0.18f)), default(Vector3), m.visual);
+        }
+
+        // The Oceanic Museum: a corked green bottle with a rolled-up note inside, tied with a
+        // ribbon of the marble's colour, bobbing and tumbling as if it were out at sea.
+        static void BottleLook(LevelKit kit, SecretMarble m, Color ribbonColor)
+        {
+            var glass = PatchworkAssets.Bubble(m.had ? new Color(0.8f, 0.9f, 0.88f, 0.25f) : new Color(0.55f, 0.85f, 0.72f, 0.5f));
+            var cork = PatchworkAssets.Felt(new Color(0.72f, 0.52f, 0.34f));
+            var paper = PatchworkAssets.Glow(new Color(0.98f, 0.94f, 0.82f), m.had ? 0.2f : 0.5f);
+            var ribbon = PatchworkAssets.Glow(m.had ? Color.Lerp(ribbonColor, Color.white, 0.6f) : ribbonColor, m.had ? 0.4f : 1.1f);
+            var b = new GameObject("Bottle").transform;
+            b.SetParent(m.swirl, false);
+            b.localRotation = Quaternion.Euler(0f, 0f, 65f);
+            Part(kit, PrimitiveType.Cylinder, new Vector3(0f, -0.08f, 0f), new Vector3(0.42f, 0.26f, 0.42f), glass, default(Vector3), b);
+            Part(kit, PrimitiveType.Sphere, new Vector3(0f, 0.18f, 0f), new Vector3(0.42f, 0.24f, 0.42f), glass, default(Vector3), b);
+            Part(kit, PrimitiveType.Cylinder, new Vector3(0f, 0.36f, 0f), new Vector3(0.17f, 0.1f, 0.17f), glass, default(Vector3), b);
+            Part(kit, PrimitiveType.Cylinder, new Vector3(0f, 0.5f, 0f), new Vector3(0.15f, 0.06f, 0.15f), cork, default(Vector3), b);
+            Part(kit, PrimitiveType.Cylinder, new Vector3(0f, -0.05f, 0f), new Vector3(0.18f, 0.2f, 0.18f), paper, default(Vector3), b);
+            Part(kit, PrimitiveType.Cylinder, new Vector3(0f, -0.05f, 0f), new Vector3(0.2f, 0.03f, 0.2f), ribbon, default(Vector3), b);
+            Part(kit, PrimitiveType.Sphere, new Vector3(-0.12f, 0.05f, -0.16f), new Vector3(0.06f, 0.22f, 0.04f), PatchworkAssets.Glow(Color.white, 1.1f), default(Vector3), b);
         }
 
         protected override void OnEnable() { base.OnEnable(); All.Add(this); }
@@ -51,7 +109,7 @@ namespace Patchwork
             FxBurst.Spawn(FxBurst.Kind.Sparkle, transform.position, new Color(0.85f, 0.95f, 1f));
             Sfx.Play(SfxId.PrizeFanfare, 0.45f);
             var game = PatchworkGame.Instance;
-            if (game != null && !had) game.ShowToast("A secret marble appeared!");
+            if (game != null && !had) game.ShowToast(CollectibleTheme.Current.SecretAppeared);
         }
 
         protected override void OnPlayerEnter(PatchworkPlayer player)

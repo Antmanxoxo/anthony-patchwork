@@ -35,6 +35,7 @@ namespace Patchwork
             CausticLight.ResetStatics();
             LightBeam.ResetStatics();
             PodTheme.ResetStatics();
+            CollectibleTheme.ResetStatics();
             PodLaunch.ResetStatics();
             PodDecor.ResetStatics();
             TapeBall.ResetStatics();

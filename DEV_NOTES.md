@@ -958,6 +958,13 @@ Stuff I need to remember about how Patchwork is put together.
   - `HarvestRush`: only built if `Fields` built its first plot (a `FieldSoil` at (125, -95)). It's a `BubbleRush` of 20 bubbles in 4 furrows, with the stopwatch outside the gap in the west hedge.
   - `TownCrier`: placed with `FindSpot` near (66, -55).
   - `ListsAt` and `WindmillAt` are now constants in Level1Countryside. `CostumeFor` dresses Old Hob as a monk and Crier Hollerby as a herald.
+- **Collectibles per world (CollectibleTheme.cs).** `PatchworkGame.Init` calls `CollectibleTheme.Use(levelId)` before the level is built. `CollectibleTheme.Current` decides:
+  - how score pickups look (`ScoreBubbles.Make`: bubbles, coins or pearls; coins turn instead of wobbling) and sound (`PointSound`);
+  - how `SecretMarble.Place` looks (marble, jewel or bottle);
+  - how `LevelKit.Thread` looks (spool, bobbin or shell);
+  - the `MakeHeartstring` flourish;
+  - the secret's names, its summary and its toast, and its flat icon (`DrawSecretIcon`).
+  Golden buttons aren't themed. Secret ids stay `L1_marble_*` / `L2_marble_*` so saves keep working.
 
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);

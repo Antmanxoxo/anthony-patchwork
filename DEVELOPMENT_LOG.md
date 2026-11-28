@@ -4,6 +4,14 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 28, 2026
 
+### Every world has its own collectibles
+Collectibles now suit the world they're in. Golden buttons are the same everywhere.
+- **Points.** Score bubbles stay on the Pod. In Toybox Town they're turning coins: copper pennies, silver groats, and big gold crowns stamped with a little crown. In the Oceanic Museum they're white, pink and golden pearls. Coins clink and pearls plink when you pick them up.
+- **Secrets.** The Pod keeps its glass marbles. Toybox Town's secrets are Crown Jewels: cut gems in gold settings, scattered from the town's old crown. The museum's are Messages in a Bottle: corked green bottles with a rolled note inside, tumbling as if out at sea. The HUD, the "Secret!" card, the level-complete tiles, the map and the quest log all use the world's own name and icon.
+- **Threads** keep their name, but in Toybox Town they're wound on a wooden bobbin with a pennant, and in the museum round a little scallop shell.
+- **Heartstrings** wear a little gold crown set with a red jewel in Toybox Town, and a ring of pearls in the museum.
+- **Dialogue to match.** Townsfolk now talk about crown jewels instead of marbles, and a couple of lines about bubbles now say coins or pearls. The "Marble Master" and "Marble Hunter" merits are now "Crown Keeper" and "Treasure Hunter".
+
 ### "The Patchwork Crown": a new theme for Toybox Town
 Toybox Town has a new soundtrack: a grand overture followed by a medieval dance with a storybook sparkle, in 6/8 and mostly D Dorian.
 - **Overture.** A boom of bass drum and timpani, a tolling bell, a full choir and shivering strings. Low horns and strings play the new Crown theme. Flutes join for its answer, then it all falls away to a celesta twinkle as the town's music begins.
