@@ -153,9 +153,8 @@ namespace Patchwork
                 kit.Info.MapPins.Add(new MapPin(SquareNames[i], new Vector3(sq.x, 0f, sq.y)));
             }
 
-            // ---- The houses: tall and narrow, wall to wall, the tallest on the High Street.
-            Color[] walls = Walls;
-            Color[] roofs = Roofs;
+            // ---- The houses: tall and narrow, wall to wall, the tallest on the High Street, in the
+            // quarter's colours (blue-grey slate, white and ochre limewash: see Level1Cohesion).
             TownKit.Sign[] shopSigns = { TownKit.Sign.Bread, TownKit.Sign.Hat, TownKit.Sign.Spool, TownKit.Sign.Toy, TownKit.Sign.Clock, TownKit.Sign.Teacup };
             int shops = 0;
             for (int i = 0; i + 7 < CityLots.Length; i += 8)
@@ -167,7 +166,7 @@ namespace Patchwork
                 var sign = TownKit.Sign.None;
                 if (onHigh && (i / 8) % 3 == 0) sign = shopSigns[shops++ % shopSigns.Length];
                 int chimney = (i / 8) % 3 == 0 ? 1 : (i / 8) % 3 == 1 ? -1 : 0;
-                TownKit.MakeHouse(kit, at, new Vector3(w, h, d), yaw, walls[wall % walls.Length], roofs[roof % roofs.Length], 500 + i / 8, chimney, (i % 16 == 0 ? -0.25f : 0.25f) * w, sign);
+                TownKit.MakeHouse(kit, at, new Vector3(w, h, d), yaw, WallAt(at.x, at.z, wall), RoofAt(at.x, at.z, roof), 500 + i / 8, chimney, (i % 16 == 0 ? -0.25f : 0.25f) * w, sign);
                 bool side = Mathf.Abs(Mathf.Repeat(yaw, 180f) - 90f) < 1f;
                 cityFootprints.Add(new Bounds(at + Vector3.up * h * 0.5f, side ? new Vector3(d, h, w) : new Vector3(w, h, d)));
             }
@@ -186,11 +185,12 @@ namespace Patchwork
                 var lamp = new Vector3(q.x, 0.05f, q.y);
                 if (!NearSquare(lamp, 1f)) TownKit.StreetLamp(kit, lamp);
                 alt = -alt;
-                // Bunting across the street every other lamp, between the upper floors.
+                // Bunting across the street every other lamp, between the upper floors, in the
+                // quarter's blue.
                 if (bunt++ % 2 == 0)
                 {
                     Vector2 l = hs[i] + n * 3.2f, r = hs[i] - n * 3.2f;
-                    kit.Bunting(new Vector3(l.x, 6.4f, l.y), new Vector3(r.x, 6.4f, r.y), Heraldic);
+                    kit.Bunting(new Vector3(l.x, 6.4f, l.y), new Vector3(r.x, 6.4f, r.y), CommonBunting);
                 }
             }
             // Gate Square: a market inside the gate, and the guardhouse.

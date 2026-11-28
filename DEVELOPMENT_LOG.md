@@ -4,6 +4,19 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 28, 2026
 
+### Toybox Town reads as one town
+The town has been pulled together so it feels like a place that grew up over the years, not a heap of things put down in a field.
+- **Two quarters, two looks.** The Old Town inside the old walls flies red: warm red tile roofs, cream and rose plaster, red and green shutters, and red and gold bunting. The Common Quarter across the canal flies blue: blue-grey slate, white and ochre limewash, blue and teal shutters, and blue and cream bunting. The battlements were already painted red and blue, so the walls, roofs and flags now all agree. The keep's end of town has grey slate, and the cottages out in the country keep their thatch. Both quarters are named on the map.
+- **The Old Town's lanes, joined up.** Every corner of the Old Town now has a street going to it:
+  - **Chimney Lane** runs along the front of the Chimney Lane terraces and out to the south bridge.
+  - **The Old Quay** runs down the old town's side of the canal, tying together all four ways across it: the south, east and north bridges and the xylophone bridge.
+  - **Tower Walk** goes from the square, through the clock tower's arch, to the barracks.
+  - **Postern Lane** leaves the square's north-west corner, climbs up the inside of the west wall and goes out through the postern to the carousel and the Tournament Green.
+  - **Domino Lane** leads in from the quay to the start of the domino run.
+- **New terraces** line the lanes where the Old Town was still bare grass: a row along the inside of the west wall, another across Postern Lane backing onto the barracks hedge, and a row facing the old terraces across Chimney Lane. There are 15 houses, with a spool-maker's and a hatter's among them. Each is only built if its plot is clear. Small plain things in the way (a crate, a flower pot) are moved aside, but anything that does something, or anything big, keeps the plot empty.
+- **Street furniture with a rhythm.** Lamps stand at a steady pace along the new lanes; on the quay they hang out over the water. Red and gold bunting crosses the lanes between the houses. Fingerposts stand at the junctions, each arm painted the colour of where it points: red for the Old Town's lanes, blue for the Common Quarter across the canal, gold for the Wedding Square.
+- **Tidier corners.** Small things standing in the middle of the new lanes are moved out of the way, and two of the square's outer corner trees now stand clear of the new streets.
+
 ### Every world has its own collectibles
 Collectibles now suit the world they're in. Golden buttons are the same everywhere.
 - **Points.** Score bubbles stay on the Pod. In Toybox Town they're turning coins: copper pennies, silver groats, and big gold crowns stamped with a little crown. In the Oceanic Museum they're white, pink and golden pearls. Coins clink and pearls plink when you pick them up.

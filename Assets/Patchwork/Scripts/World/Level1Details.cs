@@ -774,10 +774,10 @@ namespace Patchwork
 
         static void StreetDressing(LevelKit kit)
         {
-            kit.Bunting(new Vector3(-8.4f, 5.4f, -23.5f), new Vector3(8.4f, 5.4f, -23.5f), Heraldic);   // (heraldic bunting, not fairy lights, in a medieval street)
-            kit.Bunting(new Vector3(-8.4f, 5.4f, -28.5f), new Vector3(8.4f, 5.4f, -28.5f), Heraldic);   // (heraldic bunting, not fairy lights, in a medieval street)
-            kit.Bunting(new Vector3(-28.4f, 5.4f, 8.05f), new Vector3(-28.4f, 5.4f, -8.95f), Heraldic);   // (heraldic bunting, not fairy lights, in a medieval street)
-            kit.Bunting(new Vector3(19.6f, 5.4f, 8.05f), new Vector3(19.6f, 5.4f, -8.05f), Heraldic);   // (heraldic bunting, not fairy lights, in a medieval street)
+            kit.Bunting(new Vector3(-8.4f, 5.4f, -23.5f), new Vector3(8.4f, 5.4f, -23.5f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
+            kit.Bunting(new Vector3(-8.4f, 5.4f, -28.5f), new Vector3(8.4f, 5.4f, -28.5f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
+            kit.Bunting(new Vector3(-28.4f, 5.4f, 8.05f), new Vector3(-28.4f, 5.4f, -8.95f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
+            kit.Bunting(new Vector3(19.6f, 5.4f, 8.05f), new Vector3(19.6f, 5.4f, -8.05f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
 
             // Hedges round the barracks. (Along the ravine and the canal is the town wall now.)
             Hedge(kit, new Vector3(-17f, 0f, 33f), new Vector3(-17f, 0f, 57f));
@@ -791,7 +791,8 @@ namespace Patchwork
             Color[] leaves = { new Color(0.45f, 0.7f, 0.42f), new Color(0.95f, 0.65f, 0.7f), new Color(0.55f, 0.75f, 0.5f), new Color(0.98f, 0.82f, 0.5f) };
             float[] promenade = { -78f, -66f, -18f, -6f, 22f, 34f, 46f, 58f, 70f, 82f };
             for (int i = 0; i < promenade.Length; i++) PomTree(kit, new Vector3(48.6f, 0f, promenade[i]), 4.5f + (i % 3) * 0.6f, leaves[i % leaves.Length]);
-            Vector3[] corners = { new Vector3(-20f, 0f, 21f), new Vector3(20f, 0f, 21f), new Vector3(-20f, 0f, -21f), new Vector3(20f, 0f, -21f), new Vector3(-30f, 0f, 26f), new Vector3(29f, 0f, 26f), new Vector3(-30f, 0f, -28f), new Vector3(29f, 0f, -28f) };
+            // (The outer four stand clear of the old town's lanes and terraces: see Level1Cohesion.)
+            Vector3[] corners = { new Vector3(-20f, 0f, 21f), new Vector3(20f, 0f, 21f), new Vector3(-20f, 0f, -21f), new Vector3(20f, 0f, -21f), new Vector3(-32.4f, 0f, 22.4f), new Vector3(26.4f, 0f, 25.2f), new Vector3(-30f, 0f, -28f), new Vector3(25.6f, 0f, -28.4f) };
             for (int i = 0; i < corners.Length; i++) PomTree(kit, corners[i], 4.8f + (i % 2) * 0.8f, leaves[(i + 1) % leaves.Length]);
             // (Two lone strips of hedge used to stand at the south end of Chimney Lane, belonging
             // to nothing: taken out.)

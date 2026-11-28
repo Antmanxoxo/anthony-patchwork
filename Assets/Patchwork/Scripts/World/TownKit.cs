@@ -14,6 +14,17 @@ namespace Patchwork
         public static readonly Color Stone = new Color(0.78f, 0.76f, 0.72f);
         public static readonly Color WarmLight = new Color(1f, 0.82f, 0.55f);
 
+        // Optional colour choices a level can make for shutters and doors, from where the house
+        // stands and its seed: a quarter of town can paint all its shutters to match. Null (or a
+        // null answer) gives the usual mix of colours.
+        public static System.Func<Vector3, int, Color?> ShutterTint, DoorTint;
+
+        public static void ResetStatics()
+        {
+            ShutterTint = null;
+            DoorTint = null;
+        }
+
         static Quaternion Rot(float yaw) { return Quaternion.Euler(0f, yaw, 0f); }
 
         static Vector3 RotSize(Vector3 s, float yaw)
@@ -166,6 +177,8 @@ namespace Patchwork
             var pane = PatchworkAssets.Glow(new Color(1f, 0.86f, 0.6f), 0.55f);
             var frame = PatchworkAssets.Wood(new Color(0.95f, 0.92f, 0.85f));
             Color shutterCol = Color.HSVToRGB(Mathf.Repeat(seed * 0.17f, 1f), 0.35f, 0.75f);
+            Color? shutterTint = ShutterTint != null ? ShutterTint(pos, seed) : null;
+            if (shutterTint.HasValue) shutterCol = shutterTint.Value;
             var shutter = PatchworkAssets.Felt(shutterCol);
             int cols = Mathf.Max(1, Mathf.FloorToInt(w / 2.4f));
             for (int side = -1; side <= 1; side += 2)
@@ -179,7 +192,13 @@ namespace Patchwork
                         Window(kit, W(x, y + 0.2f, fz), yaw + (side > 0 ? 0f : 180f), pane, frame, shutter, side > 0 && (c + seed) % 2 == 0);
                     }
             }
-            if (door) Door(kit, W(0f, 0f, d * 0.5f + 0.06f), yaw, Color.HSVToRGB(Mathf.Repeat(0.03f + seed * 0.23f, 1f), 0.5f, 0.55f));
+            if (door)
+            {
+                Color doorCol = Color.HSVToRGB(Mathf.Repeat(0.03f + seed * 0.23f, 1f), 0.5f, 0.55f);
+                Color? doorTint = DoorTint != null ? DoorTint(pos, seed) : null;
+                if (doorTint.HasValue) doorCol = doorTint.Value;
+                Door(kit, W(0f, 0f, d * 0.5f + 0.06f), yaw, doorCol);
+            }
 
             // Roof with a bit of overhang.
             float rise = d * 0.45f;

@@ -964,6 +964,20 @@ Stuff I need to remember about how Patchwork is put together.
   - the secret's names, its summary and its toast, and its flat icon (`DrawSecretIcon`).
   Golden buttons aren't themed. Secret ids stay `L1_marble_*` / `L2_marble_*` so saves keep working.
 
+- **Town cohesion (Level1Cohesion.cs).**
+  - **Quarter colours.** `QuarterAt(x, z)` works out which part of town a point is in: Old Town (inside the outer wall, west of the canal, south of `WallNorth`), Common (east of the canal), Castle (north of `WallNorth`) or Country (outside the walls; `InsideTownWalls` tests the `OuterWall` polygon closed along the old west wall). Every Level 1 `MakeHouse` call takes its colours from `WallAt` / `RoofAt` (country houses get the old `Walls` / `Roofs` mix). `TownKit.ShutterTint` and `TownKit.DoorTint` are optional hooks that `Build` sets to `ShutterAt` / `DoorAt` and clears at the end (`TownKit.ResetStatics` clears them too). Bunting uses `OldTownBunting` in the Old Town and `CommonBunting` on the High Street.
+  - **Lanes.** `Cohesion` runs after `Depth` and before `Declutter`. Each lane is a `Ribbon` at y 0.03, under a group called `OldTownLanes`. That puts it under the old streets (0.05) and the square (0.06), so it can start beneath them out of sight. Where lanes meet, they butt edge to edge. `ClearLane` hides small plain things standing on the ground well inside a lane, then `DropAttached` puts back anything touching a small piece that stays, so a lamp is never left without its foot. Tower Walk and Postern Lane only clear from the square's edge.
+  - **Terraces.** `Terrace` lines houses up along a front with 0.2 m gaps. Neighbouring houses always differ in height, so no two roofs share a plane. `InfillHouse` builds a house only if `PlotClear` passes.
+  - **`PlotClear`** checks the footprint plus 0.35 m, up past the roof. It looks at each renderer's bounds and at `Physics.OverlapBox` colliders.
+    - Ignored: ground pieces, flat decals, big triggers (camera zones, remarks), and anything built after `firstNew` (the terrace's own houses).
+    - Big meshes without colliders (batches) only count if one of their vertices is in the plot.
+    - Plain things 4.5 m or smaller are cleared, but a single piece only if it's wholly inside the plot. The same goes for invisible bump boxes and lamp poles.
+    - Anything else rejects the plot, and the log names it.
+  - **Planned houses.** 15 in all: 2 + 2 along the west wall (front x -29.5, round the tower at z 38), 6 facing them across Postern Lane (front x -25.2), and 3 + 2 on the north side of Chimney Lane (front z -37.4). The log reports how many were built.
+  - **Lamps and fingerposts** are placed with `SpotFree` (a physics box check). Bunting is only hung where both houses it ties to were built.
+  - **Trees moved.** `StreetDressing`'s outer corner trees moved to (-32.4, 22.4), (26.4, 25.2) and (25.6, -28.4), out of the lanes and plots.
+  - **Map pins.** "Old Town" and "Common Quarter" are `Area` pins; "Old Quay" is a place pin.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

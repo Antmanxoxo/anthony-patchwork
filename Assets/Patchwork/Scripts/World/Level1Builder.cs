@@ -115,6 +115,9 @@ namespace Patchwork
             P.Add(new MapPin("Wisp the Piper", new Vector3(1.4f, 0f, -71.2f), MapPin.Kind.Band, Level1Director.PiperId));
 
             YarnGrass.ClearZones.Clear();
+            // Each quarter of town paints its shutters and doors its own colours (see Level1Cohesion).
+            TownKit.ShutterTint = ShutterAt;
+            TownKit.DoorTint = DoorAt;
             var dirGo = new GameObject("Level1Director");
             dirGo.transform.SetParent(kit.Root, false);
             director = dirGo.AddComponent<Level1Director>();
@@ -160,6 +163,7 @@ namespace Patchwork
             Approach(kit);
             CityClearance(kit);
             Depth(kit);   // (after the tidy-up, which would otherwise clear some of it away)
+            Cohesion(kit);   // the old town's lanes and terraces, filled in round everything else
             Declutter.Run(kit.Root);   // props built by different parts of the level, kept out of each other
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");
@@ -174,6 +178,8 @@ namespace Patchwork
             int settled = ZFightFix.Run(kit.Root);
             ZFightFix.OrderSeeThrough(kit.Root);
             if (settled > 0) Debug.Log("[Level1] Settled " + settled + " flickering surfaces.");
+            TownKit.ShutterTint = null;
+            TownKit.DoorTint = null;
             return info;
         }
 
@@ -379,15 +385,15 @@ namespace Patchwork
                 "Water Form rides fountains up and slips through drains. Teapots and pipes spout too!", HintTheme.Water);
 
             // ----- Shops round the square -----
-            var bakery = TownKit.MakeHouse(kit, new Vector3(-12f, 0f, 27f), new Vector3(9f, 7f, 8f), 180f, Walls[3], Roofs[0], 1, -1, -3f, TownKit.Sign.Bread);
+            var bakery = TownKit.MakeHouse(kit, new Vector3(-12f, 0f, 27f), new Vector3(9f, 7f, 8f), 180f, WallAt(-12f, 27f, 3), RoofAt(-12f, 27f, 0), 1, -1, -3f, TownKit.Sign.Bread);
             kit.Updraft(bakery.ChimneyTop, 8f, LevelKit.UpdraftStyle.Chimney);
-            TownKit.MakeHouse(kit, new Vector3(12f, 0f, 27f), new Vector3(9f, 7f, 8f), 180f, Walls[0], Roofs[1], 2, 1, 2f, TownKit.Sign.Toy);
-            TownKit.MakeHouse(kit, new Vector3(-24f, 0f, 13f), new Vector3(10f, 7f, 9f), 90f, Walls[4], Roofs[3], 3, 1, 2f, TownKit.Sign.Spool);
-            TownKit.MakeHouse(kit, new Vector3(-24f, 0f, -14f), new Vector3(10f, 6f, 9f), 90f, Walls[1], Roofs[2], 4, 0, 0f, TownKit.Sign.Teacup);
-            TownKit.MakeHouse(kit, new Vector3(24f, 0f, 13f), new Vector3(10f, 7f, 9f), -90f, Walls[2], Roofs[4], 5, -1, 1f, TownKit.Sign.Hat);
-            TownKit.MakeHouse(kit, new Vector3(24f, 0f, -13f), new Vector3(10f, 6f, 9f), -90f, Walls[0], Roofs[0], 6, 0, 0f, TownKit.Sign.Clock);
-            TownKit.MakeHouse(kit, new Vector3(-13f, 0f, -26f), new Vector3(9f, 6f, 8f), 0f, Walls[3], Roofs[1], 7, 1, -2f, TownKit.Sign.None);
-            TownKit.MakeHouse(kit, new Vector3(13f, 0f, -26f), new Vector3(9f, 6f, 8f), 0f, Walls[2], Roofs[3], 8, 0, 0f, TownKit.Sign.Dye);
+            TownKit.MakeHouse(kit, new Vector3(12f, 0f, 27f), new Vector3(9f, 7f, 8f), 180f, WallAt(12f, 27f, 0), RoofAt(12f, 27f, 1), 2, 1, 2f, TownKit.Sign.Toy);
+            TownKit.MakeHouse(kit, new Vector3(-24f, 0f, 13f), new Vector3(10f, 7f, 9f), 90f, WallAt(-24f, 13f, 4), RoofAt(-24f, 13f, 3), 3, 1, 2f, TownKit.Sign.Spool);
+            TownKit.MakeHouse(kit, new Vector3(-24f, 0f, -14f), new Vector3(10f, 6f, 9f), 90f, WallAt(-24f, -14f, 1), RoofAt(-24f, -14f, 2), 4, 0, 0f, TownKit.Sign.Teacup);
+            TownKit.MakeHouse(kit, new Vector3(24f, 0f, 13f), new Vector3(10f, 7f, 9f), -90f, WallAt(24f, 13f, 2), RoofAt(24f, 13f, 4), 5, -1, 1f, TownKit.Sign.Hat);
+            TownKit.MakeHouse(kit, new Vector3(24f, 0f, -13f), new Vector3(10f, 6f, 9f), -90f, WallAt(24f, -13f, 0), RoofAt(24f, -13f, 0), 6, 0, 0f, TownKit.Sign.Clock);
+            TownKit.MakeHouse(kit, new Vector3(-13f, 0f, -26f), new Vector3(9f, 6f, 8f), 0f, WallAt(-13f, -26f, 3), RoofAt(-13f, -26f, 1), 7, 1, -2f, TownKit.Sign.None);
+            TownKit.MakeHouse(kit, new Vector3(13f, 0f, -26f), new Vector3(9f, 6f, 8f), 0f, WallAt(13f, -26f, 2), RoofAt(13f, -26f, 3), 8, 0, 0f, TownKit.Sign.Dye);
             // Gas lamps, benches and flowers.
             for (int i = 0; i < 8; i++)
             {
@@ -569,8 +575,8 @@ namespace Patchwork
             var region = MakeRegion(kit, "SpindleHill", Level1Director.LuteId);
             var stone = PatchworkAssets.Cobble(TownKit.Stone);
             // Houses along the west street.
-            TownKit.MakeHouse(kit, new Vector3(-33.3f, 0f, 12f), new Vector3(6f, 6f, 7f), 180f, Walls[2], Roofs[2], 11, 1, 1f);
-            TownKit.MakeHouse(kit, new Vector3(-33.3f, 0f, -12f), new Vector3(6f, 7f, 7f), 0f, Walls[0], Roofs[4], 12, -1, -1f);
+            TownKit.MakeHouse(kit, new Vector3(-33.3f, 0f, 12f), new Vector3(6f, 6f, 7f), 180f, WallAt(-33.3f, 12f, 2), RoofAt(-33.3f, 12f, 2), 11, 1, 1f);
+            TownKit.MakeHouse(kit, new Vector3(-33.3f, 0f, -12f), new Vector3(6f, 7f, 7f), 0f, WallAt(-33.3f, -12f, 0), RoofAt(-33.3f, -12f, 4), 12, -1, -1f);
             TownKit.StreetLamp(kit, new Vector3(-34f, 0f, 5.5f));
             TownKit.StreetLamp(kit, new Vector3(-34f, 0f, -5.5f));
             kit.AddCheckpoint(new Vector3(-34.5f, 0f, 0f), -90f);
@@ -585,7 +591,7 @@ namespace Patchwork
 
             // The hill village (ground level): a cottage, yarn trees and a pincushion bounce.
             kit.AddCheckpoint(new Vector3(RavineWest - 3f, 0f, 1.5f), -90f);
-            TownKit.MakeHouse(kit, new Vector3(-64f, 0f, -12f), new Vector3(9f, 6f, 8f), 0f, Walls[4], Roofs[0], 13, 1, 2f, TownKit.Sign.Spool);
+            TownKit.MakeHouse(kit, new Vector3(-64f, 0f, -12f), new Vector3(9f, 6f, 8f), 0f, WallAt(-64f, -12f, 4), RoofAt(-64f, -12f, 0), 13, 1, 2f, TownKit.Sign.Spool);
             kit.YarnTree(new Vector3(-56f, 0f, -6f), 4f, LevelKit.Palette.Sage);
             kit.YarnTree(new Vector3(-80f, 0f, -4f), 5f, LevelKit.Palette.Rose);
             kit.YarnTree(new Vector3(-84f, 0f, 8f), 4.5f, LevelKit.Palette.Butter);
@@ -686,7 +692,7 @@ namespace Patchwork
             }
 
             // The Tea House on the canal, and a toppled teapot that spouts Water up onto its roof.
-            var tea = TownKit.MakeHouse(kit, new Vector3(53f, 0f, -30f), new Vector3(9f, 6f, 8f), -90f, Walls[1], Roofs[4], 21, 0, 0f, TownKit.Sign.Teacup);
+            var tea = TownKit.MakeHouse(kit, new Vector3(53f, 0f, -30f), new Vector3(9f, 6f, 8f), -90f, WallAt(53f, -30f, 1), RoofAt(53f, -30f, 4), 21, 0, 0f, TownKit.Sign.Teacup);
             kit.Fountain(new Vector3(47.6f, 0f, -30f), 8.5f, LevelKit.FountainStyle.Teapot);
             kit.ThreadLine(new Vector3(53f, tea.RoofTop + 0.8f, -33f), new Vector3(53f, tea.RoofTop + 0.8f, -27f), 3);
 
@@ -865,13 +871,13 @@ namespace Patchwork
             var region = MakeRegion(kit, "Rooftops", Level1Director.PiperId);
             kit.AddCheckpoint(new Vector3(0f, 0.05f, -36f), 180f);
             // A row of tall terraced houses on each side of the lane.
-            var h1 = TownKit.MakeHouse(kit, new Vector3(0f, 0f, -46f), new Vector3(12f, 7f, 8f), 0f, Walls[1], Roofs[1], 31, -1, 4f, TownKit.Sign.None);
-            var h2 = TownKit.MakeHouse(kit, new Vector3(0f, 0f, -58f), new Vector3(12f, 6f, 8f), 0f, Walls[3], Roofs[0], 32, -1, -2f, TownKit.Sign.None, false);
-            TownKit.MakeHouse(kit, new Vector3(-14f, 0f, -46f), new Vector3(12f, 8f, 8f), 0f, Walls[2], Roofs[3], 33, 1, -2f);
-            TownKit.MakeHouse(kit, new Vector3(-14f, 0f, -58f), new Vector3(12f, 7f, 8f), 0f, Walls[0], Roofs[2], 34, -1, 3f, TownKit.Sign.None, false);
-            TownKit.MakeHouse(kit, new Vector3(-28f, 0f, -46f), new Vector3(12f, 6f, 8f), 0f, Walls[4], Roofs[4], 35, 1, 0f);
-            TownKit.MakeHouse(kit, new Vector3(25.5f, 0f, -46f), new Vector3(10.5f, 7f, 8f), 0f, Walls[0], Roofs[3], 36, 1, 2f);
-            TownKit.MakeHouse(kit, new Vector3(16f, 0f, -60f), new Vector3(10f, 6f, 8f), 0f, Walls[2], Roofs[1], 37, 0, 0f, TownKit.Sign.None, false);
+            var h1 = TownKit.MakeHouse(kit, new Vector3(0f, 0f, -46f), new Vector3(12f, 7f, 8f), 0f, WallAt(0f, -46f, 1), RoofAt(0f, -46f, 1), 31, -1, 4f, TownKit.Sign.None);
+            var h2 = TownKit.MakeHouse(kit, new Vector3(0f, 0f, -58f), new Vector3(12f, 6f, 8f), 0f, WallAt(0f, -58f, 3), RoofAt(0f, -58f, 0), 32, -1, -2f, TownKit.Sign.None, false);
+            TownKit.MakeHouse(kit, new Vector3(-14f, 0f, -46f), new Vector3(12f, 8f, 8f), 0f, WallAt(-14f, -46f, 2), RoofAt(-14f, -46f, 3), 33, 1, -2f);
+            TownKit.MakeHouse(kit, new Vector3(-14f, 0f, -58f), new Vector3(12f, 7f, 8f), 0f, WallAt(-14f, -58f, 0), RoofAt(-14f, -58f, 2), 34, -1, 3f, TownKit.Sign.None, false);
+            TownKit.MakeHouse(kit, new Vector3(-28f, 0f, -46f), new Vector3(12f, 6f, 8f), 0f, WallAt(-28f, -46f, 4), RoofAt(-28f, -46f, 4), 35, 1, 0f);
+            TownKit.MakeHouse(kit, new Vector3(25.5f, 0f, -46f), new Vector3(10.5f, 7f, 8f), 0f, WallAt(25.5f, -46f, 0), RoofAt(25.5f, -46f, 3), 36, 1, 2f);
+            TownKit.MakeHouse(kit, new Vector3(16f, 0f, -60f), new Vector3(10f, 6f, 8f), 0f, WallAt(16f, -60f, 2), RoofAt(16f, -60f, 1), 37, 0, 0f, TownKit.Sign.None, false);
             // Laundry strung across the back alley.
             TownKit.Clothesline(kit, new Vector3(-20f, 0f, -52f), new Vector3(-8f, 0f, -52f), 5.5f, 0.8f, new float[0]);
             TownKit.Clothesline(kit, new Vector3(8f, 0f, -52f), new Vector3(22f, 0f, -52f), 5.5f, 0.8f, new float[0]);
