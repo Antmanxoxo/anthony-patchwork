@@ -2,6 +2,30 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## November 29, 2026
+
+### Toybox Town's quests, tidied up
+- **Every side quest in the quest menu.** Fifteen errands from the townsfolk now have their own pages, each with who asked, what it's about, the steps ticked off as you go, and a marker that points the way:
+  - **In town:** Little Ted's six grey knots, Bun's race along the canal, Sergeant Tock's Snarlings in the barracks, and Ringmaster Rufus's Big Top.
+  - **Round the town and the country:** the eleven jewel errands, which are the apprentice's jewel on the keep's scaffold, Captain Treacle's cellar under the quay, Old Hob's round door, the Bramble Maze, the Squire's Trial, the windmill, Burl's buried jewel, the Lookout Oak, the Wishing Well, Tilda's lucky float and Farmer Furrow's harvest.
+- **How quests appear.** A quest shows up once you've heard about it, either from whoever asks or from Crier Hollerby, who tells of every errand round the town. Anyone with a quest you haven't asked them about wears a gold "!", and so does the crier while he has news you haven't heard. For quests whose prize is through a door or down a well, the marker points at the way in.
+- **The Heartstrings page** lists all six by name, with a hint for each one still to find.
+- **The main story reads straight.**
+  - The band quests name who asked: Pip Plunkett, Corporal Brassby and Bumble.
+  - Wisp's quest says where he is: on the weathervane at the end of Chimney Lane, ready to bolt up the clouds.
+
+### Toybox Town, cleaned up
+- **No more confusable names.**
+  - The toy shop's keeper is now Mrs Pinafore, so she isn't mixed up with Mrs Thimbleby and Sir Thimble.
+  - The canal crane's keeper is now Crane-keeper Winch, so he isn't mixed up with Wick in the museum.
+- **Dialogue that agrees with the game.**
+  - The squires' trial and the cabbage harvest both ask you to catch purple bubbles, which is what they are.
+  - Tilda Tench no longer tells the same fishing joke as Old Tiller.
+  - The square is called the Wedding Square everywhere, the map included.
+- **New map pins for every quest place:** the Lists, the Windmill, the Weft Mill, the Old Watchtower, the Woodcutters' Camp, the Lookout Oak, the Bramble Maze, the Big Top and the Keep.
+- **Leftover code removed:** a post box, string lights, a swing helper and an old bunting palette that nothing used any more. Old notes inside the level code have been brought up to date (the overview of the level, and "marble" where the town now has crown jewels).
+- **README and project status** updated with the town as it is now.
+
 ## November 28, 2026
 
 ### The country round the town, joined up

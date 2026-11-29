@@ -39,6 +39,8 @@ namespace Patchwork
             Vector3 face = toward.sqrMagnitude > 0.01f ? toward.normalized : Vector3.back;
             float faceYaw = Mathf.Atan2(face.x, face.z) * Mathf.Rad2Deg;
             TownTent(kit, tent, faceYaw);
+            QuestSpots["bigtop"] = tent;
+            kit.Info.MapPins.Add(new MapPin("Big Top", tent));
             Vector3 doorFront = tent + face * 2.9f;
             WarpAt(kit, doorFront + Vector3.up * 1.2f, new Vector3(2.4f, 2.6f, 1.6f), o + new Vector3(0f, 0f, -15f), 0f, true, "Enter the Big Top");
             kit.Hint(doorFront + face * 1.5f + Vector3.up * 1.5f, new Vector3(5f, 3f, 4f), "The Big Top",

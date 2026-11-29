@@ -5,29 +5,35 @@ namespace Patchwork
 {
     // Level 1 - Toybox Town.
     //
-    // A little Victorian town built inside a giant open toybox: cobbled streets, timber-framed
-    // shops with fish-scale roofs, gas lamps, a bandstand in the square and a clock tower. Its
-    // people are toys: tin soldiers, rag dolls, a nutcracker, a jack-in-the-box, a bunny or two,
-    // and the town's mayor, a teddy bear in a top hat.
+    // A little medieval town built inside a giant open toybox: an Old Town inside the old walls
+    // (red roofs, red and gold bunting), the Common Quarter across the canal (blue-grey slate, blue
+    // bunting), the keep on the hill to the north, and farmland, woods and meadows all round
+    // inside the box. Its people are toys: tin soldiers, rag dolls, a nutcracker, a jack-in-the-box,
+    // bunnies and birds, and the town's mayor, a teddy bear in his wedding velvet.
     //
     // Story: today is Mayor Bramblebutton's wedding to Lady Lacewing, but the Fray (the grey
-    // static that unravels the world) has crept in and spoiled the town band's instruments.
-    //   Pip's lute has lost its string     -> it's tangled on the old spinning wheel up Spindle Hill (Yarn)
-    //   Brassby's trumpet valves are stuck -> a drop of valve dew in the Dye Works reservoir (Water)
-    //   Wisp, the best piper in town, was blown away -> stranded on the weathervane over the rooftops (Wind)
-    // Each one brings a new part of the town's music back. With the whole band home, the wedding
-    // goes ahead and the music unravels the Fray's knot on the clock tower.
+    // static that unravels the world) has crept in and scattered the town band.
+    //   Pip's lute has lost its string     -> Captain Buttonbeard has it on Spindle Hill, and wants
+    //                                         his buried treasure dug up first (Level1Quests: Yarn)
+    //   Brassby's trumpet valves are stuck -> valve dew, which only gathers while all three dye
+    //                                         taps run at the Dye Works (Water)
+    //   Wisp the piper was blown away      -> he's on the weathervane at the end of Chimney Lane,
+    //                                         and bolts up a staircase of clouds (Wind)
+    // With the whole band home, the wedding goes ahead and the music unravels the Fray's knot on
+    // the clock tower. Five lost wedding presents are hidden round the map for Lady Lacewing.
     //
     // Layout (ground level is y = 0 everywhere; nothing here is a floating platform over a void):
-    //   Middle - Town Square: bandstand, wedding arch, fountain, shops, the clock tower (north)
-    //   North  - the Toy Soldier barracks courtyard, through the clock tower's arch
-    //   West   - across the ravine (clothesline swing) to Spindle Hill
-    //   East   - over the bridge to the canal promenade and the Dye Works mill
-    //   South  - the rooftop lane: steam and chimney smoke up to the weathervane spire
-    //   Outskirts (Level1Outskirts.cs) - the Whispering Wood, Button Orchard, Patchwork Farm,
-    //            Toadstool Dell, Wildflower Meadow, and toy wildlife all round the edges
-    // Extras: 5 Heartstrings (knots to pop, a thread race, Snarlings, the belfry, a cloud patch)
-    // and 3 golden buttons (one per region, off the main path).
+    //   Middle - Wedding Square: bandstand, wedding arch, fountain, shops, the clock tower (north)
+    //   North  - the barracks through the clock tower's arch, then the keep and Tournament Green
+    //   West   - the Bramble Maze, Thread Ravine (clothesline swing), Spindle Hill and Westwood
+    //   East   - the canal, the Old Quay, and the Common Quarter: High Street, Dye Works, St. Stitch's
+    //   South  - Chimney Lane and its rooftops: steam and chimney smoke up to the weathervane spire
+    //   Out in the box (Level1Outskirts, Level1Approach, Level1Countryside, Level1Countryways) -
+    //            the King's Road from the Pod, Gate Hamlet, the Whispering Wood, Button Orchard, the
+    //            Lists, the South Bank, Patchwork Farm, Toadstool Dell and the Wildflower Meadow,
+    //            joined by lanes and footpaths with colour-coded fingerposts
+    // Extras: side quests from the townsfolk (Level1SideQuests), 6 Heartstrings, golden buttons
+    // all round the box, and 27 crown jewels tucked away (Level1Secrets, Level1Depth).
     public static partial class Level1Builder
     {
         public const string SceneName = "Level1";
@@ -93,7 +99,7 @@ namespace Patchwork
             info.MapTitle = "Toybox Town";
             info.MapNote = "Welcome to Toybox Town! The band needs a lute string, a drop of valve dew and their piper back before the Mayor's wedding can start.";
             var P = info.MapPins;
-            P.Add(new MapPin("Town Square", new Vector3(-3f, 0f, -6f)));
+            P.Add(new MapPin("Wedding Square", new Vector3(-3f, 0f, -6f)));
             P.Add(new MapPin("Bandstand", Bandstand));
             P.Add(new MapPin("Clock Tower", Tower + new Vector3(4f, 0f, 0f)));
             P.Add(new MapPin("Toy Barracks", new Vector3(0f, 0f, 48f)));
@@ -116,6 +122,7 @@ namespace Patchwork
 
             YarnGrass.ClearZones.Clear();
             // Each quarter of town paints its shutters and doors its own colours (see Level1Cohesion).
+            QuestSpots.Clear();
             TownKit.ShutterTint = ShutterAt;
             TownKit.DoorTint = DoorAt;
             var dirGo = new GameObject("Level1Director");
@@ -627,16 +634,6 @@ namespace Patchwork
             }
         }
 
-        static void SwingThreadsZ(LevelKit kit, float x, float anchorY, float anchorZ)
-        {
-            const float rope = 8.4f;
-            foreach (float a in new[] { -50f, -28f, 28f, 50f })
-            {
-                float r = a * Mathf.Deg2Rad;
-                kit.Thread(new Vector3(x, anchorY - rope * Mathf.Cos(r), anchorZ + rope * Mathf.Sin(r)), LevelKit.Palette.Rose);
-            }
-        }
-
         // The old spinning wheel the lute string got caught in.
         static void SpinningWheel(LevelKit kit, Vector3 feet)
         {
@@ -1116,7 +1113,7 @@ namespace Patchwork
             nob.Lines = () => new[] { "Since the Fray came there's been a tall thing on the rooftops. Thimble for a hat, eyes on stalks. It just stands there. Watching.", "Crack! Welcome to the canal. Mind the water, it's deep! Only Water Form can swim in it, and my, how fast it goes.", "The Dye Works is locked tighter than a walnut. But there's a drain in its south wall...", "And that toppled teapot by the Tea House? Still spouting. Water Form could ride it." };
             var jack = Toy(kit, new Vector3(-31f, 0.05f, 4f), 90f, ToyNpc.Kind.JackInBox, "Jack", new Color(0.35f, 0.55f, 0.85f), new Color(0.95f, 0.4f, 0.45f), ToyNpc.Instrument.None, 1.2f, new Color(0.35f, 0.5f, 0.8f));
             jack.Lines = () => new[] { "BOING! Ha! Got you.", "Want to cross the ravine? Swing from the clothesline peg wrapped in pink yarn. Yarn Form only, mind!", "Drop in? No bother. There are steps back up on this side." };
-            var thimbleby = Toy(kit, new Vector3(-4f, 0.05f, -34f), 180f, ToyNpc.Kind.RagDoll, "Mrs. Thimbleby", new Color(0.55f, 0.45f, 0.75f), new Color(0.6f, 0.4f, 0.3f), ToyNpc.Instrument.None, 1.05f, new Color(0.5f, 0.4f, 0.7f));
+            var thimbleby = Toy(kit, new Vector3(-4f, 0.05f, -34f), 180f, ToyNpc.Kind.RagDoll, "Mrs Thimbleby", new Color(0.55f, 0.45f, 0.75f), new Color(0.6f, 0.4f, 0.3f), ToyNpc.Instrument.None, 1.05f, new Color(0.5f, 0.4f, 0.7f));
             thimbleby.Lines = () => new[] { "Oh, poor Wisp! A great grey gust took him right up onto the weathervane at the end of the lane.", "My laundry's been up on those roofs twice this week. The steam from the vent carries things right up.", "A little cloud like you would float up there like a feather, dear.", "Go gently, mind. He's a nervous little thing. Startle him and he'll bolt for the clouds, and you'll have to follow." };
             var bun = Toy(kit, new Vector3(45.5f, 0.05f, -46.5f), 0f, ToyNpc.Kind.Bunny, "Bun", new Color(0.97f, 0.97f, 0.95f), new Color(0.85f, 0.6f, 0.7f), ToyNpc.Instrument.None, 1.5f, new Color(0.75f, 0.55f, 0.65f));
             bun.Lines = () => new[] { "Ready, steady... RACE! Touch the stopwatch and grab every ring along the promenade!", "My record's twelve seconds. Hop to it!" };

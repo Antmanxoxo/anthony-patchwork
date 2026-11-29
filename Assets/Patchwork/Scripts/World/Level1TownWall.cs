@@ -231,12 +231,6 @@ namespace Patchwork
             }
         }
 
-        // The village's colours, for bunting along the streets.
-        static readonly Color[] Heraldic =
-        {
-            new Color(0.82f, 0.3f, 0.3f), new Color(0.98f, 0.94f, 0.86f), new Color(0.3f, 0.45f, 0.72f), new Color(0.95f, 0.75f, 0.3f)
-        };
-
         // A village well: a ring of stone, a little shingled roof on two posts, a winch and a bucket.
         static void TownWell(LevelKit kit, Vector3 feet)
         {

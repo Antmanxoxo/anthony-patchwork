@@ -92,7 +92,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, o + new Vector3(0f, 0.02f, 0f), new Vector3(7f, 0.02f, 5f), PatchworkAssets.Knit(new Color(0.55f, 0.7f, 0.9f)));
             kit.Block(o + new Vector3(1.5f, 0.55f, 4.4f), new Vector3(6f, 1.1f, 1f), new Color(0.6f, 0.42f, 0.3f), "Counter", PatchworkAssets.Planks(new Color(0.6f, 0.42f, 0.3f)));
             kit.Deco(PrimitiveType.Cube, o + new Vector3(1.5f, 1.14f, 4.4f), new Vector3(6.2f, 0.08f, 1.2f), PatchworkAssets.Wood(new Color(0.85f, 0.7f, 0.5f)));
-            var keeper = Toy(kit, o + new Vector3(1.5f, 0f, 5.0f), 180f, ToyNpc.Kind.Bunny, "Mrs Thimble", new Color(0.95f, 0.9f, 0.85f), new Color(0.85f, 0.45f, 0.6f), ToyNpc.Instrument.None, 1.3f, new Color(0.85f, 0.45f, 0.6f));
+            var keeper = Toy(kit, o + new Vector3(1.5f, 0f, 5.0f), 180f, ToyNpc.Kind.Bunny, "Mrs Pinafore", new Color(0.95f, 0.9f, 0.85f), new Color(0.85f, 0.45f, 0.6f), ToyNpc.Instrument.None, 1.3f, new Color(0.85f, 0.45f, 0.6f));
             int hint = 0;
             keeper.Lines = () =>
             {

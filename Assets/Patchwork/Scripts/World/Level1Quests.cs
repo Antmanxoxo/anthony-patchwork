@@ -17,6 +17,9 @@ namespace Patchwork
     public static partial class Level1Builder
     {
         static readonly Dictionary<string, BandPiece> bandPieces = new Dictionary<string, BandPiece>();
+        // Where the quest marker points for errands whose prize is in a room of its own (off the
+        // map) or behind a door: the way in. Filled while building (see Level1SideQuests).
+        internal static readonly Dictionary<string, Vector3> QuestSpots = new Dictionary<string, Vector3>();
         static Spinner millWheel;
         static Vector3 sandpitAt;
         static Vector3 cloudGiftAt;

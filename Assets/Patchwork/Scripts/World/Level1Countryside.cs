@@ -18,6 +18,9 @@ namespace Patchwork
             Windmill(kit, WindmillAt);
             WeftMill(kit, new Vector3(50f, 0f, -131f));
             Watchtower(kit, new Vector3(-134f, 0f, 42f));
+            kit.Info.MapPins.Add(new MapPin("The Lists", ListsAt));
+            kit.Info.MapPins.Add(new MapPin("Windmill", WindmillAt));
+            kit.Info.MapPins.Add(new MapPin("Old Watchtower", new Vector3(-134f, 0f, 42f)));
             Ford(kit, new Vector2(44f, 141f));
             Smithy(kit);
         }
@@ -243,7 +246,7 @@ namespace Patchwork
             var herald = Toy(kit, c + new Vector3(-2f, 1.52f, halfW + 3.8f), 180f, ToyNpc.Kind.Bird, "Herald Fanfaronne", new Color(0.95f, 0.78f, 0.3f), KnightRed, ToyNpc.Instrument.Trumpet, 1.3f, new Color(0.85f, 0.65f, 0.25f));
             herald.Lines = () => new[] { "Hear ye, hear ye! Welcome to the Lists, where the bravest toys in the box ride at the tilt!",
                                          "Sir Thimble of the Red rides against Dame Bobbin of the Blue, at noon. Or whenever the Fray stops blowing their tents about.",
-                                         "No horse? No matter! Run the lane to the quintain and catch every coin. That's how the squires practise." };
+                                         "No horse? No matter! Run the lane to the quintain and catch every bubble. That's how the squires practise." };
             var knight = Toy(kit, c + new Vector3(-halfL - 0.6f, 0.05f, 0.6f), 90f, ToyNpc.Kind.TinSoldier, "Sir Thimble", KnightRed, new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.72f, new Color(0.7f, 0.25f, 0.25f));
             knight.Lines = () => new[] { "Sir Thimble of the Red, champion of the Lists three years running! Well, two. Dame Bobbin had a very good year.",
                                          "A knight's lance is just a very long knitting needle, if you think about it. Which I try not to." };
@@ -364,6 +367,7 @@ namespace Patchwork
             var house = new Vector3(hp.x, 0f, hp.y);
             if (Physics.CheckBox(house + Vector3.up * 2f, new Vector3(4f, 1.6f, 4f), Quaternion.identity, ~(1 << 2), QueryTriggerInteraction.Ignore) || Taken(house, 5f)) return;
             Take(house, 6f);
+            kit.Info.MapPins.Add(new MapPin("Weft Mill", house));
             Vector2 face = -n;
             float yaw = Mathf.Round(Mathf.Atan2(face.x, face.y) * Mathf.Rad2Deg / 90f) * 90f;
             TownKit.MakeHouse(kit, house, new Vector3(7f, 5f, 6f), yaw, Walls[0], new Color(0.86f, 0.72f, 0.42f), 777, 1, 1.5f);

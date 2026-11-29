@@ -5,8 +5,8 @@ namespace Patchwork
 {
     // Keeping Toybox Town's story clear, the same way as the museum's: the next thing to do (on
     // the band card), a gold pointer to it, a gold "!" over anyone with news, and remarks as
-    // Patch goes by.
-    public class Level1Guide : MonoBehaviour, IQuestGuide
+    // Patch goes by. The side quests are in Level1SideQuests.cs.
+    public partial class Level1Guide : MonoBehaviour, IQuestGuide
     {
         public Level1Director Director;
         string lastObjective;
@@ -37,6 +37,7 @@ namespace Patchwork
             Bark(Director.Bride, () => Pick("Five presents went astray this morning. Five!", "Do keep an eye out for anything wedding-shaped."));
             if (Director.StrandedPiper != null) Bark(Director.StrandedPiper, () => "Help! I'm being very brave! Up here!");
             foreach (var n in Director.Crowd) if (n != null && n.Bark == null) Bark(n, () => Pick("Is the wedding still on?", "Grey, grey everywhere. Ugh.", "Have you seen the band? I mean, seen them PLAY?", "Lovely day for it. Apart from everything."));
+            SideQuestNews();
         }
 
         static string Pick(params string[] lines) { return lines[Random.Range(0, lines.Length)]; }
@@ -80,7 +81,7 @@ namespace Patchwork
             {
                 case BandPiece.Part.Lute: return "Find the lute's lost string, up on Spindle Hill.  (Band " + n + " of 3)";
                 case BandPiece.Part.Trumpet: return "Fetch a drop of valve dew from the Dye Works, for the trumpet.  (Band " + n + " of 3)";
-                default: return "Rescue Wisp the piper from the weathervane.  (Band " + n + " of 3)";
+                default: return "Reach Wisp on the weathervane, then chase him up the clouds.  (Band " + n + " of 3)";
             }
         }
 
@@ -125,7 +126,7 @@ namespace Patchwork
             int taps = dye != null ? dye.Count : 0;
             log.Add(new QuestEntry
             {
-                Id = "lute", Type = QuestEntry.Kind.Main, Title = "The Lute's String", Giver = "The lute player", Done = lute,
+                Id = "lute", Type = QuestEntry.Kind.Main, Title = "The Lute's String", Giver = "Pip Plunkett", Done = lute,
                 Summary = "A pirate up on Spindle Hill is sitting on the lute's only string. He thinks a lute is \"loot\", and wants his own treasure back first.",
                 Target = () => lute ? (Vector3?)null : PieceAt(BandPiece.Part.Lute), TargetLabel = "The lute string",
             }.Step("Talk to the pirate on Spindle Hill", PirateQuest.Met || lute)
@@ -133,17 +134,17 @@ namespace Patchwork
              .Step("Give it back, and take the string", lute));
             log.Add(new QuestEntry
             {
-                Id = "trumpet", Type = QuestEntry.Kind.Main, Title = "Valve Dew", Giver = "The trumpeter", Done = trumpet,
+                Id = "trumpet", Type = QuestEntry.Kind.Main, Title = "Valve Dew", Giver = "Corporal Brassby", Done = trumpet,
                 Summary = "The trumpet's gummed up solid. Only valve dew from the Dye Works will shift it, and the dew only gathers while all three dye taps run.",
                 Target = () => trumpet ? (Vector3?)null : PieceAt(BandPiece.Part.Trumpet), TargetLabel = "The Dye Works",
             }.Step("Open the three dye taps  (" + taps + "/3: two in the Dye Works, one at the canal's waterline)", taps >= 3 || trumpet)
              .Step("Collect the valve dew", trumpet));
             log.Add(new QuestEntry
             {
-                Id = "piper", Type = QuestEntry.Kind.Main, Title = "Wisp the Piper", Giver = "The drummer", Done = piper,
-                Summary = "Wisp is so jumpy he bolts for the next cloud up whenever anyone comes near. Chase him up the clouds until he runs out of sky.",
+                Id = "piper", Type = QuestEntry.Kind.Main, Title = "Wisp the Piper", Giver = "Bumble", Done = piper,
+                Summary = "A grey gust blew Wisp up onto the weathervane at the end of Chimney Lane. He's so jumpy he bolts for the next cloud up whenever anyone comes near, so chase him up the clouds until he runs out of sky.",
                 Target = () => piper ? (Vector3?)null : PieceAt(BandPiece.Part.Piper), TargetLabel = "Wisp",
-            }.Step("Chase Wisp up the clouds and bring him home", piper));
+            }.Step("Reach Wisp on the weathervane and chase him up the clouds", piper));
 
             if (Seen("talk_bride") || Level1Director.GiftCount() > 0)
             {
@@ -163,6 +164,8 @@ namespace Patchwork
                 log.Add(e);
             }
 
+            SideQuests(log);
+
             if (level != null)
             {
                 int buttons = level.CollectedCount(), allButtons = level.CollectibleIds.Count;
@@ -174,16 +177,24 @@ namespace Patchwork
                         Done = buttons >= allButtons,
                     }.Step(buttons + " of " + allButtons + " found", buttons >= allButtons));
                 if (level.HeartstringIds.Count > 0)
-                    log.Add(new QuestEntry
+                {
+                    var hearts = new QuestEntry
                     {
                         Id = "hearts", Type = QuestEntry.Kind.Collection, Title = "Heartstrings", Giver = "Toybox Town",
-                        Summary = "Golden threads that hold the town together. Bonus finds here.",
+                        Summary = "Golden threads that hold the town together, " + level.HeartstringCount() + " of " + level.HeartstringIds.Count + " found. Three are prizes for side quests; three are just waiting somewhere high.",
                         Done = level.HeartstringCount() >= level.HeartstringIds.Count,
-                    }.Step(level.HeartstringCount() + " of " + level.HeartstringIds.Count + " found", level.HeartstringCount() >= level.HeartstringIds.Count));
+                    };
+                    for (int i = 0; i < HeartstringNames.Length; i++)
+                    {
+                        bool got = GameState.IsCollected(HeartstringNames[i][0]);
+                        hearts.Step(HeartstringNames[i][1] + (got ? "" : "   " + HeartstringNames[i][2]), got);
+                    }
+                    log.Add(hearts);
+                }
                 if (level.SecretIds.Count > 0)
                     log.Add(new QuestEntry
                     {
-                        Id = "marbles", Type = QuestEntry.Kind.Collection, Title = CollectibleTheme.Current.SecretPlural, Giver = "Tucked away",
+                        Id = "jewels", Type = QuestEntry.Kind.Collection, Title = CollectibleTheme.Current.SecretPlural, Giver = "Tucked away",
                         Summary = CollectibleTheme.Current.SecretSummary,
                         Done = level.SecretCount() >= level.SecretIds.Count,
                     }.Step(level.SecretCount() + " of " + level.SecretIds.Count + " found", level.SecretCount() >= level.SecretIds.Count));

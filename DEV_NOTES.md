@@ -989,6 +989,15 @@ Stuff I need to remember about how Patchwork is put together.
     - The windmill: the path passes south of it, between it and the box wall.
     - The sheep pen (93.5, 106) and the Sky Hoops tower (103, -20): the East Lane passes east of the tower.
 
+- **Level 1 side quests (Level1SideQuests.cs, part of `Level1Guide`).**
+  - **Errands.** `Errands()` lists each side quest: id, title, giver (matched to `ToyNpc.Name`), summary, `Done`, a `Steps` builder and a `Target`. The 11 jewel errands are made by `JewelErrand(id, MarbleIds index, ...)` and marked `Rumour`.
+  - **Heard and met.** These are hint keys `L1_g_heard_<id>` and `L1_g_met_<id>`.
+    - Talking to the giver sets both; the giver's `HasNews` "!" stays up until then.
+    - Talking to Crier Hollerby sets `heard_` for every rumour.
+    - An entry shows in the quest menu once heard, or once done.
+  - **Marker targets.** `Level1Builder.QuestSpots` holds the way in for prizes in rooms or behind doors (cellar grate, burrow door, hamlet well, Big Top tent). It's filled while building and cleared at the start of `Build`. Otherwise the marker points at the jewel (found by `SecretMarble.Id`, inactive ones included), the knots, Bun or the barracks.
+  - **Heartstrings page.** `HeartstringNames` gives the six Heartstrings' names and where-to-look hints for the Collections page.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

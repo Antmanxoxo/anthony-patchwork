@@ -30,7 +30,7 @@ namespace Patchwork
             gaunt.Lines = () => new[] { "This is the keep. The King of the Toybox built it, back before anyone can remember.",
                                         "Nobody goes up while the Fray's about. Orders. But you can see the flag from anywhere in the box.",
                                         "Want my advice? Watch the sky over the north wall. That's where the Fray came from." };
-            var wick = Toy(kit, new Vector3(45.6f, 0.06f, 89.2f), -90f, ToyNpc.Kind.Teddy, "Crane-keeper Wick", new Color(0.55f, 0.45f, 0.38f), new Color(0.3f, 0.45f, 0.65f), ToyNpc.Instrument.None, 0.85f, new Color(0.5f, 0.4f, 0.32f));
+            var wick = Toy(kit, new Vector3(45.6f, 0.06f, 89.2f), -90f, ToyNpc.Kind.Teddy, "Crane-keeper Winch", new Color(0.55f, 0.45f, 0.38f), new Color(0.3f, 0.45f, 0.65f), ToyNpc.Instrument.None, 0.85f, new Color(0.5f, 0.4f, 0.32f));
             wick.Lines = () => new[] { "Mind the rope! Every bale of felt that comes up the canal comes off the barges with this old crane.",
                                        "Two of us walk the wheel when it's busy. Up, up, up she goes!",
                                        "The canal runs right out under the north wall to the River Weft. Only Water could swim that far, mind." };

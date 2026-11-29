@@ -34,7 +34,9 @@ _Last updated: November 25, 2026_
 
 **Toybox Town**
 - The wedding story, the band pieces, threads and Heartstrings
-- Side quests, secrets, a bubble rush and lots of interactive toys
+- Fifteen side quests from the townsfolk, each in the quest menu with who asked and where to go
+- Secrets, crown jewels, bubble rushes and lots of interactive toys
+- Two quarters of town and a countryside joined up by lanes, footpaths and fingerposts
 - Spindle Hill: a tall knitted hill with its own autumn wood and a climbing route
 
 **The Oceanic Museum**

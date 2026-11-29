@@ -358,6 +358,7 @@ namespace Patchwork
         {
             var root = kit.Group("TheKeep", Vector3.zero);
             float x0 = Bailey.x, z0 = Bailey.y, x1 = Bailey.z, z1 = Bailey.w;
+            kit.Info.MapPins.Add(new MapPin("The Keep", new Vector3((x0 + x1) * 0.5f, 0f, (z0 + z1) * 0.5f)));
             // The bailey wall, with towers at the corners and its gate facing Castle Way.
             float gz = (z0 + z1) * 0.5f;
             WallRun(kit, root, new Vector3(x0, 0f, z0), new Vector3(x1, 0f, z0));

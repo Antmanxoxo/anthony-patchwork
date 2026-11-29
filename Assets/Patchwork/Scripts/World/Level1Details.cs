@@ -697,18 +697,6 @@ namespace Patchwork
             Solid(kit, feet + Vector3.up * 0.55f, new Vector3(3.3f, 1.1f, 1.4f), yaw);
         }
 
-        static void PostBox(LevelKit kit, Vector3 feet)
-        {
-            var red = PatchworkAssets.Plain(new Color(0.85f, 0.15f, 0.15f), 0.6f);
-            kit.Deco(PrimitiveType.Cylinder, feet + Vector3.up * 0.75f, new Vector3(0.7f, 0.75f, 0.7f), red);
-            kit.Deco(PrimitiveType.Cylinder, feet + Vector3.up * 1.52f, new Vector3(0.82f, 0.05f, 0.82f), red);
-            kit.Deco(PrimitiveType.Sphere, feet + Vector3.up * 1.6f, new Vector3(0.74f, 0.3f, 0.74f), red);
-            kit.Deco(PrimitiveType.Cylinder, feet + Vector3.up * 0.08f, new Vector3(0.82f, 0.08f, 0.82f), red);
-            kit.Deco(PrimitiveType.Cube, feet + new Vector3(0f, 1.2f, -0.36f), new Vector3(0.36f, 0.06f, 0.04f), PatchworkAssets.Plain(UIKit.Ink, 0.4f));
-            kit.Deco(PrimitiveType.Cube, feet + new Vector3(0f, 0.95f, -0.355f), new Vector3(0.3f, 0.22f, 0.03f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f));
-            Solid(kit, feet + Vector3.up * 0.85f, new Vector3(0.7f, 1.7f, 0.7f));
-        }
-
         // A signpost with arrows to the three corners of town, each with a little picture:
         // a pink spool (Spindle Hill, west), a blue drop (Dye Works, east), a white swirl (rooftops, south).
         static void Signpost(LevelKit kit, Vector3 feet)
@@ -758,26 +746,13 @@ namespace Patchwork
 
         // ---------------------------------------------------------------- Streets, hedges, railings
 
-        static void StringLights(LevelKit kit, Vector3 a, Vector3 b, float sag)
-        {
-            var line = PatchworkAssets.Plain(UIKit.Ink, 0.4f);
-            const int segs = 10;
-            System.Func<float, Vector3> P = k => Vector3.Lerp(a, b, k) + Vector3.down * Mathf.Sin(k * Mathf.PI) * sag;
-            Color[] bulbs = { new Color(1f, 0.85f, 0.55f), new Color(1f, 0.6f, 0.65f), new Color(0.7f, 0.85f, 1f), new Color(0.85f, 1f, 0.7f) };
-            for (int i = 0; i < segs; i++)
-            {
-                kit.Rope(P(i / (float)segs), P((i + 1f) / segs), line, 0.03f);
-                Vector3 p = P((i + 0.5f) / segs) + Vector3.down * 0.18f;
-                kit.Deco(PrimitiveType.Sphere, p, new Vector3(0.18f, 0.24f, 0.18f), PatchworkAssets.Glow(bulbs[i % bulbs.Length], 1.4f));
-            }
-        }
-
         static void StreetDressing(LevelKit kit)
         {
-            kit.Bunting(new Vector3(-8.4f, 5.4f, -23.5f), new Vector3(8.4f, 5.4f, -23.5f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
-            kit.Bunting(new Vector3(-8.4f, 5.4f, -28.5f), new Vector3(8.4f, 5.4f, -28.5f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
-            kit.Bunting(new Vector3(-28.4f, 5.4f, 8.05f), new Vector3(-28.4f, 5.4f, -8.95f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
-            kit.Bunting(new Vector3(19.6f, 5.4f, 8.05f), new Vector3(19.6f, 5.4f, -8.05f), OldTownBunting);   // (heraldic bunting in the old town's red and gold)
+            // Heraldic bunting in the old town's red and gold.
+            kit.Bunting(new Vector3(-8.4f, 5.4f, -23.5f), new Vector3(8.4f, 5.4f, -23.5f), OldTownBunting);
+            kit.Bunting(new Vector3(-8.4f, 5.4f, -28.5f), new Vector3(8.4f, 5.4f, -28.5f), OldTownBunting);
+            kit.Bunting(new Vector3(-28.4f, 5.4f, 8.05f), new Vector3(-28.4f, 5.4f, -8.95f), OldTownBunting);
+            kit.Bunting(new Vector3(19.6f, 5.4f, 8.05f), new Vector3(19.6f, 5.4f, -8.05f), OldTownBunting);
 
             // Hedges round the barracks. (Along the ravine and the canal is the town wall now.)
             Hedge(kit, new Vector3(-17f, 0f, 33f), new Vector3(-17f, 0f, 57f));

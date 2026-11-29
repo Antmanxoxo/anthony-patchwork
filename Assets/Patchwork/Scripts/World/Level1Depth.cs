@@ -10,7 +10,7 @@ namespace Patchwork
     //     the canal (Water only), with Captain Treacle and his sweets
     //   - Hob's Burrow: a little round door in Thread Ravine, and the old hermit who used to
     //     mind the seams the Fray come through
-    //   - the Bramble Maze: a tall hedge maze west of the barracks, a marble at its heart
+    //   - the Bramble Maze: a tall hedge maze west of the barracks, a jewel at its heart
     //   - the Squire's Trial: a timed run at the Lists, over hay bales and round the quintain
     //   - the windmill's gallery: plank steps round the back of the mill, clear of the sails
     //   - the Woodcutters' Camp in the west wood, with something buried by a ribboned stump
@@ -264,6 +264,7 @@ namespace Patchwork
 
             // The way in: the grate in the canal's west wall, half under the water.
             Vector3 grate = new Vector3(CanalWest + 0.2f, CanalSurface, CellarZ);
+            QuestSpots["cellar"] = grate;
             kit.Deco(PrimitiveType.Cylinder, grate + Vector3.right * 0.02f, new Vector3(3.2f, 0.06f, 3.2f), stone, new Vector3(0f, 0f, 90f), g);
             kit.Deco(PrimitiveType.Cylinder, grate + Vector3.right * 0.06f, new Vector3(2.5f, 0.04f, 2.5f), dark, new Vector3(0f, 0f, 90f), g);
             for (int i = -2; i <= 2; i++)
@@ -382,6 +383,7 @@ namespace Patchwork
             var gold = PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f);
             var darkWood = PatchworkAssets.Wood(TownKit.DarkWood);
             Vector3 door = new Vector3(wall, floor + 1.35f, BurrowZ);
+            QuestSpots["burrow"] = door;
             kit.Deco(PrimitiveType.Cylinder, door + Vector3.right * 0.03f, new Vector3(3.2f, 0.05f, 3.2f), stone, new Vector3(0f, 0f, 90f), g);
             kit.Deco(PrimitiveType.Cylinder, door + Vector3.right * 0.07f, new Vector3(2.6f, 0.05f, 2.6f), green, new Vector3(0f, 0f, 90f), g);
             for (int i = 0; i < 5; i++)
@@ -471,7 +473,7 @@ namespace Patchwork
                     kit.Deco(PrimitiveType.Cube, shelf + new Vector3(-0.42f, 0.25f + row * 0.78f + h * 0.5f, -1.25f + b * 0.3f), new Vector3(0.06f, h, 0.24f), PatchworkAssets.Felt(spines[(b + row) % spines.Length]), default(Vector3), gi);
                 }
             // Glowing toadstools all round, and three big ones that make steps up to the root
-            // shelf on the north wall, where Hob keeps the marble he found in a seam.
+            // shelf on the north wall, where Hob keeps the jewel he found in a seam.
             Color[] caps = { new Color(0.6f, 0.85f, 1f), new Color(1f, 0.65f, 0.85f), new Color(0.75f, 0.95f, 0.6f), new Color(1f, 0.82f, 0.45f) };
             Vector3[] little = { new Vector3(-6.8f, 0f, 5.8f), new Vector3(-6.2f, 0f, 6.3f), new Vector3(-7.2f, 0f, -1f), new Vector3(6.8f, 0f, 1.2f),
                                  new Vector3(6.2f, 0f, -6.2f), new Vector3(-3.5f, 0f, -6.4f), new Vector3(-2.2f, 0f, 6.4f), new Vector3(7f, 0f, 3.2f) };
@@ -513,7 +515,7 @@ namespace Patchwork
         // ---------------------------------------------------------------- The Bramble Maze
 
         // A maze of tall hedges on the green west of the barracks, planted by the first Mayor
-        // and clipped every week since. The way in is from the street to the south; the marble
+        // and clipped every week since. The way in is from the street to the south; the jewel
         // sits on a little plinth in its heart (the cell furthest from the way in).
         static void BrambleMaze(LevelKit kit)
         {
@@ -524,6 +526,7 @@ namespace Patchwork
             float x1 = x0 + W * cell, z1 = z0 + H * cell;
             var centre = new Vector3((x0 + x1) * 0.5f, 0f, (z0 + z1) * 0.5f);
             ClearForDepth(kit, new Rect(x0 - 0.6f, z0 - 0.6f, W * cell + 1.2f, H * cell + 1.2f), "the Bramble Maze");
+            kit.Info.MapPins.Add(new MapPin("Bramble Maze", centre));
 
             // A maze carved by a random walk that backs up when it's stuck (so every cell can
             // be reached, by exactly one way), then two walls knocked through so there's more
@@ -620,7 +623,7 @@ namespace Patchwork
             }
             kit.Deco(PrimitiveType.Cube, centre + Vector3.up * 0.02f, new Vector3(W * cell, 0.03f, H * cell), PatchworkAssets.Felt(new Color(0.88f, 0.84f, 0.74f)), default(Vector3), g);
             ClearGrass(centre, H * cell * 0.55f);
-            // The heart: a sundial on a plinth under a rose arch, and the marble.
+            // The heart: a sundial on a plinth under a rose arch, and the jewel.
             Vector3 hc = new Vector3(x0 + (heart.x + 0.5f) * cell, 0f, z0 + (heart.y + 0.5f) * cell);
             var plinthStone = PatchworkAssets.Cobble(new Color(0.9f, 0.86f, 0.78f));
             kit.Block(hc + Vector3.up * 0.35f, new Vector3(0.8f, 0.7f, 0.8f), new Color(0.9f, 0.86f, 0.78f), "MazePlinth", plinthStone);
@@ -687,13 +690,13 @@ namespace Patchwork
             foreach (var p in course) RushBubbleAt(kit, rush, c + p, purple);
             rush.Marble = SecretMarble.Place(kit, btn + new Vector3(0f, 2.2f, 0f), MarbleIds[20], MarbleColor(20), true);
             kit.Hint(btn + new Vector3(0f, 1.5f, 2f), new Vector3(4f, 3f, 2.4f), "The Squire's Trial",
-                "Up the lane, round the quintain and back, over the hay bales. Step on the stopwatch and catch every bubble!");
+                "Up the lane, round the quintain and back, over the hay bales. Step on the stopwatch and catch every purple bubble!");
             var squire = Toy(kit, c + new Vector3(-24.6f, 0.05f, 5.8f), 120f, ToyNpc.Kind.TinSoldier, "Squire Bodkin", KnightBlue, new Color(0.95f, 0.92f, 0.85f),
                 ToyNpc.Instrument.None, 1.2f, new Color(0.3f, 0.42f, 0.65f));
             squire.Lines = () => new[]
             {
                 "Squire Bodkin, of the Blue! Well, squire-in-training. Well, I've applied.",
-                "The trial's simple: step on the stopwatch, run up the lane, round the quintain, back down the other side. Catch every bubble on the way.",
+                "The trial's simple: step on the stopwatch, run up the lane, round the quintain, back down the other side. Catch every purple bubble on the way.",
                 "Over the hay bales, mind. Dame Bobbin did it in nineteen seconds. On a hobby horse.",
                 "Beat the clock and there's a jewel in it for you. That's what Sir Thimble says, anyway.",
             };
@@ -702,7 +705,7 @@ namespace Patchwork
         // ---------------------------------------------------------------- The windmill's gallery
 
         // Plank steps on brackets wind up round the back of the mill (well clear of the sails)
-        // to a gallery round the tower. The miller dropped his best marble up there.
+        // to a gallery round the tower. The miller dropped his best jewel up there.
         static void MillGallery(LevelKit kit, Vector3 feet)
         {
             const float deckY = 6.05f, front = 210f;   // the mill faces its sails this way (see Windmill)
@@ -734,7 +737,7 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, r + Vector3.up * (deckY + 0.45f), new Vector3(0.1f, 0.45f, 0.1f), darkWood, default(Vector3), g);
                 kit.Deco(PrimitiveType.Cube, r + Vector3.up * (deckY + 0.85f), new Vector3(1.85f, 0.08f, 0.08f), darkWood, new Vector3(0f, a, 0f), g);
             }
-            // The marble round the back, a few bubbles, and an oil can left by the miller.
+            // The jewel round the back, a few bubbles, and an oil can left by the miller.
             Vector3 back = Quaternion.Euler(0f, front + 180f, 0f) * Vector3.forward;
             SecretMarble.Place(kit, feet + back * 3.8f + Vector3.up * (deckY + 1f), MarbleIds[21], MarbleColor(21));
             foreach (float a in new[] { front + 144f, front + 216f, front + 252f })
@@ -760,7 +763,7 @@ namespace Patchwork
         // ---------------------------------------------------------------- The Woodcutters' Camp
 
         // A clearing in the west wood, on the way to the old watchtower: a lean-to, a campfire,
-        // a log pile, a chopping block, and Burl, who buried his lucky marble by the stump with
+        // a log pile, a chopping block, and Burl, who buried his lucky jewel by the stump with
         // the red ribbon and wants someone to have it.
         static void WoodcuttersCamp(LevelKit kit)
         {
@@ -771,6 +774,7 @@ namespace Patchwork
                 return;
             }
             ClearForDepth(kit, new Rect(c.x - 5f, c.z - 5f, 10f, 10f), "the Woodcutters' Camp");
+            kit.Info.MapPins.Add(new MapPin("Woodcutters' Camp", c));
             var g = kit.Group("WoodcuttersCamp", Vector3.zero);
             var bark = PatchworkAssets.Wood(new Color(0.48f, 0.34f, 0.24f));
             var cut = PatchworkAssets.Felt(new Color(0.92f, 0.8f, 0.6f));
@@ -881,6 +885,7 @@ namespace Patchwork
                 return;
             }
             ClearForDepth(kit, new Rect(t.x - 6.5f, t.z - 6.5f, 13f, 13f), "the Lookout Oak");
+            kit.Info.MapPins.Add(new MapPin("Lookout Oak", t));
             var g = kit.Group("LookoutOak", Vector3.zero);
             var bark = PatchworkAssets.Wood(new Color(0.5f, 0.36f, 0.26f));
             var plankCol = new Color(0.72f, 0.55f, 0.38f);
@@ -954,7 +959,7 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, scope + Quaternion.Euler(0f, k * 120f, 0f) * new Vector3(0f, 0.55f, 0.25f), new Vector3(0.05f, 0.6f, 0.05f), darkWood, new Vector3(-15f, k * 120f, 0f), g);
             kit.Deco(PrimitiveType.Cylinder, scope + Vector3.up * 1.25f, new Vector3(0.2f, 0.55f, 0.2f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(80f, scopeYaw, 0f), g);
             kit.Deco(PrimitiveType.Cylinder, scope + Vector3.up * 1.25f + Quaternion.Euler(0f, scopeYaw, 0f) * new Vector3(0f, 0.1f, 0.5f), new Vector3(0.26f, 0.06f, 0.26f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(80f, scopeYaw, 0f), g);
-            // The sea chest, with the marble on its lid.
+            // The sea chest, with the jewel on its lid.
             Vector3 chest = deck + new Vector3(-0.6f, deckY, -2f);
             kit.Block(chest + Vector3.up * 0.3f, new Vector3(1.1f, 0.6f, 0.7f), new Color(0.55f, 0.35f, 0.25f), "OakChest", PatchworkAssets.Planks(new Color(0.55f, 0.35f, 0.25f)));
             kit.Deco(PrimitiveType.Cylinder, chest + Vector3.up * 0.6f, new Vector3(0.7f, 0.55f, 0.7f), PatchworkAssets.Planks(new Color(0.55f, 0.35f, 0.25f)), new Vector3(0f, 0f, 90f), g);
@@ -1003,7 +1008,7 @@ namespace Patchwork
 
         // Gate Hamlet's well grants wishes, they say, to the right sort of visitor: something
         // runny can slip down it to the bottom, where Wellbert keeps every wish anyone ever
-        // dropped. A marble somebody dropped in by mistake sits on his top ledge.
+        // dropped. A jewel somebody dropped in by mistake sits on his top ledge.
         static void WishingWell(LevelKit kit)
         {
             // (Where Hamlet put the well; it's only there if nothing was in the way.)
@@ -1024,6 +1029,7 @@ namespace Patchwork
                 Debug.Log("[Level1] Gate Hamlet has no well, so no way down to the Wishing Well.");
                 return;
             }
+            QuestSpots["well"] = wellAt;
             Vector3 o = WellRoom;
             var size = new Vector3(12f, 7f, 12f);
             var down = WarpAt(kit, wellAt + new Vector3(0f, 1.45f, 0f), new Vector3(1.3f, 0.9f, 1.3f), o + new Vector3(-3.6f, 0f, -3.6f), 45f, false, "");
@@ -1173,7 +1179,7 @@ namespace Patchwork
                     ToyNpc.Instrument.None, 1.1f, new Color(0.35f, 0.5f, 0.6f));
                 npc.Lines = () => new[]
                 {
-                    "Shh! You'll scare the fish. Not that there are any. They're all felt, and they don't bite.",
+                    "Shh! They're nearly biting. They're felt, mind, so nearly is as close as they ever get.",
                     "See the little island upstream, with the willow? My lucky float washed up out there. Something shinier too, by the glint of it.",
                     "Hop out along the lily pads from the middle of the ford. They'll hold you up fine.",
                 };
@@ -1219,7 +1225,7 @@ namespace Patchwork
             }
             rush.Marble = SecretMarble.Place(kit, btn + new Vector3(0f, 2.2f, 0f), MarbleIds[26], MarbleColor(26), true);
             kit.Hint(btn + new Vector3(-1.6f, 1.5f, 0f), new Vector3(2.4f, 3f, 4f), "The Harvest Rush",
-                "Step on the stopwatch, then run the furrows up and down and catch every bubble before the time's up!");
+                "Step on the stopwatch, then run the furrows up and down and catch every purple bubble before the time's up!");
             // A barrow of cabbages by the gap, and the farmer.
             Vector3 barrow = btn + new Vector3(-0.4f, 0f, -2.6f);
             var wood = PatchworkAssets.Wood(new Color(0.62f, 0.44f, 0.3f));
