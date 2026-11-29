@@ -14,7 +14,7 @@ namespace Patchwork
             Workshop(kit, new Vector3(60f, 0f, 42f));
             StickerBoards(kit);
             PrizeSpots(kit);
-            kit.Info.MapPins.Add(new MapPin("Toy Workshop", new Vector3(60f, 0f, 40f)));
+            kit.Info.MapPins.Add(new MapPin("Toymakers' Guildhall", new Vector3(60f, 0f, 40f)));
         }
 
         // Score bubbles go in last, once every roof and platform exists, so trails can follow them.
@@ -113,7 +113,7 @@ namespace Patchwork
                 for (int i = 0; i < 3 - row; i++)
                     Grabbable.ToyBlock(kit, t + new Vector3((i - (2 - row) * 0.5f) * 1.02f, row * 1.0f, 0f), 1f, cols[k++ % cols.Length], 0f);
             ClearGrass(t, 2.5f);
-            kit.Hint(t + new Vector3(0f, 1.5f, -3f), new Vector3(6f, 3f, 3f), "Building Blocks",
+            kit.Hint(t + new Vector3(0f, 1.5f, -3f), new Vector3(6f, 3f, 3f), "The Mason's Blocks",
                 "Run into the blocks to knock them over, or hold {Grab} to push and pull them about.");
         }
 
@@ -123,7 +123,7 @@ namespace Patchwork
         {
             var card = new Color(0.78f, 0.62f, 0.45f);
             var red = new Color(0.85f, 0.3f, 0.32f);
-            kit.Hint(c + new Vector3(0f, 1.5f, -6f), new Vector3(10f, 3f, 4f), "The Toy Workshop",
+            kit.Hint(c + new Vector3(0f, 1.5f, -6f), new Vector3(10f, 3f, 4f), "The Toymakers' Guildhall",
                 "Hold {Grab} next to a crate to take hold of it. Walk to push it, back away to pull it. Let go of {Grab} to drop it.");
 
             // A sign on two posts.

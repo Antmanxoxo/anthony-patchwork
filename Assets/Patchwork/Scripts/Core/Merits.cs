@@ -20,7 +20,7 @@ namespace Patchwork
         {
             FirstStitch, SnarlStomper, ComboCrafter, BandTogether, WeddingBells, Heartstrung, MarbleHunter, MarbleMaster,
             RollingStar, Ringmaster, WhackChampion, TrapezeArtist, StickerArtist, Shutterbug, HomeMaker, DanceFloor, ShapeShifter, BigScore,
-            KingOfTheCastle, SkyGlider
+            KingOfTheCastle, SkyGlider, FriendOfTheTown
         }
 
         public static readonly Def[] All =
@@ -34,17 +34,18 @@ namespace Patchwork
             new Def("Treasure Hunter", "Find 5 hidden treasures (marbles, crown jewels, bottled messages...).", StickerId.Moon, new Color(0.45f, 0.75f, 0.95f)),
             new Def("Crown Keeper", "Find every crown jewel in Toybox Town.", StickerId.Star, new Color(0.35f, 0.55f, 0.95f)),
             new Def("Rolling Star", "Roll the Tape Ball up into a star.", StickerId.Star, new Color(1f, 0.85f, 0.3f)),
-            new Def("Ringmaster", "Beat the Grumblewool at the Big Top.", StickerId.Crown, new Color(0.9f, 0.3f, 0.3f)),
+            new Def("Ringmaster", "Beat the Grumblewool in the Mummers' Tent.", StickerId.Crown, new Color(0.9f, 0.3f, 0.3f)),
             new Def("Whack Champion", "Whack 15 Snarls in Whack-a-Snarl.", StickerId.Paw, new Color(0.95f, 0.5f, 0.3f)),
-            new Def("Trapeze Artist", "Swing across the Big Top's trapeze.", StickerId.Rainbow, new Color(0.55f, 0.85f, 0.55f)),
+            new Def("Trapeze Artist", "Swing across the mummers' trapeze.", StickerId.Rainbow, new Color(0.55f, 0.85f, 0.55f)),
             new Def("Sticker Artist", "Stick 5 stickers anywhere.", StickerId.Flower, new Color(0.95f, 0.6f, 0.8f)),
             new Def("Shutterbug", "Take a photo in Photo Mode.", StickerId.Smiley, new Color(0.5f, 0.8f, 0.9f)),
             new Def("Home Maker", "Change the Pod's wallpaper.", StickerId.Flower, new Color(0.85f, 0.7f, 0.45f)),
             new Def("Dance Floor", "Tap Patch's faces fast enough to dance.", StickerId.Music, new Color(0.75f, 0.5f, 0.95f)),
             new Def("Shape Shifter", "Try all three forms.", StickerId.Fish, new Color(0.45f, 0.85f, 0.8f)),
             new Def("Big Score", "Score 20,000 in one trip to Toybox Town.", StickerId.Crown, new Color(1f, 0.8f, 0.25f)),
-            new Def("King of the Castle", "Bounce to the top of the Bouncy Castle's keep.", StickerId.Crown, new Color(1f, 0.55f, 0.72f)),
-            new Def("Sky Glider", "Glide through all eight Sky Hoops in time.", StickerId.Rainbow, new Color(0.4f, 0.7f, 1f)),
+            new Def("King of the Castle", "Bounce to the top of the Tumbling Castle's keep.", StickerId.Crown, new Color(1f, 0.55f, 0.72f)),
+            new Def("Sky Glider", "Glide through all eight Tilting Rings in time.", StickerId.Rainbow, new Color(0.4f, 0.7f, 1f)),
+            new Def("Friend of the Town", "Do a good turn for everyone in Toybox Town who asks.", StickerId.Shield, new Color(0.82f, 0.3f, 0.3f)),
         };
 
         const string Prefix = "merit_";

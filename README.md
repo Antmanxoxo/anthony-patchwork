@@ -87,12 +87,12 @@ Fray, and a wedding without music is just a lot of people standing about in hats
 | Wedding Square, the Bandstand and the Clock Tower | **Spindle Hill**, sixteen metres of knitted hillside and its own autumn wood |
 | The Old Town: Chimney Lane, the Old Quay and the Bramble Maze | Westwood, the Woodcutters' Camp and the Old Watchtower |
 | The Common Quarter: the High Street, the Dye Works and St. Stitch's | The Whispering Wood and Moonglow Glade |
-| Inkwell Canal, the Tea House and the Big Top | Thread Ravine and the Tape-Measure Bridge |
-| The Toy Barracks, the Keep and Tournament Green | The Button Orchard, the Lists and the South Bank |
-| Picnic Park, the Duck Pond and the Toybox Express | Wildflower Meadow, Patchwork Farm and Toadstool Dell |
+| Inkwell Canal, the Teapot Inn and the Mummers' Tent | Thread Ravine and the Tape-Measure Bridge |
+| The Tin Garrison, the Keep and Tournament Green | The Button Orchard, the Lists and the South Bank |
+| The Pleasance, the Duck Pond and the Clockwork Caravan | Wildflower Meadow, Patchwork Farm and Toadstool Dell |
 
-Also present: a xylophone bridge, a carousel, a domino run, a giant bubble wand that never stops blowing,
-a bouncy castle, the Tilting Rings, paper boats, and more things to poke than is strictly necessary.
+Also present: a chiming bridge, a carousel, the toppling tiles, a giant bubble wand that never stops blowing,
+the Tumbling Castle, the Tilting Rings, paper boats, and more things to poke than is strictly necessary.
 </details>
 
 <details>

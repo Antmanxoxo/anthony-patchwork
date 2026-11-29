@@ -1082,9 +1082,9 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, st + new Vector3(2.3f, 2.6f, -0.4f), new Vector3(0.7f, 0.06f, 0.7f), PatchworkAssets.Felt(LevelKit.Palette.Cream), new Vector3(90f, 0f, 0f));
             kit.Deco(PrimitiveType.Cylinder, st + new Vector3(2.3f, 2.6f, -0.36f), new Vector3(0.8f, 0.05f, 0.8f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(90f, 0f, 0f));
             kit.Hint(st + new Vector3(0f, 1.5f, -1.4f), new Vector3(9f, 3f, 3f), "All Aboard!",
-                "Jump onto the open wagon as it goes by to ride the Toybox Express. Something's waiting on the tunnel roof...");
+                "Jump onto the open wagon as it goes by to ride the Clockwork Caravan. Something's waiting on the tunnel roof...");
             var master = Toy(kit, st + new Vector3(1.2f, 0.4f, 0.2f), 0f, ToyNpc.Kind.TinSoldier, "Stationmaster Cogg", new Color(0.25f, 0.4f, 0.3f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 0.9f, new Color(0.25f, 0.4f, 0.3f));
-            master.Lines = () => new[] { "All aboard the Toybox Express! Next stop... this stop. Then this stop again.", "She goes round and round, never late once in forty years.",
+            master.Lines = () => new[] { "All aboard the Clockwork Caravan! Next stop... this stop. Then this stop again.", "She goes round and round, never late once in forty years.",
                                          "If you're hunting golden buttons, look high and low. One hums a tune, they say. Up on the rooftops, I'd wager." };
             // A cardboard tunnel at the far end.
             var card = new Color(0.78f, 0.62f, 0.45f);
@@ -1274,8 +1274,8 @@ namespace Patchwork
             kit.AddDrumPad(new Vector3(83.6f, 5f, 78f) + ToyCorner, 16f, new Color(0.95f, 0.75f, 0.3f));
             kit.AddDrumPad(new Vector3(-77f, 0f, -68.5f), 21f, new Color(0.45f, 0.7f, 0.45f));
             kit.AddDrumPad(new Vector3(-8.5f, 0f, -38f), 21f, new Color(0.75f, 0.5f, 0.85f));
-            kit.Hint(new Vector3(-7.5f, 1.5f, 9.5f), new Vector3(3f, 3f, 3f), "Toy Drums",
-                "Jump on a toy drum to bounce up high. There are drums all over town. Where do they lead?");
+            kit.Hint(new Vector3(-7.5f, 1.5f, 9.5f), new Vector3(3f, 3f, 3f), "The Tabor Drums",
+                "Jump on a tabor drum to bounce up high. There are drums all over town. Where do they lead?");
             ClearGrass(new Vector3(77f, 0f, 72f) + ToyCorner, 1.4f);
             ClearGrass(new Vector3(-77f, 0f, -68.5f), 1.4f);
 
@@ -1301,9 +1301,9 @@ namespace Patchwork
             WindChimes(kit, new Vector3(52f, 9.4f, -26f), true);
 
             var pins = kit.Info.MapPins;
-            pins.Add(new MapPin("Xylophone Bridge", new Vector3((CanalWest + CanalEast) * 0.5f, 0f, 60f)));
+            pins.Add(new MapPin("Chiming Bridge", new Vector3((CanalWest + CanalEast) * 0.5f, 0f, 60f)));
             pins.Add(new MapPin("Carousel", new Vector3(-22f, 0f, 65f)));
-            pins.Add(new MapPin("Domino Run", new Vector3(24f, 0f, 44f)));
+            pins.Add(new MapPin("Toppling Tiles", new Vector3(24f, 0f, 44f)));
             pins.Add(new MapPin("Bubbling Cauldron", new Vector3(4f, 0f, 80f)));
         }
 
@@ -1361,9 +1361,9 @@ namespace Patchwork
                 if (dominoPrize != null) dominoPrize.Reveal();
                 ScoreBubbles.BurstAt(end + Vector3.up * 2f, 20);
                 var game = PatchworkGame.Instance;
-                if (game != null) game.ShowToast("Ding! Threads tumbled out of the dominoes.");
+                if (game != null) game.ShowToast("Ding! Threads tumbled out of the tiles.");
             };
-            kit.Hint(start + Vector3.up * 1.5f + new Vector3(0f, 0f, -3f), new Vector3(4f, 3f, 3f), "Domino Run", "Give the first domino a nudge and see what happens!");
+            kit.Hint(start + Vector3.up * 1.5f + new Vector3(0f, 0f, -3f), new Vector3(4f, 3f, 3f), "The Toppling Tiles", "Give the first tile a nudge and see what happens!");
         }
 
         static void Pips(LevelKit kit, Transform pivot, int n, float y, Material m)
@@ -1509,7 +1509,7 @@ namespace Patchwork
                         Sfx.Play(SfxId.Complete, 0.5f);
                         FxBurst.Spawn(FxBurst.Kind.Sparkle, k.transform.position + Vector3.up * 2f, new Color(1f, 0.85f, 0.5f));
                         var game = PatchworkGame.Instance;
-                        if (game != null) game.ShowToast("What a tune! Some threads popped out of the xylophone.");
+                        if (game != null) game.ShowToast("What a tune! Some threads popped out of the chiming bridge.");
                     }
                 };
             }
@@ -1520,7 +1520,7 @@ namespace Patchwork
                 stick.name = "Mallet";
                 kit.Deco(PrimitiveType.Sphere, new Vector3(CanalEast + 1.6f, 2.2f, z + s * 1.9f), Vector3.one * 0.45f, PatchworkAssets.Felt(s < 0 ? new Color(0.92f, 0.3f, 0.35f) : new Color(0.35f, 0.5f, 0.88f)));
             }
-            kit.Hint(new Vector3(x0 - 1.5f, 1.5f, z), new Vector3(3f, 3f, 4f), "Xylophone Bridge", "Run across to play a tune. Can you play the whole scale without stopping?");
+            kit.Hint(new Vector3(x0 - 1.5f, 1.5f, z), new Vector3(3f, 3f, 4f), "The Chiming Bridge", "Run across to play a tune. Can you play the whole scale without stopping?");
         }
 
         static void WindupMouse(LevelKit kit, Vector3[] loop, float start, Color col)

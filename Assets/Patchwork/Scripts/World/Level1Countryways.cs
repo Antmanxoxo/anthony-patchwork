@@ -93,6 +93,9 @@ namespace Patchwork
             Fingerpost(kit, new Vector3(16.8f, 0f, 134.5f), new[] { 75f, -160f }, new[] { WayRiver, WayTown });
             Fingerpost(kit, new Vector3(86.5f, 0f, 110.5f), new[] { 150f, -58f }, new[] { WayFields, WayRiver });
 
+            // ---- The Roll of Good Turns, in Wedding Square (see Level1Favours).
+            RollOfGoodTurns(kit);
+
             // ---- Every stretch of the country named.
             var pins = kit.Info.MapPins;
             pins.Add(new MapPin("Westwood", new Vector3(-128f, 0f, 5f), MapPin.Kind.Area));

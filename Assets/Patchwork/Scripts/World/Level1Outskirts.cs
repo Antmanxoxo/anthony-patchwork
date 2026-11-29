@@ -1316,7 +1316,7 @@ namespace Patchwork
             zb.Speed = 15f;
             zb.BobHeight = 0.15f;
             zb.BobSpeed = 0.9f;
-            kit.Hint(p + new Vector3(0f, 1.5f, -3f), new Vector3(6f, 4f, 4f), "Sleepy Campsite", "Shh! Private Plink is having a nap. Even toy soldiers need a day off.");
+            kit.Hint(p + new Vector3(0f, 1.5f, -3f), new Vector3(6f, 4f, 4f), "The Sleepy Camp", "Shh! Private Plink is having a nap. Even toy soldiers need a day off.");
         }
 
         // Kites flying high on long strings from little stakes, tugging in the breeze.

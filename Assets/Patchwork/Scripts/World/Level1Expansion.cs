@@ -169,7 +169,7 @@ namespace Patchwork
                 if (player.Game != null) player.Game.ShowToast("King of the Castle!");
             };
             kit.ThreadLine(c + new Vector3(-4f, 4.5f, -2f), c + new Vector3(4f, 4.5f, -2f), 5);
-            kit.Hint(c + new Vector3(0f, 1.5f, -10f), new Vector3(8f, 3f, 4f), "The Bouncy Castle",
+            kit.Hint(c + new Vector3(0f, 1.5f, -10f), new Vector3(8f, 3f, 4f), "The Tumbling Castle",
                 "The whole floor bounces! Bounce onto a corner tower, then bounce from there to the top of the keep.");
             kit.AddCameraZone(c + new Vector3(0f, 6f, 0f), new Vector3(22f, 14f, 18f), 3f, 6f);
         }

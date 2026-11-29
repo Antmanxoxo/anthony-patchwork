@@ -42,9 +42,9 @@ namespace Patchwork
         static void Corners(LevelKit kit)
         {
             var P = kit.Info.MapPins;
-            if (ClearArea(new Vector3(128f, 0f, 42f), 9f, out Vector3 hill)) { PinwheelHill(kit, hill); P.Add(new MapPin("Pinwheel Hill", hill)); }
+            if (ClearArea(new Vector3(128f, 0f, 42f), 9f, out Vector3 hill)) { PinwheelHill(kit, hill); P.Add(new MapPin("Whirligig Hill", hill)); }
             if (ClearArea(new Vector3(108f, 0f, -62f), 8f, out Vector3 pond)) { PaperBoatPond(kit, pond); P.Add(new MapPin("Paper Boat Pond", pond)); }
-            if (ClearArea(new Vector3(95f, 0f, -75f), 8f, out Vector3 picnic)) { GiantsPicnic(kit, picnic); P.Add(new MapPin("Giant's Picnic", picnic)); }
+            if (ClearArea(new Vector3(95f, 0f, -75f), 8f, out Vector3 picnic)) { GiantsPicnic(kit, picnic); P.Add(new MapPin("The Giant's Feast", picnic)); }
             if (ClearArea(new Vector3(-72f, 0f, 62f), 10f, out Vector3 grove)) { PomPomGrove(kit, grove); P.Add(new MapPin("Pom-Pom Grove", grove)); }
         }
 
@@ -105,7 +105,7 @@ namespace Patchwork
                 kit.Rope(peg + Vector3.up * 0.5f, stake + new Vector3(s * 0.7f, 8.4f, 0f), cord, 0.04f);
             }
             TownKit.Bench(kit, c + new Vector3(-5f, 0f, -4f), 30f);
-            kit.Hint(c + Vector3.up * 1.5f, new Vector3(8f, 4f, 8f), "Pinwheel Hill", "Every flower here spins in the breeze. Try a gust as Wind and watch them go!");
+            kit.Hint(c + Vector3.up * 1.5f, new Vector3(8f, 4f, 8f), "Whirligig Hill", "Every flower here spins in the breeze. Try a gust as Wind and watch them go!");
         }
 
         // ---------------------------------------------------------------- Paper Boat Pond
@@ -270,7 +270,7 @@ namespace Patchwork
                     kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.12f, (s - 1) * 0.18f), Vector3.one * (s == 1 ? 0.14f : 0.18f), black, default(Vector3), ant);
                 if (k % 3 == 0) kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.3f, 0f), Vector3.one * 0.2f, PatchworkAssets.Felt(new Color(0.9f, 0.25f, 0.28f)), default(Vector3), ant);
             }
-            kit.Hint(c + q * new Vector3(-6f, 1.5f, -4f), new Vector3(5f, 4f, 5f), "The Giant's Picnic", "Somebody very big left their lunch out. Climb the biscuit, the sandwich and the cupcake to reach the teapot lid!");
+            kit.Hint(c + q * new Vector3(-6f, 1.5f, -4f), new Vector3(5f, 4f, 5f), "The Giant's Feast", "Somebody very big left their dinner out. Climb the biscuit, the sandwich and the cupcake to reach the teapot lid!");
         }
 
         // ---------------------------------------------------------------- Pom-Pom Grove

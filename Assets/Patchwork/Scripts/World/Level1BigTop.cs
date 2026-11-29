@@ -40,11 +40,11 @@ namespace Patchwork
             float faceYaw = Mathf.Atan2(face.x, face.z) * Mathf.Rad2Deg;
             TownTent(kit, tent, faceYaw);
             QuestSpots["bigtop"] = tent;
-            kit.Info.MapPins.Add(new MapPin("Big Top", tent));
+            kit.Info.MapPins.Add(new MapPin("Mummers' Tent", tent));
             Vector3 doorFront = tent + face * 2.9f;
-            WarpAt(kit, doorFront + Vector3.up * 1.2f, new Vector3(2.4f, 2.6f, 1.6f), o + new Vector3(0f, 0f, -15f), 0f, true, "Enter the Big Top");
-            kit.Hint(doorFront + face * 1.5f + Vector3.up * 1.5f, new Vector3(5f, 3f, 4f), "The Big Top",
-                "The circus is in town! Step inside for a boss fight, a game of Whack-a-Snarl and a trapeze run.");
+            WarpAt(kit, doorFront + Vector3.up * 1.2f, new Vector3(2.4f, 2.6f, 1.6f), o + new Vector3(0f, 0f, -15f), 0f, true, "Enter the Mummers' Tent");
+            kit.Hint(doorFront + face * 1.5f + Vector3.up * 1.5f, new Vector3(5f, 3f, 4f), "The Mummers' Tent",
+                "The travelling mummers are in town! Step inside for a fight with a beast, a game of Whack-a-Snarl and a trapeze run.");
 
             Vector3 door = o + new Vector3(0f, 0f, -size.z * 0.5f);
             kit.Deco(PrimitiveType.Cube, door + new Vector3(0f, 1.5f, 0.05f), new Vector3(2.6f, 3f, 0.08f), PatchworkAssets.Plain(new Color(0.1f, 0.08f, 0.14f), 0.2f));

@@ -5,7 +5,9 @@ namespace Patchwork
     // The first time you visit Toybox Town: the opening chapter of the storybook, told by the
     // Storyteller (see Narrator).
     //   1. A chapter card over the toybox seen from outside, in the nursery.
-    //   2. Down over the wall into town on the morning of the wedding.
+    //   2. In over the Toybox Gate to the heralds' trumpets, up the High Street through the Common
+    //      Quarter as the wedding bells ring, past the keep on its hill, then across the canal and
+    //      down over the Old Town into Wedding Square (each quarter's name comes up as you cross).
     //   3. The band practising on the bandstand (with all their music).
     //   4. A crack opens in the toybox lid and the Fray creeps out and swoops onto the bandstand.
     //      The music stops.
@@ -13,7 +15,8 @@ namespace Patchwork
     //      place's name, so you know the three places to go: the lute string to Spindle Hill,
     //      the Dye Works (for the trumpet's cure), and Wisp the piper to the weathervane.
     //   6. The Fray ties itself round the clock tower and grey threads spread over town.
-    //   7. The Mayor and his bride, with no band for their wedding.
+    //   6b. (The clock's bell gives one smothered toll as the knot ties.)
+    //   7. From the empty wedding arch, slowly in on the Mayor and his bride, with no band.
     //   8. Patch, who has just landed. Over to you!
     // Hold Confirm or Pause to skip it. It only plays once (saved), and never once you've found
     // any of the band's things.
@@ -172,27 +175,46 @@ namespace Patchwork
             }
             else if (t < TBand)
             {
-                // Down past the mountains and over the town wall: a long swoop up the King's Road,
-                // over the Toybox Gate and the roofs of the Common Quarter, with the keep standing
-                // over it all, then round across the canal into Wedding Square.
+                // Down past the mountains and in over the Toybox Gate as the heralds sound their
+                // trumpets, up the High Street over the blue slate of the Common Quarter while the
+                // bells of St. Stitch's ring out for the wedding, with the keep standing over it all
+                // on its hill, then west across the canal and down over the red roofs of the Old
+                // Town into Wedding Square. Each quarter's name comes up as the camera crosses it.
                 Narrator.Card(null, null);
                 Caption(game, "Inside it lay Toybox Town, which was having the finest morning of its life. The Mayor was getting married.");
                 float k = Ease((t - TTown) / (TBand - TTown));
                 Vector3 from = outside + new Vector3(Mathf.Sin(1.2f) * 30f, -14f, 18f);
-                Vector3 gate = Level1Builder.MainGate + new Vector3(4f, 30f, -26f);
-                Vector3 path = Vector3.Lerp(Vector3.Lerp(from, gate, k), Vector3.Lerp(gate, overWall, k), k);
-                Vector3 look = k < 0.55f ? Vector3.Lerp(new Vector3(20f, 22f, 20f), new Vector3(10f, 18f, 60f), k / 0.55f)
-                                         : Vector3.Lerp(new Vector3(10f, 18f, 60f), band + Vector3.up * 3f, (k - 0.55f) / 0.45f);
+                Vector3[] route =
+                {
+                    from,
+                    Level1Builder.MainGate + new Vector3(4f, 30f, -26f),   // over the Toybox Gate
+                    new Vector3(82f, 26f, -28f),                           // up the High Street
+                    new Vector3(58f, 26f, 16f),                            // over the Dye Works and Mill Square
+                    new Vector3(36f, 21f, 0f),                             // across the canal
+                    new Vector3(16f, 15f, -16f),                           // down into Wedding Square
+                };
+                Vector3 path = Route(route, k);
+                Vector3 look;
+                if (k < 0.3f) look = Vector3.Lerp(new Vector3(66f, 6f, -40f), new Vector3(78f, 8f, 10f), Ease(k / 0.3f));
+                else if (k < 0.62f) look = Vector3.Lerp(new Vector3(78f, 8f, 10f), new Vector3(-8f, 22f, 100f), Ease((k - 0.3f) / 0.32f));
+                else look = Vector3.Lerp(new Vector3(-8f, 22f, 100f), band + Vector3.up * 3f, Ease((k - 0.62f) / 0.38f));
                 Shot(path, look);
+                Narrator.Place(k > 0.22f && k < 0.58f ? "The Common Quarter" : k > 0.68f ? "The Old Town" : null);
+                // The heralds on the gate, then the wedding bells.
+                if (Crossed(TTown + (TBand - TTown) * 0.12f)) Sfx.Play(SfxId.PrizeFanfare, 0.45f);
+                for (int b = 0; b < 4; b++)
+                    if (Crossed(TTown + (TBand - TTown) * (0.4f + b * 0.06f))) Sfx.PlayPitched(SfxId.BigBell, 0.32f - b * 0.03f, new[] { 1f, 0.89f, 0.79f, 0.67f }[b]);
             }
             else if (t < TCrack)
             {
                 Caption(game, "The town band had been practising for weeks. They had very nearly learned the tune.");
+                Narrator.Place("Wedding Square");
                 float k = Ease((t - TBand) / (TCrack - TBand));
                 Shot(Vector3.Lerp(new Vector3(7f, 3.5f, -3f), new Vector3(-7f, 3.8f, -2f), k), band + new Vector3(0f, 2.2f, 0f));
             }
             else if (t < TSnap)
             {
+                Narrator.Place(null);
                 // The crack opens, and something looks in. The camera goes right up to the lid
                 // for it: the Unravelled King lowering himself through the crack, head first, upside
                 // down, all his eyes on the town. Then the Fray comes pouring out past him.
@@ -335,6 +357,8 @@ namespace Patchwork
                     if (Director.TowerKnot != null) { Director.TowerKnot.gameObject.SetActive(true); Director.TowerKnot.localScale = Vector3.zero; }
                     FxBurst.Spawn(FxBurst.Kind.Threads, knotPos, SnarlKnot.FrayDark);
                     Sfx.Play(SfxId.Unravel, 0.8f);
+                    // The clock's own bell, smothered: one low, dull toll.
+                    Sfx.PlayPitched(SfxId.BigBell, 0.55f, 0.5f);
                     foreach (var kv in Director.Regions) kv.Value.GrowFray();
                     if (Director.SquareRegion != null) Director.SquareRegion.GrowFray();
                 }
@@ -347,8 +371,10 @@ namespace Patchwork
             else if (t < TPatch)
             {
                 Caption(game, "No band, no music. No music, no wedding. It was all a dreadful pickle.");
+                // From the empty wedding arch and the grey square, slowly in on the couple.
                 Vector3 couple = (Director.MayorSpot + Director.BrideSpot) * 0.5f;
-                Shot(Vector3.Lerp(couple + new Vector3(0f, 2.4f, -6f), couple + new Vector3(0f, 2.1f, -4.8f), Ease((t - TCouple) / (TPatch - TCouple))), couple + new Vector3(0f, 1.4f, 0f));
+                float k = Ease((t - TCouple) / (TPatch - TCouple));
+                Shot(Vector3.Lerp(couple + new Vector3(1.5f, 4.6f, -11f), couple + new Vector3(0f, 2.1f, -4.8f), k), couple + Vector3.Lerp(new Vector3(0f, 2.4f, 0f), new Vector3(0f, 1.4f, 0f), k));
             }
             else if (t < TEnd)
             {
@@ -394,6 +420,7 @@ namespace Patchwork
             MusicPlayer.SnapBand();
             Sfx.Play(SfxId.Unravel, 1f);
             Sfx.Play(SfxId.TransformFail, 0.7f);
+            Sfx.PlayPitched(SfxId.Drum, 0.6f, 0.6f);   // the last beat, cut off
             if (Blob != null) FxBurst.Spawn(FxBurst.Kind.Threads, Blob.position, SnarlKnot.FrayDark);
             if (Director.Lute != null)
             {
@@ -450,6 +477,20 @@ namespace Patchwork
             game.CutsceneSkipFill = 0f;
             game.EndCutscene();
             Narrator.Say("Three things lost, in three corners of town. I do hope you brought sensible shoes.");
+        }
+
+        // Did the story just pass this moment (this frame)?
+        bool Crossed(float at) { return prevT < at && t >= at; }
+
+        // A smooth path through the points (Catmull-Rom), k from 0 to 1 along it.
+        static Vector3 Route(Vector3[] p, float k)
+        {
+            int n = p.Length - 1;
+            float f = Mathf.Clamp01(k) * n;
+            int i = Mathf.Min(n - 1, Mathf.FloorToInt(f));
+            float u = f - i;
+            Vector3 a = p[Mathf.Max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Mathf.Min(n, i + 2)];
+            return 0.5f * (2f * b + (c - a) * u + (2f * a - 5f * b + 4f * c - d) * u * u + (3f * b - a - 3f * c + d) * u * u * u);
         }
 
         // When the caption changes next (after t).

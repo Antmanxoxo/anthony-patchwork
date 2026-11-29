@@ -99,13 +99,13 @@ namespace Patchwork
                 string[][] hints =
                 {
                     new[] { "Welcome, welcome! Mind the shelves, everything's for sale. Except the jewel on the top shelf. That's a secret.", "There are twenty-seven jewels from the old crown hidden round Toybox Town, you know. Hardly anyone finds them all." },
-                    new[] { "Ever played the music box? Lovely little tune. I hear someone wrote it on a sign by the xylophone bridge..." },
+                    new[] { "Ever played the music box? Lovely little tune. I hear someone wrote it on a sign by the chiming bridge..." },
                     new[] { "A little jack-in-the-box keeps hiding round town. Listen for giggling!" },
                     new[] { "Things sparkle in the grass sometimes. Have a dig with your hands!" },
                     new[] { "That old crate in the barracks yard never moves. Wonder what's under it." },
                     new[] { "There's a pipe in the canal wall, half under the water. Only something runny could get in." },
                     new[] { "Mama Duck's lost her duckling again. Last seen in the ravine, poor thing." },
-                    new[] { "Ring every set of wind chimes in town and the bandstand gets a surprise." },
+                    new[] { "Ring every set of wind chimes in town and the minstrels' stage gets a surprise." },
                 };
                 return hints[hint++ % hints.Length];
             };
@@ -473,7 +473,7 @@ namespace Patchwork
             gn.Ball = ball;
             gn.Half = new Vector3(1f, 1.1f, 2.3f);
             gn.Marble = SecretMarble.Place(kit, new Vector3(82f + FootballShift, 1.8f, g.z), MarbleIds[7], MarbleColor(7), true);
-            kit.Hint(new Vector3(74f + FootballShift, 1.5f, g.z - 3f), new Vector3(5f, 3f, 4f), "Toy Football",
+            kit.Hint(new Vector3(74f + FootballShift, 1.5f, g.z - 3f), new Vector3(5f, 3f, 4f), "Camp-Ball",
                 "Kick the ball into the net! Run into it, push it with {Grab}, or blow it along with Wind's gust.");
         }
 

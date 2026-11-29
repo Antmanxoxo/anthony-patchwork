@@ -997,6 +997,16 @@ Stuff I need to remember about how Patchwork is put together.
     - An entry shows in the quest menu once heard, or once done.
   - **Marker targets.** `Level1Builder.QuestSpots` holds the way in for prizes in rooms or behind doors (cellar grate, burrow door, hamlet well, Big Top tent). It's filled while building and cleared at the start of `Build`. Otherwise the marker points at the jewel (found by `SecretMarble.Id`, inactive ones included), the knots, Bun or the barracks.
   - **Heartstrings page.** `HeartstringNames` gives the six Heartstrings' names and where-to-look hints for the Collections page.
+  - **Good turns.**
+    - **Thanks.** Each `Errand` has `Thanks` lines, a `Next` quest id and `InRoom`. Once its prize is done, the giver's `Lines` are wrapped to say the thanks (until `L1_g_thanked_<id>`), and `HasNews` comes back on. Their `TalkEnded` then calls `GoodTurnDone`: it marks the quest thanked, gives a `ScoreKeeper.Bonus(300)`, pins the pennant, marks `Next` heard (with a "New quest" toast), and at 15 earns `Merits.Id.FriendOfTheTown`.
+    - **Quest menu.** A side quest counts as done in the menu only once thanked; its last step is "Go back and tell ...". After the prize, the marker points at the giver (or at `QuestSpots` for givers in rooms).
+    - **The board.** `Level1Favours.RollOfGoodTurns` (called from `Countryways`) builds the board with `FindSpot` near (12, -13) in Wedding Square. Its pennants live in `FavourPennants` (by id, in `FavourIds` order) and its crown in `FavourCrown`; all start hidden, and `ShowGoodTurns` sets them from the save.
+    - **The Mayor.** His `Lines` get an extra line once all 15 are done.
+- **Toybox Town opening (ToyboxIntro.cs).**
+  - **The route.** The town swoop follows a Catmull-Rom `Route` through the Toybox Gate, the High Street, the Dye Works, the canal and the square. The look target moves from the High Street to the keep and then the bandstand.
+  - **Sounds.** `Crossed(time)` fires one-off sounds: a `PrizeFanfare` at 12% of the swoop and four `BigBell`s from 40%. The knot gets a low bell, and the snap a cut-off drum.
+  - **Place cards.** `Narrator.Place` names "The Common Quarter", "The Old Town" and "Wedding Square" during the swoop and the band shot (these are cards only, not voiced).
+- **Medieval display names.** Only display strings changed (map pins, hints, dialogue, merit text). Object names (`Bandstand`, `DominoStart`, the `bigtop` quest id and so on) are unchanged.
 
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);

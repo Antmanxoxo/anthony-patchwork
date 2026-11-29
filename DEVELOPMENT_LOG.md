@@ -4,6 +4,25 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 29, 2026
 
+### A grander opening for Toybox Town
+The storybook opening has been restaged. The Storyteller's words are exactly as before; what's new is what you see and hear.
+- **A new way into town.** The swoop now comes in over the Toybox Gate to a fanfare from the heralds. It flies up the High Street over the Common Quarter's blue slate while the wedding bells of St. Stitch's ring out, passes the keep on its hill, then crosses the canal and drops over the Old Town's red roofs into Wedding Square. The name of each quarter comes up as you cross it.
+- **The music stops harder.** When the Fray strikes, the band's last drumbeat is cut off. When the Fray ties its knot round the clock tower, the clock's own bell gives one smothered toll.
+- **A slower close.** The last look at the Mayor and Lady Lacewing starts wide on the empty wedding arch and the grey square, then moves slowly in on the two of them.
+
+### Medieval names round Toybox Town
+Places and things that sounded modern now have names that fit a medieval town:
+- **In town:** the bandstand is the Minstrels' Stage, the Toy Barracks are the Tin Garrison, and the Tea House is the Teapot Inn. The Toy Workshop is the Toymakers' Guildhall, and the toy train is the Clockwork Caravan.
+- **Fun and games:** the Big Top is the Mummers' Tent (the travelling mummers' fair), the Bouncy Castle is the Tumbling Castle, and the domino run is the Toppling Tiles. Toy football is Camp-Ball, and the toy drums are tabor drums.
+- **Out of town:** Picnic Park is the Pleasance, the xylophone bridge is the Chiming Bridge, Pinwheel Hill is Whirligig Hill, and the Giant's Picnic is the Giant's Feast.
+
+The characters keep their names, and nothing the Storyteller says aloud has changed. The map, hints, dialogue, merits and the Pod's gossip all use the new names.
+
+### Side quests that lead somewhere
+- **Every side quest ends back with whoever asked.** Bring them good news and they thank you in their own words, with a bonus for your score. They also pass you on to someone else who needs a hand. The good turns run in loops round the town and the country, for example from the maze-keeper to Old Hob, from the Woodcutter to the Windmill, and from the Lookout Oak to Tilda's float.
+- **The Roll of Good Turns,** a new board in Wedding Square, gets a pennant pinned up for every good turn done. With all fifteen up, a gold crown goes on top. You also earn the new merit **Friend of the Town**, and the Mayor has a word to say about it. The board has its own page in the quest menu.
+- A "!" now also shows over anyone waiting to hear that their errand is done, and the quest marker leads you back to them.
+
 ### Toybox Town's quests, tidied up
 - **Every side quest in the quest menu.** Fifteen errands from the townsfolk now have their own pages, each with who asked, what it's about, the steps ticked off as you go, and a marker that points the way:
   - **In town:** Little Ted's six grey knots, Bun's race along the canal, Sergeant Tock's Snarlings in the barracks, and Ringmaster Rufus's Big Top.

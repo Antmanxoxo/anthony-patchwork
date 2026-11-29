@@ -176,7 +176,7 @@ namespace Patchwork
                         Piper.gameObject.SetActive(true);
                         FxBurst.Spawn(FxBurst.Kind.Puff, Piper.transform.position + Vector3.up, Color.white);
                     }
-                    msg = "Wisp is safe and flying home to the bandstand!";
+                    msg = "Wisp is safe and flying home to the minstrels' stage!";
                     break;
             }
             UpdateMusic();

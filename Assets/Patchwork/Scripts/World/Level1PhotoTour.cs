@@ -80,7 +80,7 @@ namespace Patchwork
             s.Add(Look("Square_s", new Vector3(0f, 3f, 2f), new Vector3(0f, 1.5f, -20f)));
             s.Add(Look("Square_e", new Vector3(18f, 3f, -14f), new Vector3(-6f, 1.5f, -14f)));
             s.Add(Look("Square_w", new Vector3(-18f, 3f, -14f), new Vector3(6f, 1.5f, -14f)));
-            s.Add(Look("Bandstand", new Vector3(9f, 3.5f, -3f), new Vector3(0f, 2f, 7f)));
+            s.Add(Look("Minstrels' Stage", new Vector3(9f, 3.5f, -3f), new Vector3(0f, 2f, 7f)));
             s.Add(Look("ClockTower", new Vector3(14f, 6f, 10f), new Vector3(0f, 10f, 27f)));
             s.Add(Look("ClockTower_top", new Vector3(10f, 28f, 14f), new Vector3(0f, 22f, 27f)));
             s.Add(Look("Mill", new Vector3(50f, 5f, -6f), new Vector3(64f, 4f, 8f)));

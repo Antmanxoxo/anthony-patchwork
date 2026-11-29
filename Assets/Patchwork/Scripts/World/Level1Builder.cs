@@ -100,21 +100,21 @@ namespace Patchwork
             info.MapNote = "Welcome to Toybox Town! The band needs a lute string, a drop of valve dew and their piper back before the Mayor's wedding can start.";
             var P = info.MapPins;
             P.Add(new MapPin("Wedding Square", new Vector3(-3f, 0f, -6f)));
-            P.Add(new MapPin("Bandstand", Bandstand));
+            P.Add(new MapPin("Minstrels' Stage", Bandstand));
             P.Add(new MapPin("Clock Tower", Tower + new Vector3(4f, 0f, 0f)));
-            P.Add(new MapPin("Toy Barracks", new Vector3(0f, 0f, 48f)));
-            P.Add(new MapPin("Picnic Park", new Vector3(-12f, 0f, 74f)));
+            P.Add(new MapPin("The Tin Garrison", new Vector3(0f, 0f, 48f)));
+            P.Add(new MapPin("The Pleasance", new Vector3(-12f, 0f, 74f)));
             P.Add(new MapPin("Duck Pond", new Vector3(14f, 0f, 74f)));
             P.Add(new MapPin("Thread Ravine", new Vector3((RavineEast + RavineWest) * 0.5f, 0f, -30f), MapPin.Kind.Area));
             P.Add(new MapPin("Spindle Hill", new Vector3(-73f, 0f, 33f), MapPin.Kind.Area));
             P.Add(new MapPin("Inkwell Canal", new Vector3((CanalWest + CanalEast) * 0.5f, 0f, 30f), MapPin.Kind.Area));
             P.Add(new MapPin("Dye Works", Mill + new Vector3(0f, 0f, -6f)));
-            P.Add(new MapPin("Tea House", new Vector3(53f, 0f, -30f), MapPin.Kind.Shop));
-            P.Add(new MapPin("Toybox Express", TrainCentre + new Vector3(0f, 0f, 12f)));
+            P.Add(new MapPin("The Teapot Inn", new Vector3(53f, 0f, -30f), MapPin.Kind.Shop));
+            P.Add(new MapPin("Clockwork Caravan", TrainCentre + new Vector3(0f, 0f, 12f)));
             P.Add(new MapPin("Chimney Lane", new Vector3(0f, 0f, -46f)));
             P.Add(new MapPin("Weathervane", new Vector3(0f, 0f, -72f)));
             P.Add(new MapPin("Landing Meadow", PodLanding, MapPin.Kind.Area));
-            P.Add(new MapPin("Bouncy Castle", new Vector3(20f, 0f, 102f)));
+            P.Add(new MapPin("The Tumbling Castle", new Vector3(20f, 0f, 102f)));
             P.Add(new MapPin("Tilting Rings", new Vector3(100f, 0f, -20f)));
             P.Add(new MapPin("Lute String", new Vector3(-73f, 0f, 32f), MapPin.Kind.Band, Level1Director.LuteId));
             P.Add(new MapPin("Valve Dew", Mill + new Vector3(2.6f, 0f, 0.6f), MapPin.Kind.Band, Level1Director.TrumpetId));
@@ -1085,7 +1085,7 @@ namespace Patchwork
             mayor.Lines = () =>
             {
                 if (GameState.IsLevelComplete(SceneName))
-                    return new[] { "What a wedding! The finest Toybox Town has ever seen, and the Fray gone from our clock tower.", "You'll always be welcome here, young Patch. Do visit the bandstand. They haven't stopped playing since!" };
+                    return new[] { "What a wedding! The finest Toybox Town has ever seen, and the Fray gone from our clock tower.", "You'll always be welcome here, young Patch. Do visit the minstrels' stage. They haven't stopped playing since!" };
                 if (Level1Director.BandCount() >= 3)
                 {
                     int gifts = Level1Director.GiftCount();
@@ -1119,7 +1119,7 @@ namespace Patchwork
             bun.Lines = () => new[] { "Ready, steady... RACE! Touch the stopwatch and grab every ring along the promenade!", "My record's twelve seconds. Hop to it!" };
             var ted = Toy(kit, new Vector3(-6f, 0.06f, -11f), 45f, ToyNpc.Kind.Teddy, "Little Ted", new Color(0.85f, 0.65f, 0.4f), new Color(0.4f, 0.6f, 0.85f), ToyNpc.Instrument.None, 1.4f, new Color(0.55f, 0.45f, 0.3f));
             ted.transform.localScale = Vector3.one * 0.7f;
-            ted.Lines = () => new[] { "Those grey knots are everywhere! There's one on the bridge, one up on the pigeon loft, one on the Tea House roof...", "Jump on top of them and they go POP! Find all six!" };
+            ted.Lines = () => new[] { "Those grey knots are everywhere! There's one on the bridge, one up on the pigeon loft, one on the Teapot Inn's roof...", "Jump on top of them and they go POP! Find all six!" };
 
             // ----- Wedding guests (just here to watch) -----
             director.Crowd.Add(Toy(kit, new Vector3(-6.5f, 0.06f, -8f), 0f, ToyNpc.Kind.RagDoll, "Guest", new Color(0.6f, 0.8f, 0.6f), new Color(0.45f, 0.3f, 0.2f), ToyNpc.Instrument.None, 1f, Color.grey, false));
