@@ -4,6 +4,23 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 29, 2026
 
+### Trouble in the Barony
+The Barony's life is now something to play with, not just look at. Every few minutes something goes wrong somewhere. A bell rings and word goes round, and it's up to Patch to sort it out with the right form for the job:
+- **A hayrick on fire** in Furrowfield. Water's splash or long squirt puts it out, and so does standing in it as Water. Puffing at it as Wind only fans the flames.
+- **The hens are out** all over Patchwork Farm. They peck about and scuttle off when you get close. Catch up with one and she runs home and flutters back over the fence. A gust, a squirt or a lash shoos them from further off.
+- **The windmill's becalmed.** Wind puffs the sails round again.
+- **The forge has gone cold** at Gate Hamlet's smithy. Wind blows on the coals like a bellows. Splashing water on them makes it worse.
+- **The pigs' wallow has dried up.** A few good splashes from Water make mud.
+- **The washing's blown away** across Weftmere, onto rooftops and hedge tops. Gather the sheets up. Any strike or gust that reaches one stuck up high knocks it down.
+
+Trying the wrong form gets a word of advice ("Puffing at it only fans the flames"), never a penalty. Leave a trouble alone and someone else sees to it eventually.
+
+Each trouble sorted gives a score bonus and a burst of bubbles. The quest menu has a **Trouble in the Barony** entry that shows what's going on now, so the pointer can take you there, and ticks off each kind you've handled. Sort out every kind once to earn a new Merit Patch, **Good Neighbour**.
+
+Two more things to play with:
+- **Warm air:** heat rises off the smithy chimney and Charcoal Cobb's mound. Wind Form can ride it high above the Barony, where there's a ring of bubbles at the top.
+- **The ox-cart:** hop up on the back and it carries you along the King's Road. Tollkeeper Tuppence tells you so.
+
 ### The Barony of the Toybox
 Toybox Town is now the seat of a barony, and the country round it is alive with everyday life, going on whether you're watching or not.
 - **Fiefs.** The keep is the Baron's seat. He's away at court in the Wardrobe, so the Mayor keeps the town, and reeves, foresters and millers keep the fiefs and pay the keep its tithe. There are four fiefs:

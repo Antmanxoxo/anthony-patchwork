@@ -165,6 +165,7 @@ namespace Patchwork
             }
 
             SideQuests(log);
+            BaronyDoings.Log(log);
 
             if (level != null)
             {

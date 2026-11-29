@@ -20,7 +20,7 @@ namespace Patchwork
         {
             FirstStitch, SnarlStomper, ComboCrafter, BandTogether, WeddingBells, Heartstrung, MarbleHunter, MarbleMaster,
             RollingStar, Ringmaster, WhackChampion, TrapezeArtist, StickerArtist, Shutterbug, HomeMaker, DanceFloor, ShapeShifter, BigScore,
-            KingOfTheCastle, SkyGlider, FriendOfTheTown
+            KingOfTheCastle, SkyGlider, FriendOfTheTown, GoodNeighbour
         }
 
         public static readonly Def[] All =
@@ -46,6 +46,7 @@ namespace Patchwork
             new Def("King of the Castle", "Bounce to the top of the Tumbling Castle's keep.", StickerId.Crown, new Color(1f, 0.55f, 0.72f)),
             new Def("Sky Glider", "Glide through all eight Tilting Rings in time.", StickerId.Rainbow, new Color(0.4f, 0.7f, 1f)),
             new Def("Friend of the Town", "Do a good turn for everyone in Toybox Town who asks.", StickerId.Shield, new Color(0.82f, 0.3f, 0.3f)),
+            new Def("Good Neighbour", "Sort out every kind of trouble round the Barony at least once.", StickerId.Flower, new Color(0.55f, 0.75f, 0.4f)),
         };
 
         const string Prefix = "merit_";

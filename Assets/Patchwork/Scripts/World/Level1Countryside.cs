@@ -10,6 +10,7 @@ namespace Patchwork
     //   - the Weft Mill, a little watermill on the river's long bend
     public static partial class Level1Builder
     {
+        internal static Spinner WindmillSails;   // (the Barony's becalmed-mill trouble stops and starts them)
         static readonly Vector3 ListsAt = new Vector3(-2f, 0f, -139f), WindmillAt = new Vector3(88f, 0f, -141f);
 
         static void Countryside(LevelKit kit)
@@ -331,6 +332,7 @@ namespace Patchwork
             var turn = hub.gameObject.AddComponent<Spinner>();
             turn.Axis = Vector3.forward;
             turn.Speed = 22f;
+            WindmillSails = turn;
             // A fence round the yard, sacks of flour by the door.
             for (int k = 0; k < 14; k++)
             {

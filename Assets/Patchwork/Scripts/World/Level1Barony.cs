@@ -31,9 +31,23 @@ namespace Patchwork
 
         static readonly Color StrawCol = new Color(0.93f, 0.8f, 0.45f), SkinCol = new Color(0.95f, 0.83f, 0.66f);
 
+        // Where the Barony's troubles happen (Level1Troubles), noted down as it's built.
+        static Vector3? HayAt, PenAt, StyAt, WashAt, ForgeAt, SmithyChimney, CharcoalAt;
+        static Transform PenHens, StyMud, WashLine, OxCart;
+        static readonly List<Rocker> StyPigs = new List<Rocker>();
+        static GameObject ForgeCoals;
+        static Light ForgeLight;
+        static SmithHammer ForgeHammer;
+
         static void Barony(LevelKit kit)
         {
             Physics.SyncTransforms();   // (after the tidy-up moved things about)
+            HayAt = PenAt = StyAt = WashAt = ForgeAt = SmithyChimney = CharcoalAt = null;
+            PenHens = StyMud = WashLine = OxCart = null;
+            StyPigs.Clear();
+            ForgeCoals = null;
+            ForgeLight = null;
+            ForgeHammer = null;
             int made = 0;
             made += FiefStones(kit);
             made += FieldWork(kit);
@@ -45,6 +59,7 @@ namespace Patchwork
             made += WashingLine(kit);
             made += TownFolk(kit);
             kit.Root.gameObject.AddComponent<TownBells>();
+            made += Troubles(kit);
             Debug.Log("[Level1] The barony: " + made + " bits of everyday life put down.");
         }
 
@@ -171,6 +186,7 @@ namespace Patchwork
                 {
                     // The wheat: a haystack in the corner and a row of stooks drying.
                     Haystack(kit, new Vector3(f.z - 3f, 0.07f, f.w - 3f), 1.4f);
+                    if (HayAt == null) HayAt = new Vector3(f.z - 3f, 0.07f, f.w - 3f);
                     for (int s = 0; s < 6; s++) Stook(kit, new Vector3(f.x + 3f + s * 2.4f, 0.07f, f.y + 2.2f), s * 37f);
                     n++;
                 }
@@ -282,6 +298,7 @@ namespace Patchwork
             }
             there.AddRange(back);
             var cart = kit.Group("OxCart", there[0]);
+            OxCart = cart;
             Ox(kit, cart, new Vector3(0f, 0f, 2.2f));
             var planks = PatchworkAssets.Planks(new Color(0.6f, 0.44f, 0.3f));
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.85f, -0.4f), new Vector3(1.5f, 0.12f, 2.2f), planks, default(Vector3), cart);
@@ -349,6 +366,7 @@ namespace Patchwork
                     "Toys on foot go free, mind. And patchwork heroes. I'm not daft.",
                     "The bar's up all day today, by order of the Mayor. Wedding guests don't pay. Nobody's paid since breakfast. I'm ruined.",
                     "Everything that goes into town comes past me: flour from Weftmere, timber from Westwood, cabbages from Furrowfield. And once, a goose. Nobody knows whose.",
+                    "Legs tired? Hop up on the back of the carter's cart. He never notices. He never notices anything. He's been carting the same sacks since Tuesday.",
                 };
                 keeper.Bark = () => "Toll! Toll! ...Oh, go on.";
                 kit.Info.MapPins.Add(new MapPin("Toll House", booth));
@@ -385,7 +403,9 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 3f, 0f), new Vector3(5.6f, 0.4f, 4.6f), PatchworkAssets.Felt(new Color(0.8f, 0.66f, 0.38f)), new Vector3(8f, 0f, 0f), g);
             // The forge at the back, coals glowing, with a chimney.
             kit.Deco(PrimitiveType.Cube, new Vector3(-1.2f, 0.55f, -1.4f), new Vector3(1.8f, 1.1f, 1.2f), stone, default(Vector3), g);
-            kit.Deco(PrimitiveType.Cube, new Vector3(-1.2f, 1.13f, -1.4f), new Vector3(1.3f, 0.08f, 0.8f), PatchworkAssets.Glow(new Color(1f, 0.45f, 0.15f), 1.6f), default(Vector3), g);
+            ForgeCoals = kit.Deco(PrimitiveType.Cube, new Vector3(-1.2f, 1.13f, -1.4f), new Vector3(1.3f, 0.08f, 0.8f), PatchworkAssets.Glow(new Color(1f, 0.45f, 0.15f), 1.6f), default(Vector3), g).gameObject;
+            ForgeAt = c + g.rotation * new Vector3(-1.2f, 1.2f, -1.4f);
+            SmithyChimney = c + g.rotation * new Vector3(-1.2f, 0f, -1.6f);
             kit.Deco(PrimitiveType.Cube, new Vector3(-1.2f, 2.6f, -1.6f), new Vector3(0.7f, 3f, 0.7f), stone, default(Vector3), g);
             ChimneySmoke.Add(kit, c + g.rotation * new Vector3(-1.2f, 4.2f, -1.6f));
             var glow = new GameObject("ForgeGlow").AddComponent<Light>();
@@ -396,6 +416,7 @@ namespace Patchwork
             glow.range = 5f;
             glow.intensity = 1.6f;
             glow.shadows = LightShadows.None;
+            ForgeLight = glow;
             // The anvil on its stump, the smith beside it, and the hammer going.
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0.9f, 0.35f, -0.2f), new Vector3(0.6f, 0.35f, 0.6f), wood, default(Vector3), g);
             var anvil = kit.Deco(PrimitiveType.Cube, new Vector3(0.9f, 0.82f, -0.2f), new Vector3(0.75f, 0.24f, 0.32f), iron, default(Vector3), g);
@@ -411,6 +432,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.18f, -0.68f), new Vector3(0.16f, 0.22f, 0.12f), iron, default(Vector3), pivot);
             var hammer = pivot.gameObject.AddComponent<SmithHammer>();
             hammer.Anvil = anvil;
+            ForgeHammer = hammer;
             smith.Lines = () => new[]
             {
                 "Ironsides, smith to the Barony! Horseshoes, hinges, helmets, and the odd thimble when the knights get peckish for a fight.",
@@ -511,11 +533,14 @@ namespace Patchwork
             {
                 ClearGrass(run, 2.6f);
                 Wattle(kit, run, 2.6f);
+                PenAt = run;
+                PenHens = kit.Group("PenHens", run);
                 Color[] hens = { new Color(0.95f, 0.92f, 0.85f), new Color(0.75f, 0.5f, 0.3f), new Color(0.3f, 0.28f, 0.3f) };
                 for (int i = 0; i < 5; i++)
                 {
                     float a = i * 1.3f;
                     var hen = Hen(kit, run + new Vector3(Mathf.Cos(a) * 1.2f, 0f, Mathf.Sin(a) * 1.2f), hens[i % 3]);
+                    hen.SetParent(PenHens, true);
                     Wander(hen, new[] { run + new Vector3(Mathf.Cos(a) * 1.5f, 0.02f, Mathf.Sin(a) * 1.5f), run + new Vector3(Mathf.Cos(a + 2.2f) * 1.1f, 0.02f, Mathf.Sin(a + 2.2f) * 1.1f) }, 0.35f + i * 0.04f, i);
                 }
                 var cluck = new GameObject("Hens").AddComponent<AmbientCalls>();
@@ -531,11 +556,14 @@ namespace Patchwork
                 ClearGrass(sty, 2.3f);
                 Wattle(kit, sty, 2.3f);
                 kit.Deco(PrimitiveType.Cube, sty + new Vector3(0f, 0.2f, -1.4f), new Vector3(1.4f, 0.3f, 0.4f), PatchworkAssets.Wood(new Color(0.5f, 0.36f, 0.26f)));
+                StyAt = sty;
+                StyMud = kit.Deco(PrimitiveType.Cylinder, sty + new Vector3(0f, 0.04f, 0.3f), new Vector3(3f, 0.02f, 2.4f), PatchworkAssets.Felt(new Color(0.42f, 0.32f, 0.24f)));
                 for (int i = 0; i < 2; i++)
                 {
                     var pig = Pig(kit, sty + new Vector3(i * 1.2f - 0.6f, 0f, 0.3f), i * 140f);
                     var r = pig.gameObject.AddComponent<Rocker>();
                     r.Axis = Vector3.up; r.Amount = 20f; r.Speed = 0.8f + i * 0.3f;
+                    StyPigs.Add(r);
                 }
                 var oink = new GameObject("Pigs").AddComponent<AmbientCalls>();
                 oink.transform.position = sty;
@@ -562,6 +590,8 @@ namespace Patchwork
                 Solid(kit, mid + Vector3.up * 0.35f, new Vector3(0.12f, 0.7f, Vector3.Distance(p, q)), yaw);
             }
         }
+
+        internal static readonly Color[] Cloths = { new Color(0.95f, 0.95f, 0.9f), new Color(0.75f, 0.85f, 0.95f), new Color(0.95f, 0.75f, 0.78f), new Color(0.85f, 0.9f, 0.7f) };
 
         static Transform Hen(LevelKit kit, Vector3 feet, Color col)
         {
@@ -611,6 +641,7 @@ namespace Patchwork
             for (int i = 0; i < 5; i++)
                 kit.Deco(PrimitiveType.Cylinder, c + new Vector3(2.4f, 0.12f + i * 0.2f, -1f + (i % 2) * 0.2f), new Vector3(0.18f, 0.6f, 0.18f), PatchworkAssets.Wood(new Color(0.5f, 0.36f, 0.26f)), new Vector3(90f, i * 8f, 0f));
             Solid(kit, c + Vector3.up * 0.6f, new Vector3(2.8f, 1.2f, 2.8f));
+            CharcoalAt = c;
             var cobb = Toy(kit, c + new Vector3(-2.2f, 0.05f, 1.2f), 120f, ToyNpc.Kind.Teddy, "Charcoal Cobb", new Color(0.35f, 0.32f, 0.3f), new Color(0.6f, 0.5f, 0.35f),
                 ToyNpc.Instrument.None, 0.65f, new Color(0.3f, 0.28f, 0.26f));
             cobb.Lines = () => new[]
@@ -634,11 +665,13 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, a + Vector3.up * 1f, new Vector3(0.1f, 1f, 0.1f), wood);
             kit.Deco(PrimitiveType.Cylinder, b + Vector3.up * 1f, new Vector3(0.1f, 1f, 0.1f), wood);
             kit.Rope(a + Vector3.up * 1.9f, b + Vector3.up * 1.9f, PatchworkAssets.Felt(LevelKit.Palette.Cream), 0.02f);
-            Color[] cloths = { new Color(0.95f, 0.95f, 0.9f), new Color(0.75f, 0.85f, 0.95f), new Color(0.95f, 0.75f, 0.78f), new Color(0.85f, 0.9f, 0.7f) };
+            WashAt = c;
+            WashLine = kit.Group("WashingOnTheLine", c);
             for (int i = 0; i < 5; i++)
             {
                 var hang = kit.Group("Washing", a + new Vector3(0.7f + i * 0.95f, 1.88f, 0f));
-                kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.35f, 0f), new Vector3(0.7f, 0.7f, 0.02f), PatchworkAssets.Felt(cloths[i % cloths.Length]), default(Vector3), hang);
+                hang.SetParent(WashLine, true);
+                kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.35f, 0f), new Vector3(0.7f, 0.7f, 0.02f), PatchworkAssets.Felt(Cloths[i % Cloths.Length]), default(Vector3), hang);
                 var wave = hang.gameObject.AddComponent<Rocker>();
                 wave.Axis = Vector3.right; wave.Amount = 12f; wave.Speed = 1.6f + i * 0.2f;
             }

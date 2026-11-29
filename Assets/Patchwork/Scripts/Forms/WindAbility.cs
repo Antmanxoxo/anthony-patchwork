@@ -87,6 +87,7 @@ namespace Patchwork
                     Player.Visuals.PunchScale(new Vector3(1.3f, 0.8f, 1.3f));
                     BlowToys(dir);
                     Monsters.Gust(Player, Motor.Center, dir);
+                    FormChore.Gusted(Motor.Center, dir);
                 }
                 else if (failToastTimer <= 0f)
                 {

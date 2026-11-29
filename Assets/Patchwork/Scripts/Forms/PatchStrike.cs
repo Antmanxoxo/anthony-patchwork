@@ -283,6 +283,8 @@ namespace Patchwork
                     }
                     break;
             }
+            // The world's own chores (fires to put out, sails to puff round...) hear about every strike.
+            FormChore.Struck(moveForm, Move, c, aim);
             if (wet) FxBurst.Spawn(FxBurst.Kind.Sparkle, c + aim, pale);
             if (hits > 0)
             {

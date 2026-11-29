@@ -39,6 +39,7 @@ _Last updated: November 25, 2026_
 - Secrets, crown jewels, bubble rushes and lots of interactive toys
 - Two quarters of town and a countryside joined up by lanes, footpaths and fingerposts
 - A living barony round it: fiefs, folk at work in the fields, an ox-cart on the road, a toll house, a smithy, a farmyard, and the clock striking the hours
+- Trouble in the Barony: fires, loose hens, a becalmed mill, a cold forge, a dry wallow and blown washing to sort out with the right form, plus thermals to ride and a cart to hop on
 - Spindle Hill: a tall knitted hill with its own autumn wood and a climbing route
 
 **The Oceanic Museum**

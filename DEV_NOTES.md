@@ -1022,6 +1022,19 @@ Stuff I need to remember about how Patchwork is put together.
     - `AmbientCalls` plays an occasional pitched sound with distance falloff: hens and bees by the farm, pigs, the ox and the cart.
   - **Fief stones** are hints (title and lore). The map's area names are now Furrowfield, Westwood, Weftmere and The Baron's Demesne.
 
+- **Troubles (BaronyDoings.cs, Level1Troubles.cs).**
+  - **How the world hears Patch.** `FormChore` is a base class that hears every strike and gust. `PatchStrike.Land` calls `FormChore.Struck(form, move, centre, aim)` and `WindAbility`'s gust calls `FormChore.Gusted(centre, dir)`, whether or not a Fray creature was hit. `Reaches` and `GustReaches` say whether a hit or gust gets to a spot. Water's squirt (move 1) is a 7 m line; other hits reach 3 to 3.8 m round Patch. Height counts for half. Any new world toy that reacts to forms can subclass `FormChore`.
+  - **The director.** `Doing` is one trouble with a Begin / Tick / PutRight cycle. `BaronyDoings`, on the level root, runs one at a time:
+    - The first comes after 110 s of play, then every 150 to 220 s.
+    - It's always somewhere more than 22 m from Patch, never the same one twice running, and kinds he hasn't done come up first.
+    - A doing lapses after its timeout only if Patch is more than 45 m away. At 2.5× the timeout it lapses anyway.
+    - It doesn't start while a Thread Race is running.
+  - **What it saves.** `L1_doings_<n>` is the running count and `L1_doing_kind_<id>` marks each kind done. Every kind done earns `Merits.Id.GoodNeighbour`. `BaronyDoings.Log` adds the quest-menu entry, and its Target follows the live trouble (the nearest loose hen or sheet). `StartNow(id)` starts one on demand for testing.
+  - **Where each trouble comes from.** `Barony` records the sites as it builds: `HayAt` (the first wheat field's haystack), `PenAt` / `PenHens`, `StyAt` / `StyMud` / `StyPigs`, `WashAt` / `WashLine`, `ForgeAt` / `ForgeCoals` / `ForgeLight` / `ForgeHammer`, `SmithyChimney`, `CharcoalAt` and `OxCart`. `Countryside` records `WindmillSails`. `Troubles` builds whichever of them exist.
+  - **The washing's perches** are found by raycasting round the line for flat tops 1 to 4.5 m up.
+  - **The ox-cart** gets a `Bumper` and a `Carrier`, so it can be ridden.
+  - **Thermals** are `WindUpdraft` volumes (16 m over the smithy chimney, 14 m over the mound) with 25-point bubbles at the top.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark
