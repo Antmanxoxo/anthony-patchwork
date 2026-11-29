@@ -27,7 +27,7 @@ namespace Patchwork
                 : new[] { "Peace be with your stitches, little one. Welcome to St. Stitch's.",
                           "I ring the bells for every wedding in town. But a wedding needs its band before it needs its bells." };
             var gaunt = Toy(kit, new Vector3(Bailey.z + 2.6f, 0.06f, (Bailey.y + Bailey.w) * 0.5f + 3.4f), 90f, ToyNpc.Kind.TinSoldier, "Sentry Gauntlet", new Color(0.72f, 0.24f, 0.26f), new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.7f, new Color(0.62f, 0.2f, 0.22f));
-            gaunt.Lines = () => new[] { "This is the keep. The King of the Toybox built it, back before anyone can remember.",
+            gaunt.Lines = () => new[] { "This is the keep, seat of the Baron of the Toybox. The King built it, back before anyone can remember. The Baron's away at court in the Wardrobe.",
                                         "Nobody goes up while the Fray's about. Orders. But you can see the flag from anywhere in the box.",
                                         "Want my advice? Watch the sky over the north wall. That's where the Fray came from." };
             var wick = Toy(kit, new Vector3(45.6f, 0.06f, 89.2f), -90f, ToyNpc.Kind.Teddy, "Crane-keeper Winch", new Color(0.55f, 0.45f, 0.38f), new Color(0.3f, 0.45f, 0.65f), ToyNpc.Instrument.None, 0.85f, new Color(0.5f, 0.4f, 0.32f));

@@ -99,9 +99,9 @@ namespace Patchwork
             // ---- Every stretch of the country named.
             var pins = kit.Info.MapPins;
             pins.Add(new MapPin("Westwood", new Vector3(-128f, 0f, 5f), MapPin.Kind.Area));
-            pins.Add(new MapPin("Weft Fields", new Vector3(134f, 0f, -45f), MapPin.Kind.Area));
-            pins.Add(new MapPin("North Orchard", new Vector3(2f, 0f, 134f), MapPin.Kind.Area));
-            pins.Add(new MapPin("South Bank", new Vector3(40f, 0f, -143f), MapPin.Kind.Area));
+            pins.Add(new MapPin("Furrowfield", new Vector3(134f, 0f, -45f), MapPin.Kind.Area));
+            pins.Add(new MapPin("The Baron's Demesne", new Vector3(2f, 0f, 134f), MapPin.Kind.Area));
+            pins.Add(new MapPin("Weftmere", new Vector3(40f, 0f, -143f), MapPin.Kind.Area));
             pins.Add(new MapPin("East Lane", new Vector3(111f, 0f, -24f)));
         }
     }

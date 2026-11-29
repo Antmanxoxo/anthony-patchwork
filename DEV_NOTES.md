@@ -1008,6 +1008,20 @@ Stuff I need to remember about how Patchwork is put together.
   - **Place cards.** `Narrator.Place` names "The Common Quarter", "The Old Town" and "Wedding Square" during the swoop and the band shot (these are cards only, not voiced).
 - **Medieval display names.** Only display strings changed (map pins, hints, dialogue, merit text). Object names (`Bandstand`, `DominoStart`, the `bigtop` quest id and so on) are unchanged.
 
+- **The Barony (Level1Barony.cs, BaronyLife.cs).**
+  - **When it runs.** `Barony(kit)` runs after `Declutter` (so nothing gets nudged), and calls `Physics.SyncTransforms` first. Everything is placed with `ClearArea` (which keeps off the ways and anything solid), except the field dressing, which goes inside the fields. `Fields` records each built field and its crop in `BuiltFields` / `BuiltFieldKinds`.
+  - **Moving folk.** `PegFolk` builds a collider-free peg-doll villager with an arm pivot, and `Tool` puts a hoe, scythe, rake or broom in its hand. `Wander` adds a `PathMover` that loops there and back along the points; `Working` adds a `Rocker` to the arm.
+  - **The ox-cart** follows `RoadIn` (indices 2 to n-5) up one side, 1.1 m off the centre, and back down the other. Its wheels are `Spinner`s, and an `AmbientCalls` gives the creak.
+  - **New talkers:**
+    - Tollkeeper Tuppence, at 45% along the road, 6.5 m off.
+    - Smith Ironsides, in the hamlet at 70%, 10 m off, with a `SmithHammer` and a forge `Light`.
+    - Goodwife Honeycomb, Charcoal Cobb and Mother Sudsworth.
+  - **BaronyLife components:**
+    - `SmithHammer` has a slow lift and a fast strike. It plays `Clack` plus `Chime` and sparks, only within 32 m and only during gameplay.
+    - `TownBells` is on the level root. Every 150 s it strikes the next hour (starting at 9) with low `BigBell`s, and every 90 to 160 s it plays a four-note chime.
+    - `AmbientCalls` plays an occasional pitched sound with distance falloff: hens and bees by the farm, pigs, the ox and the cart.
+  - **Fief stones** are hints (title and lore). The map's area names are now Furrowfield, Westwood, Weftmere and The Baron's Demesne.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

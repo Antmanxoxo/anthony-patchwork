@@ -38,6 +38,7 @@ _Last updated: November 25, 2026_
   each ending back with whoever asked, and leading on to the next (the Roll of Good Turns)
 - Secrets, crown jewels, bubble rushes and lots of interactive toys
 - Two quarters of town and a countryside joined up by lanes, footpaths and fingerposts
+- A living barony round it: fiefs, folk at work in the fields, an ox-cart on the road, a toll house, a smithy, a farmyard, and the clock striking the hours
 - Spindle Hill: a tall knitted hill with its own autumn wood and a climbing route
 
 **The Oceanic Museum**

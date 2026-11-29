@@ -4,6 +4,24 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 29, 2026
 
+### The Barony of the Toybox
+Toybox Town is now the seat of a barony, and the country round it is alive with everyday life, going on whether you're watching or not.
+- **Fiefs.** The keep is the Baron's seat. He's away at court in the Wardrobe, so the Mayor keeps the town, and reeves, foresters and millers keep the fiefs and pay the keep its tithe. There are four fiefs:
+  - **Furrowfield**, the farmland east, kept by Farmer Furrow.
+  - **Westwood**, the forest, kept by Woodcutter Burl.
+  - **Weftmere**, the river lands south, held by Miller Grist.
+  - **The Baron's Demesne**, his own orchards to the north.
+
+  A painted fief stone with a pennant stands where each way crosses into a fief, and tells you whose land it is and what it owes. The fiefs are named on the map.
+- **The fields at work.** A ploughman walks his ox down the first field. Folk hoe and rake the rows, and reapers swing scythes in the wheat. Sheaves are stooked up and a haystack stands in the corner. A handcart heaped with cabbages, wheat or pumpkins waits at each field's gate.
+- **The King's Road.** An ox-cart loaded with sacks and a barrel plods up and down between the Pod's meadow and the Toybox Gate, its wheels turning and its axle creaking. Halfway along stands the toll house, with its striped bar raised for the wedding and **Tollkeeper Tuppence**, who lets toys on foot go free.
+- **Gate Hamlet's smithy.** An open forge with glowing coals and a smoking chimney. **Smith Ironsides** is at the anvil, and his hammer rises and comes down with a clang and a spray of sparks.
+- **The farmyard.** Straw beehives with bees circling them, kept by **Goodwife Honeycomb**. A hen run with hens pecking about, and a pigsty with two pigs snuffling at the trough. Each makes its own noises as you come near.
+- **Out in the country.** **Charcoal Cobb's** mound smoulders in Westwood. **Mother Sudsworth** has washing drying by the river at Weftmere. Five new wayside shrines with candles stand where the ways meet.
+- **In town.** A porter carries a sack up and down the Old Quay, a sweeper works along Chimney Lane, and townsfolk walk the High Street to market and back.
+- **The hours.** The clock tower strikes the hour every couple of minutes of play, starting at nine on the morning of the wedding. Now and then St. Stitch's answers with a little run of bells.
+- The new folk all have something to say about life in the Barony. The keep's sentry now explains whose keep it is.
+
 ### A grander opening for Toybox Town
 The storybook opening has been restaged. The Storyteller's words are exactly as before; what's new is what you see and hear.
 - **A new way into town.** The swoop now comes in over the Toybox Gate to a fanfare from the heralds. It flies up the High Street over the Common Quarter's blue slate while the wedding bells of St. Stitch's ring out, passes the keep on its hill, then crosses the canal and drops over the Old Town's red roofs into Wedding Square. The name of each quarter comes up as you cross it.

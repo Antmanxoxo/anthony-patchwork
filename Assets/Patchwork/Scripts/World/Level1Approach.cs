@@ -290,6 +290,8 @@ namespace Patchwork
                 new Vector4(110f, 118f, 140f, 140f),
             };
             int field = 0;
+            BuiltFields.Clear();
+            BuiltFieldKinds.Clear();
             foreach (var f in plots)
             {
                 var c = new Vector3((f.x + f.z) * 0.5f, 0f, (f.y + f.w) * 0.5f);
@@ -311,6 +313,8 @@ namespace Patchwork
                 Hedge(kit, new Vector3(f.x, 0f, f.w), new Vector3(f.z, 0f, f.w));
                 Hedge(kit, new Vector3(f.x, 0f, f.y), new Vector3(f.x, 0f, f.w - 4f));
                 int kind = field % 3;
+                BuiltFields.Add(f);
+                BuiltFieldKinds.Add(kind);
                 for (float z = f.y + 1.5f; z < f.w - 1f; z += 2.2f)
                     for (float x = f.x + 1.2f; x < f.z - 1f; x += kind == 1 ? 0.7f : 1.6f)
                     {
