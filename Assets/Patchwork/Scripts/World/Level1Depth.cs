@@ -1018,6 +1018,13 @@ namespace Patchwork
                 return;
             }
             var wellAt = HamletWell.Value;
+            // Which way is the road from the well: the bucket sets you down on that side.
+            var roadPts = RoadIn;
+            Vector2 w2 = new Vector2(wellAt.x, wellAt.z), nearest = roadPts[0];
+            for (int i = 1; i < roadPts.Length; i++)
+                if ((roadPts[i] - w2).sqrMagnitude < (nearest - w2).sqrMagnitude) nearest = roadPts[i];
+            Vector2 wd = nearest - w2;
+            wd = wd.sqrMagnitude > 0.01f ? wd.normalized : Vector2.up;
             bool found = false;
             for (int i = 0; i < kit.Root.childCount && !found; i++)
             {

@@ -4,6 +4,10 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 30, 2026
 
+### Wishing Well exit fix
+
+The bucket ride out of the Wishing Well still pointed along the old road, which no longer exists. It now sets you down on the side of the well facing the King's Road.
+
 ### The way in, the gates, and the far corners
 **The Pod and the King's Road**
 - **The Pod no longer lands at the end of the bridge.** It comes down further into the Landing Meadow, in the south-east corner, with room round it.

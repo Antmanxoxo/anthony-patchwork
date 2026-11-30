@@ -1067,6 +1067,8 @@ Stuff I need to remember about how Patchwork is put together.
   - `MayFair` is near (128, 66), with `FrayPotShy` and `HighStriker` (move 2 rings it).
   - The two new Storyteller remarks (abbey, mayfair) aren't voiced yet.
 
+- The Wishing Well's bucket exit faces the nearest point of the King's Road (Level1Depth, WishingWell).
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark
