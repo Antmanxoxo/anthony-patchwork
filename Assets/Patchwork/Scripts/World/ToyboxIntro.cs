@@ -181,7 +181,7 @@ namespace Patchwork
                 // on its hill, then west across the canal and down over the red roofs of the Old
                 // Town into Wedding Square. Each quarter's name comes up as the camera crosses it.
                 Narrator.Card(null, null);
-                Caption(game, "Inside it lay Toybox Town, which was having the finest morning of its life. The Mayor was getting married.");
+                Caption(game, "Inside it lay Toybox Town, seat of the Barony of the Toybox, which was having the finest morning of its life. The Mayor was getting married.");
                 float k = Ease((t - TTown) / (TBand - TTown));
                 Vector3 from = outside + new Vector3(Mathf.Sin(1.2f) * 30f, -14f, 18f);
                 Vector3[] route =
@@ -207,7 +207,7 @@ namespace Patchwork
             }
             else if (t < TCrack)
             {
-                Caption(game, "The town band had been practising for weeks. They had very nearly learned the tune.");
+                Caption(game, "In Wedding Square, the town band had been practising for weeks. They had very nearly learned the tune.");
                 Narrator.Place("Wedding Square");
                 float k = Ease((t - TBand) / (TCrack - TBand));
                 Shot(Vector3.Lerp(new Vector3(7f, 3.5f, -3f), new Vector3(-7f, 3.8f, -2f), k), band + new Vector3(0f, 2.2f, 0f));
@@ -370,7 +370,7 @@ namespace Patchwork
             }
             else if (t < TPatch)
             {
-                Caption(game, "No band, no music. No music, no wedding. It was all a dreadful pickle.");
+                Caption(game, "No band, no music. No music, no wedding. And the Baron away at court, of all times. It was all a dreadful pickle.");
                 // From the empty wedding arch and the grey square, slowly in on the couple.
                 Vector3 couple = (Director.MayorSpot + Director.BrideSpot) * 0.5f;
                 float k = Ease((t - TCouple) / (TPatch - TCouple));

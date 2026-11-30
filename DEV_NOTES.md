@@ -313,13 +313,14 @@ Stuff I need to remember about how Patchwork is put together.
 - If the whole game looks soft in the editor, check the Game view's Scale slider is at 1x.
 - In IMGUI code never use `GUIUtility.RotateAroundPivot` (it turns about a screen pixel and
   breaks under the UI scale); use `MapScreen.Turn` / `UIKit.IconTransformed` style matrices.
-- Toybox music ("The Patchwork Crown"): `MusicToybox.ComposeToybox`, 36 bars of 4/4 at
-  `ToyBpm` 84. Sections come from `ToySection(bar)` and `ToyStarts` (0 introit, 1 hymn quiet,
-  2 hymn full, 3 procession, 4 gloria). Chords and tune are the string tables above it, one bar per
-  entry, lengths in crotchets. Keep tune notes on beats 1 and 3 inside the bar's chord.
-  Every stem goes through `Reverb` (MusicKit) before `FinishStems`; the reverb runs round the
-  loop twice so it's seamless. `AddOrgan`, `AddMarcato` and `AddChorus` read from wavetables
-  (`Wavetable` / `Lookup`) to keep the build quick.
+- Toybox music ("Market Day in the Barony"): `MusicToybox.ComposeToybox`, 42 bars of 6/8 at
+  `ToyBpm` 76 (dotted crotchets a minute; `q` is one quaver, 6 to a bar). Sections come from
+  `ToySection(bar)` and `ToyStarts` (0 tuning up, 1 A, 2 A again, 3 B, 4 C quiet, 5 A last time).
+  Chords and tune are the string tables above it, one bar per entry, lengths in quavers. Keep tune
+  notes on quavers 1 and 4 inside the bar's chord. Every stem goes through `Reverb` (MusicKit,
+  small-room settings 0.6 / 0.45 / 0.18) before `FinishStems`. The bed is fiddle, hurdy-gurdy
+  drone, bodhran, tambourine, plucked bass and accordion; the layers are lute, the herald's
+  trumpet and recorder plus tin whistle. A numpy mirror (outside the project) renders previews.
 - `Emote.Show(pos, kind)` pops a felt emote anywhere. `Puffballs.Ensure(kit).Add(...)` adds a
   puffball; `ChimneySmoke.Add` is called by `TownKit` for every chimney.
 - `MusicPlayer.Hush()` fades the music out and keeps it silent until the next loading screen

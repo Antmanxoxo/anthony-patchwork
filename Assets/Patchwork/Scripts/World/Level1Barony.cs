@@ -42,6 +42,7 @@ namespace Patchwork
         static void Barony(LevelKit kit)
         {
             Physics.SyncTransforms();   // (after the tidy-up moved things about)
+            baronyKit = kit;
             HayAt = PenAt = StyAt = WashAt = ForgeAt = SmithyChimney = CharcoalAt = null;
             PenHens = StyMud = WashLine = OxCart = null;
             StyPigs.Clear();
@@ -60,7 +61,23 @@ namespace Patchwork
             made += TownFolk(kit);
             kit.Root.gameObject.AddComponent<TownBells>();
             made += Troubles(kit);
+            BaronyRemarks();
             Debug.Log("[Level1] The barony: " + made + " bits of everyday life put down.");
+        }
+
+        // ---------------------------------------------------------------- The Storyteller
+
+        // What the Storyteller has to say the first time Patch comes into each part of the Barony.
+        static LevelKit baronyKit;
+        static void BaronyRemarks()
+        {
+            var kit = baronyKit;
+            if (kit == null) return;
+            if (ForgeAt.HasValue) Remark(kit, "hamlet", new Vector3(ForgeAt.Value.x, 2f, ForgeAt.Value.z), 22f, "Gate Hamlet. A smithy, a toll house, and a great many opinions about both.");
+            Remark(kit, "furrowfield", new Vector3(110f, 2f, -46f), 20f, "Furrowfield. One cabbage in every ten goes up to the keep. Nobody has asked the cabbages.");
+            Remark(kit, "westwood", new Vector3(-70f, 2f, 6.5f), 18f, "Westwood, the Baron's forest. Two trees planted for every one felled, and Woodcutter Burl counts.");
+            Remark(kit, "weftmere", new Vector3(40f, 2f, -133f), 20f, "Weftmere, where the river does the washing and the mill does the grinding.");
+            Remark(kit, "demesne", new Vector3(5.5f, 2f, 132f), 20f, "The Baron's own orchards. He is away at court in the Wardrobe, so the apples are on their honour.");
         }
 
         // ---------------------------------------------------------------- Fief stones

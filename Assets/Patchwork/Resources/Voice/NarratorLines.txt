@@ -2,7 +2,7 @@
 # in Resources/Voice/Level1 or Level2, plays when that text comes up on the narrator strip.
 L1_001|Did you see that? Up there. Tall fellow, thimble for a hat. No? ...I'm sure it was nothing.
 L1_002|There he is again. The toys call him the Unravelled King. The Fray follows where he points, and the colours it takes end up in his jars.
-L1_003|The town square. On an ordinary day there would be dancing. Today there is mostly worrying.
+L1_003|Wedding Square. On an ordinary day there would be a market here. Today there is mostly worrying.
 L1_004|And there it sits: the Fray, knotted round the clock like a sulking scarf.
 L1_005|Spindle Hill. The wind up here has opinions, and shares them freely.
 L1_006|The Dye Works, where every colour in town is brewed. Do mind the vats. Purple never quite washes out.
@@ -31,8 +31,8 @@ L1_029|Ah. Wisp, it seems, is afraid of heights, of the Fray, and at present of 
 L1_030|One tap running. The works gives a hopeful sort of gurgle. Two more, and there'll be dew.
 L1_031|Rose, butter and sky, all running at once. And up in the reservoir, drop by drop: valve dew.
 L1_032|Once upon a bedtime, at the foot of a perfectly ordinary bed, there sat a most extraordinary toybox.
-L1_033|Inside it lay Toybox Town, which was having the finest morning of its life. The Mayor was getting married.
-L1_034|The town band had been practising for weeks. They had very nearly learned the tune.
+L1_033|Inside it lay Toybox Town, seat of the Barony of the Toybox, which was having the finest morning of its life. The Mayor was getting married.
+L1_034|In Wedding Square, the town band had been practising for weeks. They had very nearly learned the tune.
 L1_035|But then, as things so often do at the worst possible moment, something came unstitched.
 L1_036|Something on the other side of the cloth had been listening. It did not care for the tune.
 L1_037|So it sent the Fray: the grey things that eat colour. They have never cared for music either.
@@ -41,9 +41,16 @@ L1_039|...gummed up the trumpet so thoroughly that only valve dew from the Dye W
 L1_040|...and blew poor Wisp the piper up onto the weathervane, where he is being very brave about it.
 L1_041|Then it tied itself in a smug little knot around the clock tower...
 L1_042|...and the colour drained out of everything it touched.
-L1_043|No band, no music. No music, no wedding. It was all a dreadful pickle.
+L1_043|No band, no music. No music, no wedding. And the Baron away at court, of all times. It was all a dreadful pickle.
 L1_044|Fortunately, somebody small and woolly had just dropped in. Go and talk to the toys, Patch. They'll know what the band needs.
 L1_045|Three things lost, in three corners of town. I do hope you brought sensible shoes.
+L1_046|Gate Hamlet. A smithy, a toll house, and a great many opinions about both.
+L1_047|Furrowfield. One cabbage in every ten goes up to the keep. Nobody has asked the cabbages.
+L1_048|Westwood, the Baron's forest. Two trees planted for every one felled, and Woodcutter Burl counts.
+L1_049|Weftmere, where the river does the washing and the mill does the grinding.
+L1_050|The Baron's own orchards. He is away at court in the Wardrobe, so the apples are on their honour.
+L1_051|Hear that bell? Something has gone wrong somewhere in the Barony. It usually has. Every form has its uses, Patch.
+L1_052|Every sort of trouble in the Barony, sorted at least once. The Baron will hear of this. Eventually.
 L2_003|And at the very top, or the very bottom, depending how you look at it: the Observatory.
 L2_004|The Star Corridor. The long way round, and the best one.
 L2_005|The Orrery Bridge. Mind the gap between the planets.

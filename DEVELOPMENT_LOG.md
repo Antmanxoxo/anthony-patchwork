@@ -2,6 +2,26 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## November 30, 2026
+
+### A new Toybox Town song: "Market Day in the Barony"
+"The Patchwork Crown" is gone. Toybox Town now plays a cosy village folk dance, the sort the town band would play in Wedding Square on a market morning. It's a lilting jig in 6/8, in G major, about a minute long, and it loops.
+- **The band.** A fiddle carries the tune over a hurdy-gurdy drone, with a bodhran and tambourine, a plucked bass and an accordion going oom-pa, oom-pa underneath.
+- **The parts.** The tune comes round once alone, then with the whole band. A second part climbs up the hill and round the square. A quieter evening part follows, where the hurdy-gurdy sings the tune and the recorder answers it. The last time round, a tin whistle joins on top.
+- **The band layers still come in as you find the band.** The lute picks out the chords. The trumpet adds a herald's held notes and little fanfares into each part. The pipe brings in the recorder and tin whistle.
+- The music sits in a small warm room of a reverb instead of a cathedral's, and the town's toys bob along to its two beats a bar.
+
+### The narrator speaks of the Barony
+- **The opening.**
+  - Toybox Town is now introduced as "seat of the Barony of the Toybox".
+  - The band is placed in Wedding Square.
+  - The pickle is worse "with the Baron away at court, of all times".
+- **Wedding Square.** The square's line says "Wedding Square" (it said "the town square") and mentions market day.
+- **New lines** the first time Patch arrives in Gate Hamlet, Furrowfield, Westwood, Weftmere and the Baron's Demesne.
+- **The troubles.** A line for the first time a trouble's bell rings, and another for earning Good Neighbour.
+- Every new and changed line is recorded in the narrator's voice (Voice/Level1: L1_003, L1_033, L1_034, L1_043, and L1_046 to L1_052).
+- The Chimney Lane line now triggers on Chimney Lane itself.
+
 ## November 29, 2026
 
 ### Trouble in the Barony

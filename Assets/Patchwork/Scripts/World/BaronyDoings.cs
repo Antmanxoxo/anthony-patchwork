@@ -194,6 +194,12 @@ namespace Patchwork
             Sfx.PlayPitched(SfxId.BigBell, 0.3f, 1.25f);
             Sfx.PlayPitched(SfxId.Chime, 0.25f, 0.9f);
             game.ShowToast(Current.Announce + "  " + Current.Advice);
+            // The very first time, the Storyteller explains.
+            if (!GameState.IsHintSeen("L1_say_trouble"))
+            {
+                GameState.SetHintSeen("L1_say_trouble");
+                Narrator.Say("Hear that bell? Something has gone wrong somewhere in the Barony. It usually has. Every form has its uses, Patch.");
+            }
         }
 
         // Start one now (for testing, or for a story beat).
@@ -244,6 +250,11 @@ namespace Patchwork
                 int kinds = self.KindsDone();
                 if (kinds >= self.All.Count && self.All.Count > 0)
                 {
+                    if (!GameState.IsHintSeen("L1_say_neighbour"))
+                    {
+                        GameState.SetHintSeen("L1_say_neighbour");
+                        Narrator.Say("Every sort of trouble in the Barony, sorted at least once. The Baron will hear of this. Eventually.");
+                    }
                     Merits.Earn(Merits.Id.GoodNeighbour);
                     msg += "  Every kind of trouble in the Barony sorted out at least once. What a neighbour!";
                 }
