@@ -4,6 +4,24 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 30, 2026
 
+### Tidying the level, and more to the far corners
+
+- **Gate Square** moved about 13 m up the High Street, away from the Toybox Gate. Its stalls and market cross used to sit right behind the gate towers, and one stall was inside a tower. The High Street now bends through the middle of the square.
+- **The guardhouse** used to straddle the town wall. It now stands against the inside of the wall, east of the gate, with its door facing the gate.
+- **The West Gate** has oak doors instead of a drawbridge. The raised drawbridge stood up through the clothesline swing. The clothesline's town-side post moved a step back so the doors can swing open, and the ravine checkpoint moved clear of the gate tower.
+- **Gate Hamlet:** cottages keep clear of the windmill and the market green. The green is bigger, with four stalls and room to walk between them. The big alphabet block that sat on the King's Road moved off it.
+- **Dame Bobbin's ribbons:** the haystack, hay wagon and pear tree are now placed by what is actually there, not just by colliders, so they stop landing against stalls and fences.
+- **Smaller clashes:** the keep's sentry no longer stands inside a turret, and the bailey well moved clear of the keep's corner.
+- **A new placement check** (Level1Room) looks at every visible thing standing in the level, not just colliders. The far corners and the gate quest use it, and the declutter pass now runs again after them.
+- **The Old Abbey:**
+  - The bell at the top of the tower now opens a sealed slab in the nave floor. Under it is the Undercroft: light four candles (one easy, one on a tomb, one up some crates, one on a high shelf reached by a bounce) to reveal the First Patchwork and a 600-point bonus.
+  - There's also a herb garden, beehives, a sundial and Brother Hem's hut. Hem's lines change once the slab moves.
+- **The Abbey Way:** stepping stones join the Dell path to the Thimble Stones, the Abbey and Fleece Fold.
+- **The May Fair:**
+  - A helter-skelter: walk up its slide or bounce onto it, ring the bell at the top and glide down.
+  - Madame Ravel's fortune-telling tent.
+  - Every tent and stall now finds its own clear spot.
+
 ### Wishing Well exit fix
 
 The bucket ride out of the Wishing Well still pointed along the old road, which no longer exists. It now sets you down on the side of the well facing the King's Road.

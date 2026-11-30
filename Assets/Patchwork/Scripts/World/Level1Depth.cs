@@ -1264,7 +1264,7 @@ namespace Patchwork
         static void TownCrier(LevelKit kit)
         {
             Vector3 spot;
-            if (!FindSpot(new Vector3(66f, 0f, -55f), 0.7f, out spot)) return;
+            if (!FindSpot(new Vector3(CitySquares[0].x - 1.5f, 0f, CitySquares[0].y - 6f), 0.7f, out spot)) return;
             var crier = Toy(kit, spot + Vector3.up * 0.05f, 200f, ToyNpc.Kind.Bird, "Crier Hollerby", new Color(0.85f, 0.35f, 0.32f), new Color(0.95f, 0.82f, 0.35f),
                 ToyNpc.Instrument.None, 1.35f, new Color(0.75f, 0.3f, 0.28f));
             crier.Lines = () => new[]

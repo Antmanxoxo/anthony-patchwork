@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Patchwork
@@ -176,6 +176,7 @@ namespace Patchwork
             Barony(kit);        // the fiefs, the fields at work, the road, the smithy, the farmyard (placed round everything else)
             BarredGate(kit);    // the Gatewarden, Dame Bobbin and her lost ribbons
             CornerCountry(kit); // the far corners: the abbey ruins and the thimble stones (north-west), the May Fair (north-east)
+            Declutter.Run(kit.Root);   // (again, for the gate quest's props and the far corners, built after the first pass)
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");
             ScoreBubbles.Settle(kit);
@@ -590,12 +591,12 @@ namespace Patchwork
             TownKit.MakeHouse(kit, new Vector3(-33.3f, 0f, -12f), new Vector3(6f, 7f, 7f), 0f, WallAt(-33.3f, -12f, 0), RoofAt(-33.3f, -12f, 4), 12, -1, -1f);
             TownKit.StreetLamp(kit, new Vector3(-34f, 0f, 5.5f));
             TownKit.StreetLamp(kit, new Vector3(-34f, 0f, -5.5f));
-            kit.AddCheckpoint(new Vector3(-34.5f, 0f, 0f), -90f);
+            kit.AddCheckpoint(new Vector3(-32.4f, 0f, 1.5f), -90f);
             kit.Hint(new Vector3(-34.5f, 1.5f, 0f), new Vector3(4f, 4f, 9f), "Swing on Anything Pink",
                 "As Yarn, hold {Ability} near anything wrapped in pink yarn to swing: pegs on a clothesline, lanterns, big knots. Let go to fly!", HintTheme.Yarn);
 
             // The clothesline over the ravine. The golden button hangs under the middle of the swing.
-            TownKit.Clothesline(kit, new Vector3(RavineEast + 0.6f, 0f, 1.5f), new Vector3(RavineWest - 0.6f, 0f, 1.5f), 9.4f, 1.4f, new[] { 0.5f });
+            TownKit.Clothesline(kit, new Vector3(RavineEast + 2.4f, 0f, 1.5f), new Vector3(RavineWest - 0.6f, 0f, 1.5f), 9.4f, 1.4f, new[] { 0.53f });
             kit.AddCameraZone(new Vector3((RavineEast + RavineWest) * 0.5f, 2f, 0f), new Vector3(20f, 22f, 16f), 2.5f, 6f);
             kit.GoldenButton(CollectibleIds[1], new Vector3((RavineEast + RavineWest) * 0.5f, -0.4f, 1.5f));
             SwingThreadsX(kit, (RavineEast + RavineWest) * 0.5f, 8f, 1.5f);

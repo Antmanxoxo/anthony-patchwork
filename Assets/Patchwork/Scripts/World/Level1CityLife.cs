@@ -11,13 +11,13 @@ namespace Patchwork
         static void CityLife(LevelKit kit)
         {
             // ---- The folk of the quarter.
-            var warden = Toy(kit, new Vector3(61.6f, 0.06f, -64.2f), 205f, ToyNpc.Kind.TinSoldier, "Warden Pewter", new Color(0.3f, 0.42f, 0.7f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 0.78f, new Color(0.28f, 0.38f, 0.62f));
+            var warden = Toy(kit, new Vector3(61.4f, 0.06f, -62.6f), 205f, ToyNpc.Kind.TinSoldier, "Warden Pewter", new Color(0.3f, 0.42f, 0.7f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 0.78f, new Color(0.28f, 0.38f, 0.62f));
             warden.Lines = () => GameState.IsLevelComplete(SceneName)
                 ? new[] { "At ease! The wedding's done and the Fray's gone. Best day on the gate I've ever had.", "Go on up the High Street, little one. The whole town's out." }
                 : new[] { "Halt! Who goes th... oh! You're the little patchwork one from the Pod. Welcome to Toybox Town!",
                           "The wedding's over the canal in Wedding Square. Up the High Street, left down Mill Street to the quay, and over the big bridge.",
                           "The Fray's been at the bunting and the band both. If you see a loose thread, give it a tug for us." };
-            var marigold = Toy(kit, new Vector3(66.1f, 0.06f, -58.2f), -120f, ToyNpc.Kind.RagDoll, "Mistress Marigold", new Color(0.92f, 0.62f, 0.3f), new Color(0.45f, 0.62f, 0.38f), ToyNpc.Instrument.None, 1.1f, new Color(0.8f, 0.5f, 0.25f));
+            var marigold = Toy(kit, new Vector3(CitySquares[0].x + 3.8f, 0.06f, CitySquares[0].y - 4.6f), -150f, ToyNpc.Kind.RagDoll, "Mistress Marigold", new Color(0.92f, 0.62f, 0.3f), new Color(0.45f, 0.62f, 0.38f), ToyNpc.Instrument.None, 1.1f, new Color(0.8f, 0.5f, 0.25f));
             marigold.Lines = () => new[] { "Buttons! Bobbins! Felt cabbages, fresh this morning! Ooh, sorry dear, force of habit.",
                                            "Market day's every day in Gate Square. Everyone coming in from the fields passes my stall first.",
                                            "If you're after a view, the bell tower at St. Stitch's has the best one. Just don't tell Brother Bellweather I said you could climb it." };
@@ -26,7 +26,7 @@ namespace Patchwork
                 ? new[] { "Is that the band I hear tuning up? Then I'd better get to my bells. A wedding needs bells!" }
                 : new[] { "Peace be with your stitches, little one. Welcome to St. Stitch's.",
                           "I ring the bells for every wedding in town. But a wedding needs its band before it needs its bells." };
-            var gaunt = Toy(kit, new Vector3(Bailey.z + 2.6f, 0.06f, (Bailey.y + Bailey.w) * 0.5f + 3.4f), 90f, ToyNpc.Kind.TinSoldier, "Sentry Gauntlet", new Color(0.72f, 0.24f, 0.26f), new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.7f, new Color(0.62f, 0.2f, 0.22f));
+            var gaunt = Toy(kit, new Vector3(Bailey.z + 4.4f, 0.06f, (Bailey.y + Bailey.w) * 0.5f + 3.4f), 90f, ToyNpc.Kind.TinSoldier, "Sentry Gauntlet", new Color(0.72f, 0.24f, 0.26f), new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.7f, new Color(0.62f, 0.2f, 0.22f));
             gaunt.Lines = () => new[] { "This is the keep, seat of the Baron of the Toybox. The King built it, back before anyone can remember. The Baron's away at court in the Wardrobe.",
                                         "Nobody goes up while the Fray's about. Orders. But you can see the flag from anywhere in the box.",
                                         "Want my advice? Watch the sky over the north wall. That's where the Fray came from." };
@@ -60,7 +60,7 @@ namespace Patchwork
             Barrel(kit, new Vector3(mill.x - 4.6f, 0.06f, mill.y - 3.4f), 10f);
             var gate = CitySquares[0];
             for (int i = 0; i < 4; i++)
-                TownKit.Crate(kit, new Vector3(gate.x - 6.2f + (i % 2) * 1.1f, 0.06f + (i / 2) * 1f, gate.y + 1.4f), 1f, i * 23f);
+                TownKit.Crate(kit, new Vector3(gate.x - 5.4f + (i % 2) * 1.1f, 0.06f + (i / 2) * 1f, gate.y + 1.2f), 1f, i * 23f);
             // Flower tubs by the chapel door.
             for (int s = -1; s <= 1; s += 2)
             {

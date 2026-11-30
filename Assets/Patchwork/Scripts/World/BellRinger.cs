@@ -6,6 +6,7 @@ namespace Patchwork
     public class BellRinger : PlayerVolume
     {
         public Transform Bell;
+        public event System.Action Rung;   // (anything that answers the bell: the Old Abbey's undercroft)
         float swing, cooldown, t;
         bool rungOnce;
 
@@ -17,6 +18,7 @@ namespace Patchwork
             Sfx.Play(SfxId.BigBell, 0.8f);
             if (Bell != null) FxBurst.Spawn(FxBurst.Kind.Sparkle, Bell.position, new Color(1f, 0.85f, 0.5f));
             if (!rungOnce && Bell != null) { rungOnce = true; ScoreBubbles.BurstAt(Bell.position + Vector3.down * 2f, 10); }
+            if (Rung != null) Rung();
         }
 
         void Update()

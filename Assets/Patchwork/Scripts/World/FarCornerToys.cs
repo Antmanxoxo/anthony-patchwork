@@ -209,4 +209,113 @@ namespace Patchwork
             if (t >= 1f) { t = -1f; Puck.localPosition = puckHome; }
         }
     }
+    // The Old Abbey's undercroft: a stone slab in the nave floor that slides aside when the bell
+    // at the top of the tower is rung, uncovering the steps down. Stays open once opened.
+    public class AbbeyHatch : MonoBehaviour
+    {
+        public const string Key = "L1_abbey_crypt";
+        public Transform Slab;
+        public GameObject Way;          // the way down (a warp), there once the slab's aside
+        public BellRinger Bell;
+        public Vector3 Slide = new Vector3(2.4f, 0f, 0f);
+        Vector3 shut;
+        float t;
+        bool opening;
+
+        void Start()
+        {
+            if (Slab != null) shut = Slab.position;
+            if (Bell != null) Bell.Rung += OnRung;
+            bool open = GameState.IsHintSeen(Key);
+            t = open ? 1f : 0f;
+            Apply();
+            if (Way != null) Way.SetActive(open);
+        }
+
+        void OnDestroy() { if (Bell != null) Bell.Rung -= OnRung; }
+
+        void OnRung()
+        {
+            if (opening || GameState.IsHintSeen(Key)) return;
+            GameState.SetHintSeen(Key);
+            GameState.Save();
+            opening = true;
+            Sfx.PlayNear(SfxId.GateRumble, transform.position, 0.8f, 90f);
+            var game = PatchworkGame.Instance;
+            if (game != null) game.ShowToast("Far below the bell, something heavy grinds aside in the abbey floor.");
+        }
+
+        void Apply() { if (Slab != null) Slab.position = shut + Slide * Mathf.SmoothStep(0f, 1f, t); }
+
+        void Update()
+        {
+            if (!opening) return;
+            t = Mathf.MoveTowards(t, 1f, Time.deltaTime / 2.6f);
+            Apply();
+            if (t < 1f) return;
+            opening = false;
+            if (Way != null) Way.SetActive(true);
+            FxBurst.Spawn(FxBurst.Kind.Sparkle, transform.position + Vector3.up, new Color(1f, 0.9f, 0.6f));
+        }
+    }
+
+    // Down in the undercroft: four candle stands, one on the floor and the rest up where they're
+    // hard to reach. Light them all and the old monks' quilt shows on the wall, and pays out.
+    public class CryptCandles : MonoBehaviour
+    {
+        const string DoneKey = "L1_crypt_lit";
+        public CandleStand[] Candles = new CandleStand[0];
+        public GameObject Quilt;
+        bool done;
+
+        void Start()
+        {
+            done = GameState.IsHintSeen(DoneKey);
+            foreach (var c in Candles) if (c != null) c.SetLit(done);
+            if (Quilt != null) Quilt.SetActive(done);
+        }
+
+        public void Touched(CandleStand c)
+        {
+            if (done || c.Lit) return;
+            c.SetLit(true);
+            int n = 0;
+            foreach (var x in Candles) if (x != null && x.Lit) n++;
+            Sfx.PlayPitched(SfxId.Chime, 0.45f, 0.7f + n * 0.12f);
+            var game = PatchworkGame.Instance;
+            if (n < Candles.Length)
+            {
+                if (game != null) game.ShowToast(n + " of " + Candles.Length + " candles lit.");
+                return;
+            }
+            done = true;
+            GameState.SetHintSeen(DoneKey);
+            GameState.Save();
+            if (Quilt != null) Quilt.SetActive(true);
+            Sfx.Play(SfxId.PrizeFanfare, 0.55f);
+            Vector3 at = Quilt != null ? Quilt.transform.position : transform.position + Vector3.up * 2f;
+            ScoreKeeper.Bonus(600, at);
+            ScoreBubbles.BurstAt(at, 16, 10);
+            FxBurst.Spawn(FxBurst.Kind.Sparkle, at, new Color(1f, 0.85f, 0.5f));
+            if (game != null) game.ShowToast("The First Patchwork! Every colour in the toybox, stitched by the old monks.");
+        }
+    }
+
+    public class CandleStand : PlayerVolume
+    {
+        public CryptCandles Owner;
+        public GameObject Flame;
+        public bool Lit { get; private set; }
+
+        public void SetLit(bool on)
+        {
+            Lit = on;
+            if (Flame != null) Flame.SetActive(on);
+        }
+
+        protected override void OnPlayerEnter(PatchworkPlayer player)
+        {
+            if (Owner != null) Owner.Touched(this);
+        }
+    }
 }

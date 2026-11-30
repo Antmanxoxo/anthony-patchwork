@@ -1069,6 +1069,11 @@ Stuff I need to remember about how Patchwork is put together.
 
 - The Wishing Well's bucket exit faces the nearest point of the King's Road (Level1Depth, WishingWell).
 
+- Gate Square is at (65, -47.5) r 7; the High Street goes (58,-69) (61,-58) (64.5,-47.5) (72.5,-43.5) (77,-36). The guardhouse is placed from OuterWall[3]->[4], 6.4 m along, set in by half the wall plus 3.3 m, and turned to face into town.
+- The West Gate uses GateDoors (lockable, no portcullis). The clothesline's town post is at RavineEast + 2.4, outside the doors' swing; the ravine checkpoint is at (-32.4, 0, 1.5).
+- Level1Room: RoomBegin(kit) grids the bounds of every renderer standing more than 0.45 m tall. RoomFor(near, r, out at, gap, step, rings) finds a site and takes it; PartFor (Level1FarCorners) finds room for a part of a site, looking only at what's visible. Mark/RoomAdd record new things. Declutter.Run runs a second time after CornerCountry.
+- The Undercroft room is at (370, 0, -262). AbbeyHatch listens to BellRinger.Rung (new event) and saves "L1_abbey_crypt"; CryptCandles saves "L1_crypt_lit".
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

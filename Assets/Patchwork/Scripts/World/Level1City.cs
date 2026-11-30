@@ -78,7 +78,7 @@ namespace Patchwork
 
         public static readonly Vector2[] HighStreet =
         {
-            new Vector2(58f, -69f), new Vector2(64f, -60f), new Vector2(72f, -50f), new Vector2(77f, -36f), new Vector2(78f, -20f), new Vector2(78f, 20f),
+            new Vector2(58f, -69f), new Vector2(61f, -58f), new Vector2(64.5f, -47.5f), new Vector2(72.5f, -43.5f), new Vector2(77f, -36f), new Vector2(78f, -20f), new Vector2(78f, 20f),
             new Vector2(77f, 40f), new Vector2(74f, 60f), new Vector2(68f, 76f), new Vector2(60f, 90f), new Vector2(50f, 102f), new Vector2(44f, 107f),
         };
         // (start x, z, end x, width) for the cross streets, east from the quay.
@@ -90,7 +90,7 @@ namespace Patchwork
         static readonly string[] CrossNames = { "Bridge Row", "Tanners' Lane", "Mill Street", "Spinners' Lane", "Quay Lane", "Bell Lane", "East Gate Road" };
         static readonly Vector2 FarmLaneA = new Vector2(76f, 64f), FarmLaneB = new Vector2(84.8f, 93.2f);
         // (x, z, radius)
-        static readonly Vector3[] CitySquares = { new Vector3(63f, -60f, 8f), new Vector3(80f, 8f, 7f), new Vector3(47.6f, -30f, 4f), new Vector3(78f, 46f, 6f) };
+        static readonly Vector3[] CitySquares = { new Vector3(65f, -47.5f, 7f), new Vector3(80f, 8f, 7f), new Vector3(47.6f, -30f, 4f), new Vector3(78f, 46f, 6f) };
         static readonly string[] SquareNames = { "Gate Square", "Mill Square", "Teapot Quay", "Chapel Square" };
         // The keep's bailey (x0, z0, x1, z1) and the keep itself.
         static readonly Vector4 Bailey = new Vector4(-27f, 90f, 2f, 111f);
@@ -203,7 +203,14 @@ namespace Patchwork
                 MarketStall(kit, p, -k * 90f - 30f + 90f, stripes[k], k);
             }
             MarketCross(kit, new Vector3(gs.x, 0.06f, gs.y));
-            Guardhouse(kit, new Vector3(73.5f, 0f, -63.2f));
+            // The guardhouse stands against the inside of the wall, east of the gate, its door
+            // towards the gate.
+            {
+                Vector2 wa = OuterWall[3], wb = OuterWall[4], wdir = (wb - wa).normalized, win = new Vector2(-wdir.y, wdir.x);
+                if (!InTown(new Vector3(wa.x + win.x * 4f, 0f, wa.y + win.y * 4f))) win = -win;
+                Vector2 gh = wa + wdir * 6.4f + win * (OuterThick * 0.5f + 2.5f + 0.8f);
+                Guardhouse(kit, new Vector3(gh.x, 0f, gh.y), Mathf.Atan2(win.x, win.y) * Mathf.Rad2Deg);
+            }
             // Mill Square: a well and benches; Chapel Square: a fountain of thread.
             TownWell(kit, new Vector3(CitySquares[1].x - 3.6f, 0.06f, CitySquares[1].y + 3.4f));
             TownKit.Bench(kit, new Vector3(CitySquares[1].x + 4.2f, 0.06f, CitySquares[1].y - 4.4f), 180f);
@@ -251,10 +258,12 @@ namespace Patchwork
 
         // The guardhouse inside the Toybox Gate: a squat stone tower-house with battlements, a
         // striped sentry box and a flag.
-        static void Guardhouse(LevelKit kit, Vector3 feet)
+        static void Guardhouse(LevelKit kit, Vector3 feet, float yaw)
         {
+            var rot = Quaternion.Euler(0f, yaw, 0f);
             var stone = PatchworkAssets.Cobble(new Color(0.82f, 0.78f, 0.7f));
             var body = kit.Block(feet + Vector3.up * 3.6f, new Vector3(6.4f, 7.2f, 5f), new Color(0.82f, 0.78f, 0.7f), "Guardhouse", stone);
+            body.rotation = rot;
             var g = kit.Group("GuardhouseTrim", feet);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 7.25f, 0f), new Vector3(6.8f, 0.2f, 5.4f), wallTrim, default(Vector3), g);
             for (int i = 0; i < 5; i++)
@@ -271,14 +280,17 @@ namespace Patchwork
             flag.SetParent(g, true);
             kit.Deco(PrimitiveType.Cube, new Vector3(0.7f, 0f, 0f), new Vector3(1.4f, 0.8f, 0.04f), PatchworkAssets.Felt(new Color(0.82f, 0.3f, 0.3f)), default(Vector3), flag);
             flag.gameObject.AddComponent<FlagWave>();
-            // The sentry box by the door.
-            var box = kit.Group("SentryBox", feet + new Vector3(-4.4f, 0f, 3.2f));
+            g.rotation = rot;
+            // The sentry box by the door, on the town side.
+            Vector3 boxAt = feet + rot * new Vector3(-1.4f, 0f, 3.5f);
+            var box = kit.Group("SentryBox", boxAt);
+            box.rotation = rot;
             for (int i = 0; i < 4; i++)
                 kit.Deco(PrimitiveType.Cube, new Vector3(0f, 1.2f, -0.6f + i * 0.4f), new Vector3(1.3f, 2.4f, 0.4f), PatchworkAssets.Felt(i % 2 == 0 ? new Color(0.82f, 0.3f, 0.3f) : new Color(0.98f, 0.94f, 0.86f)), default(Vector3), box);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 2.5f, 0f), new Vector3(1.5f, 0.2f, 1.8f), PatchworkAssets.Felt(new Color(0.3f, 0.45f, 0.72f)), default(Vector3), box);
-            TownKit.Solid(kit, feet + new Vector3(-4.4f, 1.2f, 3.2f), new Vector3(1.3f, 2.4f, 1.6f), 0f);
+            TownKit.Solid(kit, boxAt + Vector3.up * 1.2f, new Vector3(1.3f, 2.4f, 1.6f), yaw);
             kit.Info.MapPins.Add(new MapPin("Guardhouse", feet));
-            cityFootprints.Add(new Bounds(feet + Vector3.up * 3.6f, new Vector3(7f, 7.2f, 5.6f)));
+            cityFootprints.Add(new Bounds(feet + Vector3.up * 3.6f, new Vector3(8.4f, 7.2f, 8.4f)));
         }
 
         // St. Stitch's: the town chapel, its long side on Chapel Square, with buttresses, tall
@@ -427,7 +439,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, new Vector3(size * 0.5f + 0.07f, 4.2f, 0f), new Vector3(2.6f, 0.06f, 2.6f), PatchworkAssets.Planks(new Color(0.5f, 0.32f, 0.24f)), new Vector3(0f, 0f, 90f), g);
             TownKit.Stairs(kit, k + new Vector3(size * 0.5f + 3.2f, 0f, 0f), -90f, 3, 0.25f, 0.8f, 3.6f, PatchworkAssets.Cobble(new Color(0.75f, 0.72f, 0.68f)));
             // Life in the bailey: a well, barrels and a straw practice target.
-            TownWell(kit, new Vector3(x0 + 5f, 0.05f, z1 - 4.5f));
+            TownWell(kit, new Vector3(x0 + 3.4f, 0.05f, z1 - 3.4f));   // (clear of the keep's corner turret)
             for (int i = 0; i < 3; i++) TownKit.Crate(kit, new Vector3(x0 + 3f + i * 1.2f, 0.05f, z0 + 2.6f), 1f, i * 20f);
             var target = kit.Group("PracticeTarget", new Vector3(x0 + 2.8f, 0f, gz - 2f));
             target.SetParent(root, true);

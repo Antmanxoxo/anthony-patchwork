@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Patchwork
@@ -9,7 +9,7 @@ namespace Patchwork
     //     down until the Gatewarden lifts it
     //   - the water gates get grilles that drop into the canal
     //   - the open stretch of the west wall over Thread Ravine (the ravine is the town's moat)
-    //     is walled up, with a West Gate and a drawbridge over the ravine to the hill country
+    //     is walled up, with a West Gate: oak doors out onto the lip of the ravine
     // And the Barred Gate itself: the Gatewarden outside the Toybox Gate, Dame Bobbin on Gate
     // Hamlet's market green, and her three lost ribbons, blown up onto things round the hamlet.
     public static partial class Level1Builder
@@ -111,8 +111,7 @@ namespace Patchwork
         }
 
         // The West Gate: the open stretch of the old west wall over Thread Ravine walled up, with
-        // a little gatehouse at the end of the west street and a drawbridge over the ravine (the
-        // clothesline swing still runs overhead).
+        // oak doors out onto the lip of the ravine (the clothesline swing still runs overhead).
         static void WestGate(LevelKit kit, Transform root)
         {
             float W = WallWest, z0 = -1.9f, z1 = 4.9f;   // the gate's opening (the clothesline is at z 1.5)
@@ -122,39 +121,14 @@ namespace Patchwork
             WallTower(kit, root, new Vector3(W, 0f, z0 - 0.6f), 1.3f, 6.4f, false);
             float zc = (z0 + z1) * 0.5f, way = z1 - z0 - 1.4f;
             Vector3 centre = new Vector3(W, 0f, zc);
-            // (No arch over it: the clothesline's post stands just inside, and the swing goes
-            // out over the drawbridge.)
-            // The drawbridge: hinged at the town's edge of the ravine, raised while the gates are
-            // barred, then lowered across to the far side.
-            var face = Quaternion.LookRotation(Vector3.left, Vector3.up);   // (z out of town, to the west)
-            var works = kit.Group("WestGateWorks", centre).gameObject.AddComponent<GateWorks>();
-            works.transform.SetParent(root, true);
-            works.transform.rotation = face;
-            float span = (RavineEast - RavineWest) - 0.6f;
-            var pivot = kit.Group("Drawbridge", centre);
-            pivot.SetParent(works.transform, false);
-            pivot.localPosition = new Vector3(0f, 0f, (W - RavineEast) + 0.35f);   // (W is a little inside the ravine's edge)
-            pivot.localRotation = Quaternion.identity;
-            var deckMat = PatchworkAssets.Planks(new Color(0.6f, 0.44f, 0.3f));
-            for (int i = 0; i < 6; i++)
-            {
-                var plank = kit.Block(Vector3.zero, new Vector3(way, 0.3f, span / 6f), new Color(0.6f, 0.44f, 0.3f), "DrawbridgeDeck", deckMat);
-                plank.SetParent(pivot, false);
-                plank.localPosition = new Vector3(0f, -0.15f, span * (i + 0.5f) / 6f);
-                plank.localRotation = Quaternion.identity;
-                plank.localScale = new Vector3(way, 0.3f, span / 6f - 0.04f);
-            }
-            var iron = PatchworkAssets.Plain(TownKit.Iron, 0.5f);
-            for (int s = -1; s <= 1; s += 2)
-            {
-                kit.Deco(PrimitiveType.Cube, new Vector3(s * (way * 0.5f - 0.1f), 0.12f, span * 0.5f), new Vector3(0.22f, 0.24f, span), PatchworkAssets.Wood(TownKit.DarkWood), default(Vector3), pivot);
-                kit.Deco(PrimitiveType.Cylinder, new Vector3(s * (way * 0.5f - 0.1f), 0.2f, span - 0.4f), new Vector3(0.3f, 0.08f, 0.3f), iron, new Vector3(0f, 0f, 90f), pivot);
-            }
-            works.Bridge = pivot;
-            works.BridgeUpAngle = -86f;
-            works.Leaves = new Transform[0];
-            // (The raised bridge is the door; it blocks the swing too, until it's down.)
-            works.Blockers = new[] { Blocker(works.transform, new Vector3(0f, 3f, 0.2f), new Vector3(way, 6f, 0.5f)) };
+            // Oak doors across the opening, opening inwards (the clothesline's post stands just
+            // inside, clear of their swing; no arch, so the swing goes out over the top).
+            GateDoors(kit, root, centre, Quaternion.LookRotation(Vector3.left, Vector3.up), way, 4.4f, 0f, true, false, 0f, "West Gate");
+            var trim = PatchworkAssets.Wood(new Color(0.36f, 0.24f, 0.16f));
+            foreach (int s in new[] { -1, 1 })
+                kit.Deco(PrimitiveType.Cube, centre + Vector3.forward * s * (way * 0.5f + 0.12f) + Vector3.up * 2.3f, new Vector3(0.5f, 4.6f, 0.3f), trim);
+            // A landing outside, on the lip of the ravine, where the ravine steps come up.
+            kit.Block(centre + new Vector3(-0.9f, -0.15f, 0f), new Vector3(1.2f, 0.3f, way + 1.2f), new Color(0.72f, 0.7f, 0.66f), "WestGateSill", PatchworkAssets.Cobble(new Color(0.72f, 0.7f, 0.66f)));
             kit.Info.MapPins.Add(new MapPin("West Gate", centre, MapPin.Kind.Area));
         }
 
@@ -175,6 +149,7 @@ namespace Patchwork
 
         static void BarredGate(LevelKit kit)
         {
+            RoomBegin(kit);
             var go = new GameObject("GateQuest");
             go.transform.SetParent(kit.Root, false);
             var quest = go.AddComponent<GateQuest>();
@@ -207,18 +182,19 @@ namespace Patchwork
             var ribbons = new List<RibbonPickup>();
             Vector3 side = Vector3.Cross(Vector3.up, toRoad);
             Vector3 p;
-            if (ClearArea(green + side * 14f - toRoad * 4f, 2.6f, out p))
+            if (RoomFor(green + side * 17f - toRoad * 4f, 3.6f, out p, 2f, 2.5f))
             {
                 Haystack(kit, p, 1.6f);
-                for (int k = 0; k < 2; k++) TownKit.Crate(kit, p + side * (-2.6f + k * 0.2f) - toRoad * (k * 0.9f) + Vector3.up * (k * 0.9f), 0.9f, 15f * k);
+                // (Two crates to climb, stepped up against the stack on the side away from the green.)
+                for (int k = 0; k < 2; k++) TownKit.Crate(kit, p + side * (2.5f - k * 0.9f) + Vector3.up * (k * 0.9f), 0.9f, 15f * k);
                 ribbons.Add(LostRibbon(kit, p + Vector3.up * 3.4f, ribbons.Count));
             }
-            if (ClearArea(green - side * 14f - toRoad * 3f, 2.4f, out p))
+            if (RoomFor(green - side * 17f - toRoad * 3f, 3.4f, out p, 2f, 2.5f))
             {
                 HayWagon(kit, p, Mathf.Atan2(side.x, side.z) * Mathf.Rad2Deg);
                 ribbons.Add(LostRibbon(kit, p + Vector3.up * 2.9f, ribbons.Count));
             }
-            if (ClearArea(green - toRoad * 13f, 3f, out p))
+            if (RoomFor(green - toRoad * 16f, 3.8f, out p, 2f, 2.5f))
             {
                 PearTree(kit, p);
                 ribbons.Add(LostRibbon(kit, p + new Vector3(0.6f, 5.3f, 0.4f), ribbons.Count));

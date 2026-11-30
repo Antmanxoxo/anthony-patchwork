@@ -246,6 +246,8 @@ namespace Patchwork
                     float yaw = Mathf.Round(Mathf.Atan2(face.x, face.y) * Mathf.Rad2Deg / 90f) * 90f;
                     float r = stall ? 2.2f : 4.4f;
                     if (Vector3.Distance(at, MainGate) < 28f || OuterWallDistance(at) < 14f) continue;
+                    // (Nor up against the windmill, whose sails sweep low, nor the market green.)
+                    if (Flat(at - WindmillAt) < 13f + r || (HamletWell.HasValue && Flat(at - HamletWell.Value) < 10.5f + r)) continue;
                     if (Physics.CheckBox(at + Vector3.up * 1.6f, new Vector3(r, 1.3f, r), Quaternion.identity, mask, QueryTriggerInteraction.Ignore)) continue;
                     if (Taken(at, r) || RiverEdgeDistance(at) < r + 2f) continue;
                     Take(at, r);
@@ -309,30 +311,31 @@ namespace Patchwork
             bool ok = false;
             foreach (int s in new[] { 1, -1 })
             {
-                Vector2 q = p + n * s * 12f;
+                Vector2 q = p + n * s * 14f;
                 var at = new Vector3(q.x, 0f, q.y);
-                if (Physics.CheckBox(at + Vector3.up * 1.6f, new Vector3(7f, 1.3f, 7f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore)) continue;
-                if (Taken(at, 7f) || RiverEdgeDistance(at) < 10f || OuterWallDistance(at) < 16f) continue;
+                if (Physics.CheckBox(at + Vector3.up * 1.6f, new Vector3(9f, 1.3f, 9f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore)) continue;
+                if (Taken(at, 9f) || RiverEdgeDistance(at) < 12f || OuterWallDistance(at) < 16f || Flat(at - WindmillAt) < 18f) continue;
                 c = at;
                 ok = true;
                 break;
             }
             if (!ok) { Debug.Log("[Level1] No room for Gate Hamlet's market green."); return; }
-            Take(c, 7.5f);
-            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.03f, new Vector3(15f, 0.02f, 15f), PatchworkAssets.Felt(new Color(0.78f, 0.74f, 0.52f)));
-            ClearGrass(c, 7f);
+            Take(c, 9.5f);
+            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.03f, new Vector3(19f, 0.02f, 19f), PatchworkAssets.Felt(new Color(0.78f, 0.74f, 0.52f)));
+            ClearGrass(c, 9f);
             TownWell(kit, c);
             HamletWell = c;
             Color[] stripes = { LevelKit.Palette.Rose, LevelKit.Palette.Sky, LevelKit.Palette.Butter, LevelKit.Palette.Sage, LevelKit.Palette.Lavender };
-            // Stalls round three sides; the side facing the road stays open.
+            // Four stalls round the far side, with room to walk between them; the side facing the
+            // road stays open.
             Vector3 toRoad = new Vector3(p.x - c.x, 0f, p.y - c.z).normalized;
             float baseYaw = Mathf.Atan2(toRoad.x, toRoad.z) * Mathf.Rad2Deg;
             var poles = new List<Vector3>();
-            for (int k = 0; k < 5; k++)
+            for (int k = 0; k < 4; k++)
             {
-                float a = baseYaw + 180f + (k - 2) * 42f;
+                float a = baseYaw + 180f + (k - 1.5f) * 52f;
                 Vector3 dir = Quaternion.Euler(0f, a, 0f) * Vector3.forward;
-                Vector3 at = c + dir * 6f;
+                Vector3 at = c + dir * 7.4f;
                 MarketStall(kit, at, a + 180f, stripes[k % stripes.Length], k % 4);
                 poles.Add(at + Vector3.up * 2.6f);
             }
@@ -341,7 +344,7 @@ namespace Patchwork
             for (int s = -1; s <= 1; s += 2)
             {
                 float a = baseYaw + s * 60f;
-                Vector3 at = c + Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4.2f;
+                Vector3 at = c + Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4.8f;
                 TownKit.Bench(kit, at, a + 180f);
             }
             kit.Info.MapPins.Add(new MapPin("Market Green", c));

@@ -479,7 +479,7 @@ namespace Patchwork
             AlphabetBlock(kit, new Vector3(79.5f, 7.5f, 78.5f) + ToyCorner, 5f, -15f, new Color(0.95f, 0.55f, 0.4f), new Color(0.98f, 0.9f, 0.75f), 1);
             kit.ThreadLine(new Vector3(79f, 10.8f, 78.5f) + ToyCorner, new Vector3(80f, 10.8f, 78.5f) + ToyCorner, 2);
             AlphabetBlock(kit, new Vector3(-30f, 1.5f, 84f), 3f, 30f, new Color(0.35f, 0.55f, 0.85f), new Color(0.98f, 0.9f, 0.75f), 2);
-            AlphabetBlock(kit, new Vector3(64f, 1.5f, -84f), 3f, -20f, new Color(0.85f, 0.35f, 0.35f), new Color(0.98f, 0.9f, 0.75f), 3);
+            AlphabetBlock(kit, new Vector3(51f, 1.5f, -86f), 3f, -20f, new Color(0.85f, 0.35f, 0.35f), new Color(0.98f, 0.9f, 0.75f), 3);
 
             // Crayons leaning on the walls.
             Color[] crayons = { new Color(0.85f, 0.25f, 0.3f), new Color(0.3f, 0.5f, 0.9f), new Color(0.95f, 0.8f, 0.25f), new Color(0.4f, 0.7f, 0.4f), new Color(0.6f, 0.4f, 0.8f) };
