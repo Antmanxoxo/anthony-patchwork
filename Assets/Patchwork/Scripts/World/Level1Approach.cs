@@ -23,8 +23,13 @@ namespace Patchwork
                 if (roadIn == null)
                     roadIn = Smooth(new[]
                     {
-                        new Vector2(SpawnPoint.x, SpawnPoint.z + 3f), new Vector2(106f, -123f), new Vector2(102f, -113f), new Vector2(94f, -102f),
-                        new Vector2(84f, -91f), new Vector2(72f, -80f), new Vector2(62f, -71.5f), new Vector2(MainGate.x, MainGate.z + 1.5f),
+                        // West from the Landing Meadow along the river's south bank...
+                        new Vector2(SpawnPoint.x, SpawnPoint.z + 3.5f), new Vector2(110f, -131.5f), new Vector2(100f, -133.5f), new Vector2(90f, -137f),
+                        new Vector2(82f, -140f), new Vector2(77.5f, -140f),
+                        // ...north over the Weft Bridge (kept straight for the bridge)...
+                        new Vector2(76.6f, -134f), new Vector2(76.2f, -127f), new Vector2(75.8f, -120f), new Vector2(75.3f, -112f),
+                        // ...and up through the meadows and Gate Hamlet to the Toybox Gate.
+                        new Vector2(74.5f, -103f), new Vector2(71.5f, -91f), new Vector2(66.5f, -81f), new Vector2(61.5f, -74f), new Vector2(MainGate.x, MainGate.z + 1.5f),
                     }, 3);
                 return roadIn;
             }
@@ -220,8 +225,12 @@ namespace Patchwork
             int built = 0, stalls = 0;
             float total = 0f;
             for (int i = 0; i < road.Length - 1; i++) total += Vector2.Distance(road[i], road[i + 1]);
-            float run = 0f, next = total * 0.62f;
-            for (int i = 1; i < road.Length - 1 && run < total * 0.86f; i++)
+            // The market green first (it has the pick of the spots), then cottages along the road
+            // either side of it, but none of them crowding the gate: the last stretch before the
+            // wall is kept open, the way a town keeps the ground in front of its gate clear.
+            MarketGreen(kit, road, total);
+            float run = 0f, next = total * 0.5f;
+            for (int i = 1; i < road.Length - 1 && run < total * 0.8f; i++)
             {
                 run += Vector2.Distance(road[i - 1], road[i]);
                 if (run < next) continue;
@@ -236,6 +245,7 @@ namespace Patchwork
                     Vector2 face = -n * s;
                     float yaw = Mathf.Round(Mathf.Atan2(face.x, face.y) * Mathf.Rad2Deg / 90f) * 90f;
                     float r = stall ? 2.2f : 4.4f;
+                    if (Vector3.Distance(at, MainGate) < 28f || OuterWallDistance(at) < 14f) continue;
                     if (Physics.CheckBox(at + Vector3.up * 1.6f, new Vector3(r, 1.3f, r), Quaternion.identity, mask, QueryTriggerInteraction.Ignore)) continue;
                     if (Taken(at, r) || RiverEdgeDistance(at) < r + 2f) continue;
                     Take(at, r);
@@ -255,17 +265,86 @@ namespace Patchwork
                     built++;
                 }
             }
-            // The hamlet's well, on the bend nearest the gate.
-            Vector2 w = road[Mathf.Clamp(Mathf.RoundToInt(road.Length * 0.8f), 1, road.Length - 2)];
-            Vector2 wd = (road[Mathf.Clamp(Mathf.RoundToInt(road.Length * 0.8f) + 1, 1, road.Length - 1)] - w).normalized;
-            Vector2 wq = w + new Vector2(-wd.y, wd.x) * -5.5f;
-            var wellAt = new Vector3(wq.x, 0f, wq.y);
-            if (!Physics.CheckBox(wellAt + Vector3.up * 1.4f, new Vector3(1.6f, 1.2f, 1.6f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore) && !Taken(wellAt, 2f))
+            Vector2 pin, pd;
+            RoadAt(road, 0.68f, out pin, out pd);
+            kit.Info.MapPins.Add(new MapPin("Gate Hamlet", new Vector3(pin.x, 0f, pin.y), MapPin.Kind.Area));
+        }
+
+        // A point a fraction of the way along a path (by distance), and the way it's heading there.
+        static void RoadAt(Vector2[] path, float frac, out Vector2 at, out Vector2 dir)
+        {
+            float total = 0f;
+            for (int i = 0; i < path.Length - 1; i++) total += Vector2.Distance(path[i], path[i + 1]);
+            float want = total * Mathf.Clamp01(frac), run = 0f;
+            for (int i = 0; i < path.Length - 1; i++)
             {
-                Take(wellAt, 2f);
-                TownWell(kit, wellAt);
+                float seg = Vector2.Distance(path[i], path[i + 1]);
+                if (run + seg >= want || i == path.Length - 2)
+                {
+                    dir = (path[i + 1] - path[i]).normalized;
+                    at = Vector2.Lerp(path[i], path[i + 1], seg > 0f ? Mathf.Clamp01((want - run) / seg) : 0f);
+                    return;
+                }
+                run += seg;
             }
-            kit.Info.MapPins.Add(new MapPin("Gate Hamlet", new Vector3(road[Mathf.RoundToInt(road.Length * 0.78f)].x, 0f, road[Mathf.RoundToInt(road.Length * 0.78f)].y), MapPin.Kind.Area));
+            at = path[0];
+            dir = Vector2.up;
+        }
+
+        // Where Gate Hamlet's well ended up (the Wishing Well goes down it), if it was built.
+        internal static Vector3? HamletWell;
+
+        // Gate Hamlet's market green: a patch of trodden grass beside the road, well back from the
+        // town wall, with the well in the middle, stalls round it facing in, bunting between their
+        // poles and a bench or two. (It used to be a few stalls squeezed in by the gate.)
+        static void MarketGreen(LevelKit kit, Vector2[] road, float total)
+        {
+            HamletWell = null;
+            Vector2 p, d;
+            RoadAt(road, 0.64f, out p, out d);
+            Vector2 n = new Vector2(-d.y, d.x);
+            int mask = ~(1 << 2);
+            // The side of the road with room (the green wants about 15 m across).
+            Vector3 c = Vector3.zero;
+            bool ok = false;
+            foreach (int s in new[] { 1, -1 })
+            {
+                Vector2 q = p + n * s * 12f;
+                var at = new Vector3(q.x, 0f, q.y);
+                if (Physics.CheckBox(at + Vector3.up * 1.6f, new Vector3(7f, 1.3f, 7f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore)) continue;
+                if (Taken(at, 7f) || RiverEdgeDistance(at) < 10f || OuterWallDistance(at) < 16f) continue;
+                c = at;
+                ok = true;
+                break;
+            }
+            if (!ok) { Debug.Log("[Level1] No room for Gate Hamlet's market green."); return; }
+            Take(c, 7.5f);
+            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.03f, new Vector3(15f, 0.02f, 15f), PatchworkAssets.Felt(new Color(0.78f, 0.74f, 0.52f)));
+            ClearGrass(c, 7f);
+            TownWell(kit, c);
+            HamletWell = c;
+            Color[] stripes = { LevelKit.Palette.Rose, LevelKit.Palette.Sky, LevelKit.Palette.Butter, LevelKit.Palette.Sage, LevelKit.Palette.Lavender };
+            // Stalls round three sides; the side facing the road stays open.
+            Vector3 toRoad = new Vector3(p.x - c.x, 0f, p.y - c.z).normalized;
+            float baseYaw = Mathf.Atan2(toRoad.x, toRoad.z) * Mathf.Rad2Deg;
+            var poles = new List<Vector3>();
+            for (int k = 0; k < 5; k++)
+            {
+                float a = baseYaw + 180f + (k - 2) * 42f;
+                Vector3 dir = Quaternion.Euler(0f, a, 0f) * Vector3.forward;
+                Vector3 at = c + dir * 6f;
+                MarketStall(kit, at, a + 180f, stripes[k % stripes.Length], k % 4);
+                poles.Add(at + Vector3.up * 2.6f);
+            }
+            for (int k = 0; k < poles.Count - 1; k++) kit.Bunting(poles[k], poles[k + 1], stripes);
+            // Benches facing the well, either side of the way in.
+            for (int s = -1; s <= 1; s += 2)
+            {
+                float a = baseYaw + s * 60f;
+                Vector3 at = c + Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4.2f;
+                TownKit.Bench(kit, at, a + 180f);
+            }
+            kit.Info.MapPins.Add(new MapPin("Market Green", c));
         }
 
         // Hedged fields either side of the road and along the toybox's east side: soil with rows
@@ -283,30 +362,30 @@ namespace Patchwork
                 PatchworkAssets.Felt(new Color(0.4f, 0.62f, 0.34f)),    // leaves
             };
             // (x0, z0, x1, z1): kept clear of the road, the river and the town wall.
+            // (Big, proper fields now: each is tried at full size and, if something's in the way,
+            // drawn in a couple of metres at a time until it fits.)
             var plots = new[]
             {
-                new Vector4(112f, -104f, 138f, -86f), new Vector4(118f, -58f, 144f, -36f),
-                new Vector4(130f, -30f, 146f, -6f), new Vector4(122f, 0f, 144f, 22f), new Vector4(80f, 118f, 104f, 140f),
-                new Vector4(110f, 118f, 140f, 140f),
+                new Vector4(110f, -105f, 146f, -80f), new Vector4(114f, -61f, 146f, -32f),
+                new Vector4(122f, -28f, 146f, -3f), new Vector4(119f, 2f, 146f, 28f), new Vector4(72f, 116f, 106f, 146f),
+                new Vector4(110f, 110f, 146f, 146f),
             };
             int field = 0;
             BuiltFields.Clear();
             BuiltFieldKinds.Clear();
-            foreach (var f in plots)
+            foreach (var full in plots)
             {
+                Vector4 f = full;
+                bool blocked = true;
+                for (int inset = 0; inset <= 6 && blocked; inset++)
+                {
+                    f = new Vector4(full.x + inset * 2f, full.y + inset * 2f, full.z - inset * 2f, full.w - inset * 2f);
+                    if (f.z - f.x < 14f || f.w - f.y < 12f) break;
+                    blocked = FieldBlocked(f);
+                }
+                if (blocked) continue;
                 var c = new Vector3((f.x + f.z) * 0.5f, 0f, (f.y + f.w) * 0.5f);
                 var size = new Vector2(f.z - f.x, f.w - f.y);
-                // Not if the river, the road or anything solid is in the way.
-                bool blocked = false;
-                for (float x = f.x; x <= f.z && !blocked; x += 3f)
-                    for (float z = f.y; z <= f.w && !blocked; z += 3f)
-                    {
-                        var p = new Vector3(x, 0f, z);
-                        if (RiverEdgeDistance(p) < 3f) blocked = true;
-                        float t;
-                        if (PathDistance(new Vector2(x, z), RoadIn, out t) < 5f || OnTrack(p, 1f) || NearLane(p, 0.5f)) blocked = true;
-                    }
-                if (blocked || Physics.CheckBox(c + Vector3.up * 1.6f, new Vector3(size.x * 0.5f, 1.3f, size.y * 0.5f), Quaternion.identity, ~(1 << 2), QueryTriggerInteraction.Ignore)) continue;
                 kit.Block(c + Vector3.up * 0.02f, new Vector3(size.x, 0.1f, size.y), new Color(0.6f, 0.44f, 0.32f), "FieldSoil", soil);
                 // Hedges round three sides, a gap in the fourth.
                 Hedge(kit, new Vector3(f.x, 0f, f.y), new Vector3(f.z, 0f, f.y));
@@ -331,6 +410,30 @@ namespace Patchwork
             for (int i = 0; i < crops.Length; i++) crops[i].Build(g, "Crops", cropMats[i], i != 1);
         }
 
+        // Is p in (or within pad of) one of the fields?
+        static bool InField(Vector3 p, float pad)
+        {
+            foreach (var f in BuiltFields)
+                if (p.x > f.x - pad && p.x < f.z + pad && p.z > f.y - pad && p.z < f.w + pad) return true;
+            return false;
+        }
+
+        // Is anything in the way of a field here: the river, the road, a lane or track, or
+        // anything solid?
+        static bool FieldBlocked(Vector4 f)
+        {
+            for (float x = f.x; x <= f.z; x += 3f)
+                for (float z = f.y; z <= f.w; z += 3f)
+                {
+                    var p = new Vector3(x, 0f, z);
+                    if (RiverEdgeDistance(p) < 3f) return true;
+                    float t;
+                    if (PathDistance(new Vector2(x, z), RoadIn, out t) < 5f || OnTrack(p, 1f) || NearLane(p, 0.5f)) return true;
+                }
+            var c = new Vector3((f.x + f.z) * 0.5f, 0f, (f.y + f.w) * 0.5f);
+            return Physics.CheckBox(c + Vector3.up * 1.6f, new Vector3((f.z - f.x) * 0.5f, 1.3f, (f.w - f.y) * 0.5f), Quaternion.identity, ~(1 << 2), QueryTriggerInteraction.Ignore);
+        }
+
         // The land the bigger toybox opened up all round the old one.
         static void NewLand(LevelKit kit)
         {
@@ -338,7 +441,7 @@ namespace Patchwork
             System.Func<float> R = () => (float)rng.NextDouble();
             int mask = ~(1 << 2);
             System.Func<Vector3, float, bool> clear = (p, r) =>
-                !Physics.CheckSphere(p + Vector3.up * (r + 0.3f), r, mask, QueryTriggerInteraction.Ignore) && !Taken(p, r) && RiverEdgeDistance(p) > r + 2f && !OnTrack(p, r) && !NearLane(p, r);
+                !Physics.CheckSphere(p + Vector3.up * (r + 0.3f), r, mask, QueryTriggerInteraction.Ignore) && !Taken(p, r) && RiverEdgeDistance(p) > r + 2f && !OnTrack(p, r) && !NearLane(p, r) && !InField(p, r);
             Color[] greens = { new Color(0.34f, 0.52f, 0.3f), new Color(0.4f, 0.58f, 0.32f), new Color(0.3f, 0.48f, 0.34f) };
             // The wood carries on west and south-west, right up to the toybox walls.
             for (int i = 0; i < 240; i++)
@@ -362,7 +465,7 @@ namespace Patchwork
                 Vector3 p = new Vector3(Half - 36f + R() * 30f, 0f, -Half + 6f + R() * (Half * 2f - 12f));
                 if (RiverEdgeDistance(p) < 2f) continue;
                 if (i % 8 == 0) { if (clear(p, 2f)) PomTree(kit, p, 5f + R() * 3f, greens[i % greens.Length]); }
-                else if (!Physics.CheckSphere(p + Vector3.up * 0.5f, 0.3f, mask, QueryTriggerInteraction.Ignore)) kit.Flower(p, FlowerColors[i % FlowerColors.Length]);
+                else if (!InField(p, 0.5f) && !Physics.CheckSphere(p + Vector3.up * 0.5f, 0.3f, mask, QueryTriggerInteraction.Ignore)) kit.Flower(p, FlowerColors[i % FlowerColors.Length]);
             }
         }
     }

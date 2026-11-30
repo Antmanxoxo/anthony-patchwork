@@ -26,6 +26,7 @@ namespace Patchwork
         {
             yield return new WaitForSeconds(1.5f);
             if (game == null || game.Level == null) yield break;
+            LevelPhotos.Take(game);
             var sb = new StringBuilder();
             var player = game.Player != null ? game.Player.transform : null;
             var renderers = new List<MeshRenderer>();

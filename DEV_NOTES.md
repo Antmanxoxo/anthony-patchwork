@@ -1036,6 +1036,37 @@ Stuff I need to remember about how Patchwork is put together.
   - **The ox-cart** gets a `Bumper` and a `Carrier`, so it can be ridden.
   - **Thermals** are `WindUpdraft` volumes (16 m over the smithy chimney, 14 m over the mound) with 25-point bubbles at the top.
 
+- **Level photos (Core/LevelPhotos.cs, editor only).**
+  - `LevelAudit` calls `LevelPhotos.Take` 1.5 s into Play mode. It writes `Logs/patchwork_photo_<level>_<name>.jpg`.
+  - The top-down shots use a perspective camera 1500 m up with a narrow lens, with the near clip set to see only below 60 m (no nursery ceiling). A true orthographic camera broke the outline effect and came out blue.
+  - Level 1 also gets angled views, listed in `Take`.
+- **The way in (Approach / Expansion).**
+  - `SpawnPoint` is (118, -135) and `PodLanding` is (118, -140).
+  - `RoadIn` runs west along the south bank to (77.5, -140), straight north over the river at x 76 (the bridge's 23 m span is kept straight), then up to the gate.
+  - `WindmillAt` is (58, -106). The Lookout Oak is looked for near (136, -128).
+  - `NearLane` now also keeps things 3.8 m plus their radius off `RoadIn`, so anything placed with `ClearArea` or `NewLand` avoids the road.
+  - `RoadAt(path, frac)` gives the point a fraction of the way along a path by distance (not by point index).
+- **Gate Hamlet.**
+  - Cottages and stalls go from 50 to 80% of the road. They never come within 28 m of `MainGate` or 14 m of the outer wall.
+  - `MarketGreen` is at 64% of the road, 12 m to whichever side has room. Its well is `HamletWell`, which `WishingWell` now uses.
+- **Gates (Level1Gates.cs, GateWorks.cs).**
+  - `GateLock.Open` is the hint key `L1_gate_open`.
+  - `GateWorks` animates door leaves (local Y, ±92° inwards), a grille or portcullis (rising `GrilleRise`) and a drawbridge (local X from `BridgeUpAngle` to 0), and turns off its `Blockers` once open. A gate that isn't `Lockable` starts open.
+  - `GateDoors(kit, parent, centre, face, way, height, doorZ, lockable, portcullis, grilleZ, name)`: `face`'s z points out of town.
+  - The calls are in `Gatehouse`, `GrandGate`, `Postern` and `WaterGate` (`WaterGrille`), plus `PosternDoors` for the old wall's gaps and `WestGate` for the ravine stretch: walls from z 18.5 to 5.9 and -2.9 to -22.5, a 5.4 m drawbridge at z 1.5.
+- **The Barred Gate (`BarredGate`, `GateQuest`).**
+  - The NPCs are Gatewarden Bolt and Watchman Rivet outside `MainGate`, and Dame Bobbin on the green.
+  - The three `RibbonPickup`s each have a `RibbonKnock` (a `FormChore`). Their keys are `L1_gate_ribbon_<i>`, `L1_gate_talked`, `L1_gate_dame` and `L1_gate_favour`.
+  - The quest unlocks itself if the save already has band pieces, gifts or the level complete, or if the player is ever `InTown` while it's locked.
+  - `Level1Guide.Objective`, `ObjectiveTarget` and `BuildLog` defer to it while locked.
+- **Fields.** The plots are bigger. Each one is tried at full size, then inset 2 m at a time (up to 6 times) until `FieldBlocked` is false. `InField` keeps `NewLand`'s trees and flowers out.
+- **Far corners (Level1FarCorners.cs, FarCornerToys.cs).** `CornerCountry` runs after `BarredGate`:
+  - `OldAbbey` is near (-112, 114).
+  - `ThimbleStones` is near (-86, 137). `ThimbleRing` has a 24 s window, and its key is `L1_thimbles_done`.
+  - `FleeceFold` is near (-128, 76) and uses `ToyCritter.Sheep`.
+  - `MayFair` is near (128, 66), with `FrayPotShy` and `HighStriker` (move 2 rings it).
+  - The two new Storyteller remarks (abbey, mayfair) aren't voiced yet.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

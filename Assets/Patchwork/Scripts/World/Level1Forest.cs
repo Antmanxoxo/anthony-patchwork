@@ -36,6 +36,9 @@ namespace Patchwork
 
         static bool NearLane(Vector3 p, float r)
         {
+            // The King's Road is wider than any lane (5 m, with its verges).
+            float t;
+            if (PathDistance(new Vector2(p.x, p.z), RoadIn, out t) < r + 3.8f) return true;
             foreach (var line in lanes)
                 for (int i = 0; i < line.Length - 1; i++)
                 {

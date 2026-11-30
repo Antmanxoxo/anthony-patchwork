@@ -6,12 +6,12 @@ namespace Patchwork
     // Landmarks out in the countryside round the town, in the new land the bigger toybox opened:
     //   - the Lists: a proper tournament ground south of the orchard, with the tilt barrier,
     //     a stand under a striped awning, knights' pavilions, banners and a spinning quintain
-    //   - the windmill on the fields by the Pod's meadow, the first thing you see turning
+    //   - the windmill on the rise by the King's Road, just over the Weft Bridge, turning as you come up
     //   - the Weft Mill, a little watermill on the river's long bend
     public static partial class Level1Builder
     {
         internal static Spinner WindmillSails;   // (the Barony's becalmed-mill trouble stops and starts them)
-        static readonly Vector3 ListsAt = new Vector3(-2f, 0f, -139f), WindmillAt = new Vector3(88f, 0f, -141f);
+        static readonly Vector3 ListsAt = new Vector3(-2f, 0f, -139f), WindmillAt = new Vector3(58f, 0f, -106f);
 
         static void Countryside(LevelKit kit)
         {

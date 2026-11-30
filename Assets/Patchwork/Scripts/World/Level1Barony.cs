@@ -307,13 +307,21 @@ namespace Patchwork
             // An ox-cart up one side of the road and back down the other, stopping short of the gate.
             var there = new List<Vector3>();
             var back = new List<Vector3>();
-            for (int i = 2; i < road.Length - 4; i++)
+            for (int i = 2; i < road.Length - 14; i++)   // (turning back well short of the gate)
             {
                 Vector2 d = (road[i + 1] - road[i - 1]).normalized, side = new Vector2(d.y, -d.x);
                 there.Add(new Vector3(road[i].x + side.x * 1.1f, 0.05f, road[i].y + side.y * 1.1f));
                 back.Insert(0, new Vector3(road[i].x - side.x * 1.1f, 0.05f, road[i].y - side.y * 1.1f));
             }
             there.AddRange(back);
+            // (Up and over the bridge's hump, not through it.)
+            for (int i = 0; i < there.Count; i++)
+            {
+                RaycastHit hit;
+                Vector3 q = there[i];
+                if (Physics.Raycast(new Vector3(q.x, 6f, q.z), Vector3.down, out hit, 8f, ~(1 << 2), QueryTriggerInteraction.Ignore) && hit.point.y > 0.1f && hit.point.y < 2.2f)
+                    there[i] = new Vector3(q.x, hit.point.y + 0.03f, q.z);
+            }
             var cart = kit.Group("OxCart", there[0]);
             OxCart = cart;
             Ox(kit, cart, new Vector3(0f, 0f, 2.2f));

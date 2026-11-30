@@ -73,6 +73,7 @@ namespace Patchwork
         public string Objective()
         {
             if (Done) return "Toybox Town is mended! Lost wedding presents found: " + Level1Director.GiftCount() + " of " + Level1Director.GiftIds.Length + ".";
+            if (!GateLock.Open && GateQuest.Instance != null) return GateQuest.Instance.Objective();
             int n = Level1Director.BandCount();
             if (n >= 3) return "The whole band is back. Go and tell Mayor Bramblebutton!";
             var p = NextPiece();
@@ -90,6 +91,7 @@ namespace Patchwork
             at = Vector3.zero;
             label = null;
             if (Done || Director == null) return false;
+            if (!GateLock.Open && GateQuest.Instance != null) return GateQuest.Instance.Target(out at, out label);
             if (Level1Director.BandCount() >= 3)
             {
                 if (Director.Mayor == null) return false;
@@ -164,6 +166,7 @@ namespace Patchwork
                 log.Add(e);
             }
 
+            GateQuest.Log(log);
             SideQuests(log);
             BaronyDoings.Log(log);
 

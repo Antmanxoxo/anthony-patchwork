@@ -76,6 +76,11 @@ namespace Patchwork
             WallTower(kit, root, new Vector3(15.5f, 0f, N), 1.6f, 5.8f, true);
             WallTower(kit, root, new Vector3(24f, 0f, N), 1.8f, 6.4f, false);
             Gatehouse(kit, root, new Vector3(0f, 0f, N), true, 9.2f, "Castle Gate");
+            // The ravine crossings' posterns, shut while the gates are barred.
+            PosternDoors(kit, root, new Vector3(W, 0f, TapeZ), false, 2.3f, "Tape Postern");
+            PosternDoors(kit, root, new Vector3(W, 0f, StonesZ), false, 2.3f, "Stones Postern");
+            // The west street's open stretch above the ravine: walled up, with the West Gate.
+            WestGate(kit, root);
 
             // South, behind Chimney Lane: the old spire stands in the wall as one of its towers,
             // with the South Gate east of it and a postern to the west.
@@ -87,6 +92,7 @@ namespace Patchwork
             WallTower(kit, root, new Vector3(-18.5f, 0f, S), 1.2f, 5.2f, false);
             WallTower(kit, root, new Vector3(22f, 0f, S), 1.6f, 5.8f, true);
             Gatehouse(kit, root, new Vector3(10f, 0f, S), true, 9.2f, "South Gate");
+            PosternDoors(kit, root, new Vector3(-22f, 0f, S), true, 4.4f, "South Postern");
 
             // The guide's map and the Storyteller know where the gates are.
             var pins = kit.Info.MapPins;
@@ -217,6 +223,8 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, -0.05f, 0.1f), new Vector3(0.46f, 0.04f, 0.46f), PatchworkAssets.Felt(LevelKit.Palette.Rose), new Vector3(90f, 0f, 0f), shield);
                 kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.05f, 0.14f), new Vector3(0.08f, 0.95f, 0.03f), PatchworkAssets.Plain(new Color(0.85f, 0.86f, 0.9f), 0.8f), new Vector3(0f, 0f, 35f), shield);
             }
+            // Oak doors (the Castle Gate is inside the town, so it always stands open).
+            GateDoors(kit, g, centre, Quaternion.LookRotation(outward, Vector3.up), inner - 0.2f, clear, -(WallThick * 0.5f + 0.2f), name != "Castle Gate", false, 0f, name);
             // Banners hanging from the arch on the way-in side.
             for (int s = -1; s <= 1; s += 2)
             {
@@ -497,6 +505,9 @@ namespace Patchwork
             // Lanterns on brackets either side of the way through, on the outside face.
             for (int s = -1; s <= 1; s += 2)
                 TownKit.StreetLamp(kit, W(s * (way * 0.5f + pier + 0.9f), 0f, depth * 0.5f + 1.3f));
+            // Oak doors at the town end of the passage, and on the Toybox Gate a portcullis that
+            // comes down at the outer end.
+            GateDoors(kit, g, centre, Quaternion.LookRotation(outward, Vector3.up), way - 0.1f, clear, -depth * 0.5f + 0.35f, true, name == "Toybox Gate", depth * 0.3f, name, Mathf.Min(beam - 0.2f, clear - 1.2f));
             ClearGrass(centre, span * 0.5f);
         }
 
@@ -511,6 +522,9 @@ namespace Patchwork
             lintel.rotation = rot;
             lintel.SetParent(root, true);
             kit.Deco(PrimitiveType.Cube, centre + Vector3.up * (OuterHeight + 0.45f), new Vector3(OuterThick + 0.04f, 0.9f, 0.8f), capRed, new Vector3(0f, yaw, 0f), root);
+            Vector3 outward = rot * Vector3.right;
+            if (InTown(centre + outward * 3f)) outward = -outward;
+            GateDoors(kit, root, centre, Quaternion.LookRotation(outward, Vector3.up), 2.2f, OuterHeight - 1.9f, 0f, true, false, 0f, "Farm Postern");
         }
 
         // Where the wall crosses the canal: an arch over the water, high enough for a swimmer
@@ -532,6 +546,7 @@ namespace Patchwork
             for (int i = 0; i < Mathf.FloorToInt(len / 1.5f); i++)
                 kit.Deco(PrimitiveType.Cube, centre + along * (-len * 0.5f + 0.75f + i * 1.5f) + Vector3.up * (OuterHeight + 0.45f), new Vector3(OuterThick + 0.04f, 0.9f, 0.8f), i % 2 == 0 ? capRed : capBlue, new Vector3(0f, yaw, 0f), root);
             TownKit.Solid(kit, centre + Vector3.up * (OuterHeight + 0.45f), new Vector3(OuterThick, 0.9f, len), yaw);
+            WaterGrille(kit, root, centre, yaw, len - 0.6f, bottom);
             // Piers on the quays (not where an old corner tower already stands).
             var oldCorner = new Vector3(CanalWest - 2.15f, 0f, WallSouth);
             for (int s = -1; s <= 1; s += 2)

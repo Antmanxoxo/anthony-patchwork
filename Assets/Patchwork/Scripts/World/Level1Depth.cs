@@ -879,7 +879,7 @@ namespace Patchwork
         static void LookoutOak(LevelKit kit)
         {
             Vector3 t;
-            if (!ClearArea(new Vector3(130f, 0f, -133f), 6.5f, out t))
+            if (!ClearArea(new Vector3(136f, 0f, -128f), 6.5f, out t))
             {
                 Debug.Log("[Level1] No clear spot by the Pod's meadow for the Lookout Oak.");
                 return;
@@ -1012,12 +1012,12 @@ namespace Patchwork
         static void WishingWell(LevelKit kit)
         {
             // (Where Hamlet put the well; it's only there if nothing was in the way.)
-            var road = RoadIn;
-            int wi = Mathf.Clamp(Mathf.RoundToInt(road.Length * 0.8f), 1, road.Length - 2);
-            Vector2 w = road[wi];
-            Vector2 wd = (road[Mathf.Clamp(Mathf.RoundToInt(road.Length * 0.8f) + 1, 1, road.Length - 1)] - w).normalized;
-            Vector2 wq = w + new Vector2(-wd.y, wd.x) * -5.5f;
-            var wellAt = new Vector3(wq.x, 0f, wq.y);
+            if (!HamletWell.HasValue)
+            {
+                Debug.Log("[Level1] Gate Hamlet has no well, so no way down to the Wishing Well.");
+                return;
+            }
+            var wellAt = HamletWell.Value;
             bool found = false;
             for (int i = 0; i < kit.Root.childCount && !found; i++)
             {

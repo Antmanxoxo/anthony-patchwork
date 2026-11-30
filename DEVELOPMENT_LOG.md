@@ -4,6 +4,55 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## November 30, 2026
 
+### The way in, the gates, and the far corners
+**The Pod and the King's Road**
+- **The Pod no longer lands at the end of the bridge.** It comes down further into the Landing Meadow, in the south-east corner, with room round it.
+- **The King's Road is about a third longer.** It now runs west along the river's south bank from the meadow, then turns north over the Weft Bridge. The bridge is about 40 m from the Pod now, where it used to start at its door.
+- **The windmill has moved.** It stands on the rise just over the bridge, by the road, turning as you come up.
+- The flower arch, the picnic and the Lookout Oak have moved to fit the new meadow. The South Bank footpath now joins the road.
+- **Trees, fields, critters and the Barony's bits now keep off the road**, as they do off the lanes.
+
+**Gate Hamlet**
+- **No more stalls squashed against the town wall.** The cottages keep well back from the gate, so the ground in front of it is open.
+- **A proper market green** on the way up, with:
+  - the hamlet's well in the middle (the Wishing Well still goes down it)
+  - five stalls round it with bunting between them
+  - benches
+
+**The Barred Gate**
+- **With the Fray about, the watch has barred every gate in Toybox Town.** Gatewarden Bolt won't let anyone in on a wedding day but a wedding guest, and wedding guests wear a favour.
+- **Dame Bobbin on the market green stitches the favours**, but the Fray blew her ribbons all over the hamlet. One is on top of a haystack, one on a hay wagon and one up the old pear tree, each with a way to climb up. A strike or a gust that reaches a ribbon also knocks it down.
+- **Bring her three and she pins a favour on you.** Show it to the Gatewarden, and every gate in town swings open with a fanfare.
+- **Getting in some other way counts too.** A long glide from Spindle Hill or a clever swing gets you in, and the watch opens the gates anyway.
+- Saved games already under way are never shut out.
+- It's the first thing on the quest card and in the quest menu, with the pointer to follow.
+
+**Real gates**
+- **Every gatehouse and postern has oak doors** banded with iron. While the gates are barred they're shut; afterwards they stand open against the sides of the passage. The Castle Gate inside town always stands open.
+- **The Toybox Gate has a portcullis** that's down until the Gatewarden lifts it.
+- **The canal's water gates have grilles** that drop into the water, so you can't swim in either.
+- **The West Gate.** The old open stretch of the west wall over Thread Ravine is now walled up. At the end of the west street there's a West Gate with a drawbridge over the ravine, raised until the gates open, then lowered across to the hill country. The clothesline swing still runs overhead.
+- The tape-measure bridge's postern, the button stones' postern and the south postern all have doors now.
+
+**Bigger fields**
+- **The fields round the farm and along the east side are about half as big again**, and they shrink to fit only where something's in the way.
+- Trees and flowers no longer grow in them.
+
+**The far corners**
+
+The back corners, behind the town as you see it from the Pod, used to be empty meadow.
+- **North-west:**
+  - **The Old Abbey**, the roofless ruin of St. Stitch-the-Elder. It has broken walls and a ring of columns to clamber over, and a 13 m bell tower to climb. Steps go round the outside, there's a beam to swing from as Yarn, and warm air rises in the cloister for Wind. There's a bell to ring and bubbles at the top, and Brother Hem the hermit keeps it.
+  - **The Thimble Stones**, nine giant thimbles in a ring. Light them all before the first goes out.
+  - **Fleece Fold**, a sheep pen with a shepherd's hut and Shepherd Tod.
+- **North-east, the May Fair:**
+  - a maypole with dancers going round it, under striped tents and bunting
+  - Fairwarden Tilly's Fray-pot shy, where you knock all six pots down with any form (Water's squirt is best)
+  - Big Barnaby's ring-the-bell, which only your biggest hit (the third in a row) will ring
+
+**Checking the layout**
+- **A new editor tool photographs the level** each time Level 1 is played in the editor. It saves a top-down map, its four quarters and views of the pod, road, bridge, hamlet, gates, west wall, abbey, May Fair and corners into the Logs folder.
+
 ### A new Toybox Town song: "Market Day in the Barony"
 "The Patchwork Crown" is gone. Toybox Town now plays a cosy village folk dance, the sort the town band would play in Wedding Square on a market morning. It's a lilting jig in 6/8, in G major, about a minute long, and it loops.
 - **The band.** A fiddle carries the tune over a hurdy-gurdy drone, with a bodhran and tambourine, a plucked bass and an accordion going oom-pa, oom-pa underneath.

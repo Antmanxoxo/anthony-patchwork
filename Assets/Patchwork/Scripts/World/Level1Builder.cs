@@ -45,9 +45,9 @@ namespace Patchwork
         // You arrive by Pod, which lands in Landing Meadow, out in the south-east corner of the
         // toybox, and walk into town along the King's Road (see Level1Approach). The square's
         // own checkpoint is where the very first start was.
-        static readonly Vector3 SpawnPoint = new Vector3(108f, 0f, -134f);
-        static readonly Vector3 PodLanding = new Vector3(108f, 0f, -139f);
-        const float SpawnFacing = -38f;   // looking up the road at the town
+        static readonly Vector3 SpawnPoint = new Vector3(118f, 0f, -135f);
+        static readonly Vector3 PodLanding = new Vector3(118f, 0f, -140f);
+        const float SpawnFacing = -62f;   // looking along the road west, towards the bridge and the town
         static readonly Vector3 SquareSpot = new Vector3(0f, 0f, -14f);
         static readonly Vector3 Bandstand = new Vector3(0f, 0f, 7f);
         static readonly Vector3 Tower = new Vector3(0f, 0f, 27f);
@@ -174,6 +174,8 @@ namespace Patchwork
             Countryways(kit);   // fingerposts and names for the ways through the country
             Declutter.Run(kit.Root);   // props built by different parts of the level, kept out of each other
             Barony(kit);        // the fiefs, the fields at work, the road, the smithy, the farmyard (placed round everything else)
+            BarredGate(kit);    // the Gatewarden, Dame Bobbin and her lost ribbons
+            CornerCountry(kit); // the far corners: the abbey ruins and the thimble stones (north-west), the May Fair (north-east)
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");
             ScoreBubbles.Settle(kit);
@@ -1113,7 +1115,7 @@ namespace Patchwork
             var nob = Toy(kit, new Vector3(46f, 0.05f, 4f), -90f, ToyNpc.Kind.Nutcracker, "Nob the Nutcracker", new Color(0.3f, 0.5f, 0.35f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 0.65f, new Color(0.25f, 0.42f, 0.3f));
             nob.Lines = () => new[] { "Since the Fray came there's been a tall thing on the rooftops. Thimble for a hat, eyes on stalks. It just stands there. Watching.", "Crack! Welcome to the canal. Mind the water, it's deep! Only Water Form can swim in it, and my, how fast it goes.", "The Dye Works is locked tighter than a walnut. But there's a drain in its south wall...", "And that toppled teapot by the Tea House? Still spouting. Water Form could ride it." };
             var jack = Toy(kit, new Vector3(-31f, 0.05f, 4f), 90f, ToyNpc.Kind.JackInBox, "Jack", new Color(0.35f, 0.55f, 0.85f), new Color(0.95f, 0.4f, 0.45f), ToyNpc.Instrument.None, 1.2f, new Color(0.35f, 0.5f, 0.8f));
-            jack.Lines = () => new[] { "BOING! Ha! Got you.", "Want to cross the ravine? Swing from the clothesline peg wrapped in pink yarn. Yarn Form only, mind!", "Drop in? No bother. There are steps back up on this side." };
+            jack.Lines = () => new[] { "BOING! Ha! Got you.", "Want to cross the ravine? Swing from the clothesline peg wrapped in pink yarn. Yarn Form only, mind!", "Drop in? No bother. There are steps back up on the far side, by the wood." };
             var thimbleby = Toy(kit, new Vector3(-4f, 0.05f, -34f), 180f, ToyNpc.Kind.RagDoll, "Mrs Thimbleby", new Color(0.55f, 0.45f, 0.75f), new Color(0.6f, 0.4f, 0.3f), ToyNpc.Instrument.None, 1.05f, new Color(0.5f, 0.4f, 0.7f));
             thimbleby.Lines = () => new[] { "Oh, poor Wisp! A great grey gust took him right up onto the weathervane at the end of the lane.", "My laundry's been up on those roofs twice this week. The steam from the vent carries things right up.", "A little cloud like you would float up there like a feather, dear.", "Go gently, mind. He's a nervous little thing. Startle him and he'll bolt for the clouds, and you'll have to follow." };
             var bun = Toy(kit, new Vector3(45.5f, 0.05f, -46.5f), 0f, ToyNpc.Kind.Bunny, "Bun", new Color(0.97f, 0.97f, 0.95f), new Color(0.85f, 0.6f, 0.7f), ToyNpc.Instrument.None, 1.5f, new Color(0.75f, 0.55f, 0.65f));

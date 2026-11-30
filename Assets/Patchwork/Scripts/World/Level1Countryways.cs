@@ -50,8 +50,7 @@ namespace Patchwork
             // The South Bank: the orchard, down behind the Lists' stand, along the river past the
             // Weft Mill and round behind the windmill to the Pod's meadow.
             new[] { new Vector3(0f, 0f, -97.5f), new Vector3(-1f, 0f, -110f), new Vector3(-2f, 0f, -121f), new Vector3(16f, 0f, -121.5f), new Vector3(36f, 0f, -124f),
-                    new Vector3(38f, 0f, -138f), new Vector3(46f, 0f, -142f), new Vector3(62f, 0f, -141f), new Vector3(76f, 0f, -142f), new Vector3(88f, 0f, -147.5f),
-                    new Vector3(100f, 0f, -144f), new Vector3(103f, 0f, -140f) },
+                    new Vector3(38f, 0f, -138f), new Vector3(46f, 0f, -142f), new Vector3(62f, 0f, -141f), new Vector3(71f, 0f, -141.5f) },
             // The Ford Path: the North Gate track, through the orchard, over the Weft Ford and round
             // the north fields to the farm.
             new[] { new Vector3(12.5f, 0f, 138f), new Vector3(28f, 0f, 142f), new Vector3(40f, 0f, 146f), new Vector3(47f, 0f, 133f), new Vector3(60f, 0f, 128f),

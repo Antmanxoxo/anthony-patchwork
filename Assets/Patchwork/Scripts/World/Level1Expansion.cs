@@ -72,7 +72,12 @@ namespace Patchwork
             }
 
             // A welcome arch of flowers where the road starts, and meadow flowers all round.
-            TownKit.FlowerArch(kit, SpawnPoint + new Vector3(-0.9f, 0f, 6.5f), -14f, 4f);
+            {
+                // (Over the road where it sets off west from the meadow.)
+                var road = RoadIn;
+                Vector2 a = road[2], b = road[4], d = (b - a).normalized;
+                TownKit.FlowerArch(kit, new Vector3(a.x, 0f, a.y), Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg, 5.6f);
+            }
             var rng = new System.Random(21);
             for (int i = 0; i < 70; i++)
             {
@@ -87,7 +92,7 @@ namespace Patchwork
             for (int i = 0; i < 6; i++)
                 kit.YarnTree(PodLanding + new Vector3(-22f + i * 7f + (i % 2) * 3f, 0f, -8.5f + (i % 2) * 1.2f), 5f + (i % 3), FlowerColors[i % FlowerColors.Length]);
             // A picnic blanket with a basket, for the view up the road.
-            Vector3 picnic = SpawnPoint + new Vector3(-7f, 0f, 3f);
+            Vector3 picnic = SpawnPoint + new Vector3(7.5f, 0f, 4.5f);
             kit.Deco(PrimitiveType.Cube, picnic + new Vector3(0f, 0.02f, 0f), new Vector3(4f, 0.02f, 3f), PatchworkAssets.Print(PatchworkAssets.PrintKind.Gingham, new Color(0.99f, 0.96f, 0.9f), new Color(0.9f, 0.3f, 0.35f)), new Vector3(0f, 15f, 0f));
             kit.Deco(PrimitiveType.Cube, picnic + new Vector3(0.5f, 0.35f, -0.2f), new Vector3(1f, 0.6f, 0.7f), PatchworkAssets.Wood(new Color(0.8f, 0.6f, 0.4f)), new Vector3(0f, 15f, 0f));
         }
