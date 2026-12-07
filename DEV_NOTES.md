@@ -1074,6 +1074,9 @@ Stuff I need to remember about how Patchwork is put together.
 - Level1Room: RoomBegin(kit) grids the bounds of every renderer standing more than 0.45 m tall. RoomFor(near, r, out at, gap, step, rings) finds a site and takes it; PartFor (Level1FarCorners) finds room for a part of a site, looking only at what's visible. Mark/RoomAdd record new things. Declutter.Run runs a second time after CornerCountry.
 - The Undercroft room is at (370, 0, -262). AbbeyHatch listens to BellRinger.Rung (new event) and saves "L1_abbey_crypt"; CryptCandles saves "L1_crypt_lit".
 
+- Fleece Fold tries near, (-132,48), (-56,134), (-134,134), (-96,70) in turn, r 8, ten rings.
+- To build: Patchwork > Build for Windows. It builds to Builds/Windows and zips it next to that folder (PatchworkBuildChecks).
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

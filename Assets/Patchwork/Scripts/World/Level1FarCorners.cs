@@ -377,7 +377,13 @@ namespace Patchwork
 
         static bool FleeceFold(LevelKit kit, Vector3 near, out Vector3 c)
         {
-            if (!RoomFor(near, 8.5f, out c, 1.2f, 3f, 8)) { Debug.Log("[Level1] No room for Fleece Fold."); return false; }
+            // (Tries round the abbey's corner first, then further along the back of the box.)
+            Vector3[] tries = { near, new Vector3(-132f, 0f, 48f), new Vector3(-56f, 0f, 134f), new Vector3(-134f, 0f, 134f), new Vector3(-96f, 0f, 70f) };
+            bool found = false;
+            c = near;
+            foreach (var t in tries)
+                if (RoomFor(t, 8f, out c, 1f, 3f, 10)) { found = true; break; }
+            if (!found) { Debug.Log("[Level1] No room for Fleece Fold."); return false; }
             ClearGrass(c, 7.5f);
             Wattle(kit, c, 6.5f);
             // (The sheep wander about inside, and scatter if Patch hops in among them.)

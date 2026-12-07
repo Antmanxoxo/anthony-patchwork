@@ -2,6 +2,13 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## December 7, 2026
+
+### Ready for a Windows build
+
+- Checked that the game builds on its own: the level photo and audit tools only run in the Editor, and there's no other editor-only code in the game.
+- Fleece Fold kept finding no room. It now tries four more spots along the back of the box.
+
 ## November 30, 2026
 
 ### Tidying the level, and more to the far corners
