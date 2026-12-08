@@ -86,16 +86,20 @@ namespace Patchwork
         // ----- Cosmetics (independent from forms) -----
         public static int HatIndex
         {
-            get { return Data.hat; }
+            // (A save from when there was a tenth, testing hat goes back to no hat.)
+            get { return Data.hat >= 0 && Data.hat < FormVisuals.HatNames.Length ? Data.hat : 0; }
             set { if (Data.hat != value) { Data.hat = value; dirty = true; } }
         }
 
         // ----- Dev mode: everything unlocked, as many points as you like, no damage -----
-        // (A setting on this computer, not part of the save: turn it off and it's all as it was.)
+        // (A setting on this computer, not part of the save: turn it off and it's all as it was.
+        // Only in the Unity editor and test builds: the finished game never has it, even if it
+        // was left switched on.)
         const string DevKey = "pw_dev_mode";
+        public static bool DevAllowed { get { return Application.isEditor || Debug.isDebugBuild; } }
         public static bool DevMode
         {
-            get { return PlayerPrefs.GetInt(DevKey, 0) == 1; }
+            get { return DevAllowed && PlayerPrefs.GetInt(DevKey, 0) == 1; }
             set { PlayerPrefs.SetInt(DevKey, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
@@ -204,9 +208,6 @@ namespace Patchwork
         {
             if (hat <= 1) return true;
             if (DevMode) return true;
-            // The God Mode Halo is a testing tool: always there in the editor (and in test
-            // builds), never in the finished game.
-            if (hat == FormVisuals.GodHat) return Application.isEditor || Debug.isDebugBuild;
             if (hat >= 5) return Data.unlockedHats.Contains(hat);
             if (hat == 2 || hat == 3)
             {
@@ -229,7 +230,6 @@ namespace Patchwork
                 case 6:
                 case 7: return "Hidden in a prize bubble in Toybox Town.";
                 case 8: return "Somewhere magical, deep in the Whispering Wood.";
-                case FormVisuals.GodHat: return "For testing only (in the Unity editor).";
                 default: return "";
             }
         }

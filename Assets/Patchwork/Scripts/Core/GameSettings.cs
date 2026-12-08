@@ -137,8 +137,9 @@ namespace Patchwork
                 QualitySettings.renderPipeline = runtimePipeline;
             }
             var a = runtimePipeline;
-            a.renderScale = g == 0 ? 0.75f : g == 1 ? 0.9f : 1f;
-            a.upscalingFilter = g == 2 ? UpscalingFilterSelection.Auto : UpscalingFilterSelection.FSR;
+            // (Only Fast renders below full size: Balanced and Best are as sharp as the editor.)
+            a.renderScale = g == 0 ? 0.8f : 1f;
+            a.upscalingFilter = g == 0 ? UpscalingFilterSelection.FSR : UpscalingFilterSelection.Auto;
             a.msaaSampleCount = g == 0 ? 1 : g == 1 ? 2 : 4;
             a.shadowDistance = g == 0 ? 28f : g == 1 ? 40f : 50f;
             a.shadowCascadeCount = g == 0 ? 1 : g == 1 ? 2 : 4;

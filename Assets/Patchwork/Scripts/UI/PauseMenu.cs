@@ -86,7 +86,7 @@ namespace Patchwork
             items.Add(Item.Prompts);
             items.Add(Item.WheelButton);
             items.Add(Item.VSync);
-            items.Add(Item.DevMode);
+            if (GameState.DevAllowed) items.Add(Item.DevMode);   // (testing only: not in the finished game)
             items.Add(Item.Back);
             index = 0;
             highlightPos = 0f;

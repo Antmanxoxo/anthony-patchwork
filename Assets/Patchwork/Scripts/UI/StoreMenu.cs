@@ -59,7 +59,7 @@ namespace Patchwork
 
         // ------------------------------------------------------------------ What's on sale
 
-        static int HatCount { get { return FormVisuals.GodHat; } }   // (the testing halo isn't in the shop)
+        static int HatCount { get { return FormVisuals.HatNames.Length; } }
 
         static int Count(int cat) { return cat == Hats ? HatCount : Wardrobe.Names(cat).Length; }
         static string Name(int cat, int i) { return cat == Hats ? FormVisuals.HatNames[i] : Wardrobe.Names(cat)[i]; }

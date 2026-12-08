@@ -533,10 +533,6 @@ Stuff I need to remember about how Patchwork is put together.
   holds Ability to dive, floats up when let go, Jump kicks up. `PlayerMotor.Submerged` /
   `WasSubmerged`; while submerged the camera may go under the surface, and `Level2Mood`
   turns the fog and ambient blue-green and calls `LevelLook.SetUnderwater`.
-- God Mode Halo (hat 9, `FormVisuals.GodHat`): a testing hat, unlocked only in the editor
-  or a development build. `PlayerMotor.GodMode` is on while it's worn: 3.2x speed, 1.8x
-  jump height, jump again in mid-air, hold Jump in the air to fly up, a gentler fall, and
-  any form can swim (WaterBody). Pick it in the Satchel's hat row.
 - Editor menu: Patchwork > Replay Level 2 Moments (keep what you found) forgets the
   cutscenes, cards, Storyteller lines and map for Level 2; Patchwork > Reset Level 2
   (first visit) also puts back everything found there. Both use `GameState.ForgetLevel`
@@ -1076,6 +1072,11 @@ Stuff I need to remember about how Patchwork is put together.
 
 - Fleece Fold tries near, (-132,48), (-56,134), (-134,134), (-96,70) in turn, r 8, ten rings.
 - To build: Patchwork > Build for Windows. It builds to Builds/Windows and zips it next to that folder (PatchworkBuildChecks).
+
+- Hats: 0-8 (FormVisuals.HatNames). The God Mode Halo is gone; GameState.HatIndex reads an old saved 9 as 0.
+- Dev mode (pause menu) only exists in the editor and development builds (GameState.DevAllowed); in a release build GameState.DevMode is always false.
+- Shader keepers (Editor/PatchworkShaderKeep.cs): Resources/ShaderKeep holds a material per URP Lit keyword set the game uses. Made from every PatchworkAssets maker (as is, with _ENVIRONMENTREFLECTIONS_OFF, and with that plus _SPECULARHIGHLIGHTS_OFF), plus whatever Lit materials are alive when Play mode stops. The file name records the keywords; every build re-applies them if URP dropped any. Patchwork > Build Checks > Keep Shader Versions runs it by hand.
+- Graphics levels in builds: Fast renders at 0.8 with FSR, Balanced and Best at full size (GameSettings.ApplyGraphics; the editor never changes the pipeline).
 
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);

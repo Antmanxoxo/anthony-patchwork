@@ -21,6 +21,9 @@ namespace Patchwork.EditorTools
                 return;
             }
 
+            // Every shader version the game uses, kept (see PatchworkShaderKeep).
+            PatchworkShaderKeep.EnsureAll(true);
+
             string exe = Path.Combine(BuildFolder, PlayerSettings.productName + ".exe");
             var options = new BuildPlayerOptions
             {

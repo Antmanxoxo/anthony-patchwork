@@ -45,6 +45,7 @@ namespace Patchwork.EditorTools
                 Debug.Log("Patchwork: turned off URP's 'strip unused post-processing' so the build keeps its look (" + path + ").");
             }
             KeepFog();
+            PatchworkShaderKeep.Verify(true);
             if (report.summary.platform == BuildTarget.StandaloneWindows64 || report.summary.platform == BuildTarget.StandaloneWindows)
             {
                 var target = report.summary.platform;

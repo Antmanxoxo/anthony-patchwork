@@ -4,6 +4,13 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## December 7, 2026
 
+### No testing hat, and builds that look like the editor
+
+- Removed the God Mode Halo: the hat, its powers (super speed, flying, swimming in any form) and its place in the shop. A save that had it on goes back to no hat.
+- Dev mode (everything unlocked, endless points, no damage) is no longer in the finished game's pause menu. It's still there in the Unity editor for testing.
+- Builds keep every shader version the game uses. The game makes its materials in code, so Unity couldn't tell which versions it needed and stripped some from builds. Level 2's matt floors, glass and sunbeams, and the cutscene light beams, would have come out shiny or the wrong colour. A keeper material now exists for every combination. New ones are added each time you stop Play mode, and every build checks them.
+- Balanced graphics now render at full resolution like Best; only Fast (for weak PCs) renders smaller.
+
 ### Ready for a Windows build
 
 - Checked that the game builds on its own: the level photo and audit tools only run in the Editor, and there's no other editor-only code in the game.
