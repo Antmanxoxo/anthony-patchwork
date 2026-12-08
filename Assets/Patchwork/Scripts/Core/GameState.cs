@@ -53,7 +53,11 @@ namespace Patchwork
         static SaveData data;
         static bool dirty;
 
-        static string SavePath { get { return Path.Combine(Application.persistentDataPath, FileName); } }
+        // The Unity editor and the built game share one save folder on this computer (same company
+        // and game name), so they keep separate save files: testing in the editor never touches
+        // the game's save, and a fresh build starts from the very beginning.
+        const string GameFileName = "game_save.json";
+        static string SavePath { get { return Path.Combine(Application.persistentDataPath, Application.isEditor ? FileName : GameFileName); } }
         static string BackupPath { get { return SavePath + ".bak"; } }
 
         static SaveData Data
@@ -399,6 +403,13 @@ namespace Patchwork
             {
                 data = TryRead(BackupPath);
                 if (data != null) Debug.LogWarning("[GameState] Save file was damaged; loaded the backup.");
+            }
+            if (data == null && !Application.isEditor)
+            {
+                // A brand-new game in a build: forget any map already uncovered on this computer
+                // (from an earlier build), so a fresh save really starts fresh.
+                try { MapScreen.ForgetAll(new[] { HubBuilder.SceneName, Level1Builder.SceneName, Level2Builder.SceneName }); PlayerPrefs.Save(); }
+                catch (System.Exception e) { Debug.LogWarning("[GameState] Couldn't clear the old map: " + e.Message); }
             }
             if (data == null)
             {

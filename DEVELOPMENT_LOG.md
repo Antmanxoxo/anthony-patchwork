@@ -4,6 +4,11 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## December 7, 2026
 
+### The built game has its own save
+
+- The Unity editor and the built game were reading the same save file on this computer, so a new build opened with the editor's progress: gates already open and the narrator's lines already heard. The built game now keeps its own save (game_save.json) and starts from the very beginning. The editor keeps using its existing save.
+- When the built game starts a brand-new save, it also forgets any map uncovered by an earlier build.
+
 ### No testing hat, and builds that look like the editor
 
 - Removed the God Mode Halo: the hat, its powers (super speed, flying, swimming in any form) and its place in the shop. A save that had it on goes back to no hat.

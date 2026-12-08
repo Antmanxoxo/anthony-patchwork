@@ -1078,6 +1078,8 @@ Stuff I need to remember about how Patchwork is put together.
 - Shader keepers (Editor/PatchworkShaderKeep.cs): Resources/ShaderKeep holds a material per URP Lit keyword set the game uses. Made from every PatchworkAssets maker (as is, with _ENVIRONMENTREFLECTIONS_OFF, and with that plus _SPECULARHIGHLIGHTS_OFF), plus whatever Lit materials are alive when Play mode stops. The file name records the keywords; every build re-applies them if URP dropped any. Patchwork > Build Checks > Keep Shader Versions runs it by hand.
 - Graphics levels in builds: Fast renders at 0.8 with FSR, Balanced and Best at full size (GameSettings.ApplyGraphics; the editor never changes the pipeline).
 
+- Saves: the editor uses save.json and a build uses game_save.json, both in persistentDataPath (shared, same company and product name). PlayerPrefs are already separate between the editor and a build. A build starting with no save clears the map fog (MapScreen.ForgetAll).
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark
