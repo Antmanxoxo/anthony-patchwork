@@ -132,7 +132,7 @@ namespace Patchwork
             Trail(kit, 10, new Vector3(50f, Y + 1.2f, 0f), new Vector3(45f, Y + 1.2f, 0f), new Vector3(40f, Y + 1.2f, 0.5f));
             kit.ThreadLine(new Vector3(36f, Y + 3.4f, -39f), new Vector3(36f, Y + 3.4f, -12f), 7);
             kit.Hint(new Vector3(44.5f, Y + 1.5f, -38f), new Vector3(5f, 4f, 6f), "The Star Corridor",
-                "The lift came out at the far end of the museum's Star Corridor. Follow it all the way round: it ends at the Orrery Bridge, and the bridge leads to the Observatory.");
+                "Follow it round to the Orrery Bridge.");
             var shot = Shot(kit, "corridor", new Vector3(43f, Y + 1.5f, -38f), new Vector3(3f, 4f, 5f), 9f,
                 new[] { new Vector3(46.5f, Y + 2.6f, -38f), new Vector3(40.5f, Y + 3.4f, -36.6f), new Vector3(36f, Y + 4.4f, -39.5f), new Vector3(44f, Y + 2.4f, -38f) },
                 new[] { new Vector3(39f, Y + 2.4f, -38f), new Vector3(36f, Y + 3.4f, -26f), new Vector3(36f, Y + 3f, -11f), new Vector3(47f, Y + 1.4f, -38f) },

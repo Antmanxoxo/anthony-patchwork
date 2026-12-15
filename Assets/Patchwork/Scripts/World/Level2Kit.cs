@@ -766,7 +766,10 @@ namespace Patchwork
             col.height = 1.2f;
             var plaque = g.gameObject.AddComponent<ExhibitPlaque>();
             plaque.Title = title;
-            plaque.Text = text;
+            // One card per plaque: the first, best fact. (The rest are kept for the few plaques
+            // that hold an answer to something, which show the lot; see StarDials.)
+            plaque.Full = text;
+            plaque.Text = text.Length > 1 ? new[] { text[0] } : text;
             plaque.Head = foot + Vector3.up * 0.5f;
             Vector3 stand = foot + Rot(yaw) * new Vector3(0f, 0f, 0.9f);
             var zone = kit.Volume<TalkZone>(stand + Vector3.up * 1.2f, new Vector3(2.6f, 3f, 2.6f), "Read_" + title);

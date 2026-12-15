@@ -985,7 +985,7 @@ namespace Patchwork
             var under = PatchworkAssets.Cardboard(KraftDark);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.36f, pCz), new Vector3(half * 2f + 0.8f, 0.5f, pLen + 0.4f), under);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.36f, roomCz), new Vector3(W * 2f + 0.8f, 0.5f, roomLen + 0.8f), under);
-            kit.Quilt(new Vector3(0f, -0.04f, (frameBack + roomFront) * 0.5f), new Vector3(1.6f, 0.08f, roomFront - frameBack + 0.2f), new[] { new Color(0.75f, 0.2f, 0.3f), new Color(0.85f, 0.3f, 0.38f) }, 1f, "TrophyRunner");
+            kit.Quilt(new Vector3(0f, -0.04f, (frameBack + roomFront) * 0.5f), new Vector3(1.6f, 0.08f, frameBack - roomFront + 0.2f), new[] { new Color(0.75f, 0.2f, 0.3f), new Color(0.85f, 0.3f, 0.38f) }, 1f, "TrophyRunner");
             kit.Quilt(new Vector3(0f, -0.04f, roomCz), new Vector3(W * 2f, 0.08f, roomLen), new[] { LevelKit.Palette.Butter, LevelKit.Palette.Peach, LevelKit.Palette.Cream }, 2f, "BoxRug");
 
             // The door frame: two posts and a deep lintel, with TROPHIES on it in gold.

@@ -65,11 +65,8 @@ namespace Patchwork
                     int found = audit.Found;
                     if (found == 0 && audit.Mistakes == 0) return new[]
                     {
-                        "Ah. You. You have the look of somebody who reads the cards. Good. I need somebody who reads the cards.",
-                        "There are twelve small exhibits on plinths about the museum: the Atrium, the History hall, the Kelp Galleries, the Sunken Ruins. I catalogued seven. I did not catalogue the other five.",
-                        "Five of them are the Fray, sitting very still. And they have written their own cards, and the Fray never check their facts.",
-                        "Read each card. If what it says is true, leave the thing alone. If it's nonsense, hit it: once to make it rattle, and again to say you're sure.",
-                        "Be sure. Wallop a real one and the alarm goes, and it'll cost you. If you truly can't tell from the card, watch the thing itself from a little way off. A fake cannot keep perfectly still."
+                        "Five of the little exhibits on plinths are fakes: the Fray, sitting very still, with cards they wrote themselves.",
+                        "If a card is nonsense, hit the thing twice. If it's true, leave it be. A fake blinks when you're not close."
                     };
                     return new[]
                     {
@@ -84,15 +81,12 @@ namespace Patchwork
                 {
                     if (Tell("dusties")) return new[]
                     {
-                        "My dust bunnies! All five! I've been after those since spring cleaning.",
-                        "Oh, don't look at me like that, I'm not going to throw them out. They go under the bed in the Bedroom exhibit. It doesn't look lived-in without.",
-                        "Hoovered them, did you? With the wind? Well. I never thought of being the wind."
+                        "My dust bunnies! All five! Blown out with the wind, were they? I never thought of being the wind."
                     };
                     if (HasSecret("dusties")) return null;
                     return new[]
                     {
-                        "And another thing. Something keeps giggling under the dust sheets in the History hall. Five of them.",
-                        "I'm not lifting those sheets. You lift them. You'd want a good puff of wind to do it, and another to catch whatever comes out."
+                        "Something's giggling under the dust sheets in the History hall. Give them a good puff of wind."
                     };
                 },
                 Mood(() => LensCount >= 2,
@@ -112,9 +106,8 @@ namespace Patchwork
                 {
                     if (Tell("jar")) return new[]
                     {
-                        "What've ye got there? A jam jar? ...That's red. That's MY red. That's the red off the ensign, I'd know it anywhere, I've saluted it every morning for sixty years.",
-                        "He bottled it. Like plums. Unscrew it, lad. Go on. Stand back.",
-                        "...There she is. Look at that. Red as the day she was run up. Ye can keep the jar."
+                        "A jam jar? ...That's MY red. Off the ensign! He bottled it like plums.",
+                        "Unscrew it, lad. ...There she is. Keep the jar."
                     };
                     if (HasSecret("jar") || GameState.IsLevelComplete(Level2Builder.SceneName)) return null;
                     return new[] { "Scissors. I heard scissors. Snip, snip, up in the rigging, and when I looked, the red had gone clean out of the ensign. If ye find it, it'll be somewhere cold. Colour keeps better in the cold. He'd know that." };
@@ -151,15 +144,12 @@ namespace Patchwork
                 {
                     if (Tell("hall", "hoot")) return new[]
                     {
-                        "Hoo! There you are! You walked into that wall nine times. I counted. I didn't like to say anything.",
-                        "And there's a coat stand in my gallery now, in a party hat, with a cake. I shall say nothing about that either.",
-                        "...Is the cake for anyone in particular?"
+                        "Hoo! You walked into that wall nine times. I counted. ...Is the cake for anyone in particular?"
                     };
                     if (HasSecret("hall")) return null;
                     return new[]
                     {
-                        "One thing. The Founder's portrait, between the windows. It hangs crooked. Leave it crooked.",
-                        "I have straightened it twice. Each time I turned my back, crooked again. I have never straightened it a third time, and I am not going to tell you why, because I don't know why, and that is worse."
+                        "The Founder's portrait hangs crooked. Leave it crooked. I've straightened it twice, and I don't know why it goes back."
                     };
                 });
         }
@@ -216,30 +206,19 @@ namespace Patchwork
         {
             if (!Met && LensCount > 0) return new[]
             {
-                "Halt! Who goes... is that... that's one of the LENSES. Where did you... who ARE you?",
-                "No, don't tell me. I don't want to know. You walked in off the street and started putting my museum right without so much as a how-d'you-do. Forty years a watchman. Nobody tells me anything.",
-                "Wick. Night watchman. There are three of those, they go in the telescope at the top of the house, and they need to be there by midnight or the Great Whale goes over unsung and we all go grey. But I expect you'd worked that out.",
-                "Stella's up in the Observatory. The only way up is the old lift at the far end of the Sunken Ruins, and it won't budge without three Heartstrings: the golden threads hidden in the big halls. Pick them up as you go.",
-                "Carry on, then. As you were. Whoever you are."
+                "Halt! ...That's one of the LENSES. Wick, night watchman. You're putting my museum right, I see.",
+                "Three lenses go in the telescope up in the Observatory. The lift there needs three Heartstrings, the golden threads in the big halls."
             };
             if (!Met) return new[]
             {
-                "Halt! Who goes... oh. You're not grey. Thank the stars. Wick, night watchman. Forty years and I never lost so much as a teaspoon, until tonight.",
-                "You know what we do here at midnight? We point the Night Glass, the great telescope, up through the dome, and we find the Great Whale as she goes over.",
-                "She only sings if somebody sees her. And her song is what keeps the colour in this place. Every tank, every tapestry. Every night, for longer than the building's stood.",
-                "At dusk the Fray came up through the floor and took the Night Glass's three lenses. Unscrewed them, neat as you like. If midnight goes by and nobody's looking, she goes over unsung, and by morning...",
-                "Well. Look at the suits of armour. Look at the tanks. It's started.",
-                "One lens went into the Hall of Arms, in the Sunken Ruins: I heard the clanking. One's somewhere in the keepers' tanks: ask Marlow, through the door behind the big aquarium. And one...",
-                "One I saw carried off by a diving helmet. On legs. I am not a fanciful man.",
-                "You've a good arm on you. Three quick hits, and make the third one count: it's the only thing that shifts a shield.",
-                "Bring the lenses up to Stella in the Observatory. The only way up is the old lift at the far end of the Sunken Ruins, and it won't budge without three Heartstrings: golden threads, hidden in the big halls. Pick them up as you go. I'll hold the door."
+                "Halt! ...Oh, you're not grey. Wick, night watchman. The Fray took the three lenses from the Night Glass, our great telescope.",
+                "Without them nobody sees the Great Whale go over at midnight, and the colour goes. One's in the Hall of Arms, one's in the keepers' tanks, one walked off in a diving helmet.",
+                "Take them up to Stella in the Observatory. The lift needs three Heartstrings. Hit things three times: the third hit counts."
             };
             int n = LensCount;
             if (Tell("thimble", "wick")) return new[]
             {
-                "You HIT him? The tall one? With the thimble?",
-                "Forty years I've walked these halls and I never so much as raised my voice to a burglar. And you knocked his hat off.",
-                "I'd like it for the lost property cupboard, when you've done with it. Just to know it's in there."
+                "You HIT him? The tall one? With the thimble? I want it for the lost property cupboard."
             };
             if (Defended) return new[] { "It's ready? Then what are you doing down here talking to me? Go and look, before she's gone over!" };
             if (n >= 3) return new[] { "All three! Up to Stella with them, quick as you can. The lift's at the far end of the Sunken Ruins." };
@@ -247,33 +226,30 @@ namespace Patchwork
             // Things he's heard about that he wasn't expecting to.
             if (Tell("rounds")) return new[]
             {
-                "Every lamp on my round. Every one. I could see them coming on from here, one after another, like somebody walking home.",
-                "That's my job you've done. I ought to mind. I find I don't.",
-                "Have a look at the shelf behind me, by the by. Lost property. Things keep turning up on it tonight, and I don't put them there."
+                "Every lamp on my round, lit! That's my job you've done. Have a look at the lost property shelf behind me."
             };
-            if (Lamps != null && LampsLit > 0 && LampsLit < LampsTotal && !Seen("lamps_said")) { Mark("lamps_said"); lines.Add("Somebody's been lighting my lamps. There's eight on the round, and they all went out at dusk. Every one you turn up, the grey backs off a bit. I'd do it myself, but I'm holding this door."); }
-            if (Tell("flawless", "wick")) lines.Add("The Castellan says you went through the whole Hollow Guard and they never laid a gauntlet on you. He's told me four times. He's started acting it out.");
-            if (Tell("crab")) lines.Add("You caught the helmet before it could run? Flat on its back, first go? I chased that thing round the Atrium for an hour. I'm not jealous. I'm a little jealous.");
-            if (Tell("tidy", "wick")) lines.Add("All five seams stitched, and not a lens in your pocket yet. You're a tidy sort. Shut the doors before you chase the burglars. My mother was the same.");
+            // Where things stand first (he only gets a few lines in), then whatever he's heard.
             int pages = PagesFound;
             if (pages >= Pages && !Seen("pages_told"))
             {
                 Mark("pages_told");
                 return new[]
                 {
-                    "My night book! Every page! I thought the draught had them for good.",
-                    "Read me the last one. ...A thimble for a hat. Yes. I remember now. I'd made myself forget.",
-                    "The toys down in Toybox Town have a name for him. The Unravelled King. The Fray goes where he points, and the colour it takes ends up in his jars.",
-                    "He bowed to me. Forty years a watchman and the thief bowed to me. You get those lenses back, and you look through that glass, and you let him watch you do it."
+                    "My night book, every page! The toys in Toybox Town call him the Unravelled King. The colour he takes ends up in his jars.",
+                    "He bowed to me, the thief. Get those lenses back, and let him watch you do it."
                 };
             }
+            lines.Add(n == 0 ? "No lenses yet? No shame in it. It's a big museum and they've a head start." : n == 1 ? "One lens back. Two to find. You're doing better than I did." : "Two! One more and she can see again.");
+            if (!HasLens(0)) lines.Add(ArmsWon ? "The Hall of Arms has gone quiet. Whatever the Captain dropped is still lying in there." : "The Hall of Arms is through the Sunken Ruins, south side. Mind the door. I don't like the look of that portcullis.");
+            else if (!HasLens(1)) lines.Add("The tanks are behind the big aquarium: the door marked KEEPERS ONLY. You'll want to be Water to go in. Marlow's count is " + ClotsCleared + " of 4 clear.");
+            else if (!HasLens(2)) lines.Add("That helmet with legs was last seen in " + CrabPlaces[CrabStage] + ". Nothing dents it but a really good wallop, the third of three. Then it's on its back, and it's yours.");
+            if (Lamps != null && LampsLit > 0 && LampsLit < LampsTotal && !Seen("lamps_said")) { Mark("lamps_said"); lines.Add("Somebody's been lighting my lamps. There's eight on the round, and they all went out at dusk. Every one you turn up, the grey backs off a bit. I'd do it myself, but I'm holding this door."); }
+            if (Tell("flawless", "wick")) lines.Add("The Castellan says you went through the whole Hollow Guard and they never laid a gauntlet on you. He's told me four times. He's started acting it out.");
+            if (Tell("crab")) lines.Add("You caught the helmet before it could run? Flat on its back, first go? I chased that thing round the Atrium for an hour. I'm not jealous. I'm a little jealous.");
+            if (Tell("tidy", "wick")) lines.Add("All five seams stitched, and not a lens in your pocket yet. You're a tidy sort. Shut the doors before you chase the burglars. My mother was the same.");
             int shut = SeamsShut;
             if (shut < Seams) lines.Add(shut == 0 ? "And mind the seams. Rips in the floor, five of them: that's how they came up. Things keep climbing out till somebody stitches them shut. Three hits does it." : shut + " of the five seams stitched. Every one you shut is one less way in for them, and it'll tell at the end, mark my words.");
             if (pages > 0 && pages < Pages) lines.Add("You've found " + pages + " of the six pages out of my night book. Keep an eye out for the rest; I wrote down everything I saw, and I can't for the life of me remember the end of it.");
-            lines.Add(n == 0 ? "No lenses yet? No shame in it. It's a big museum and they've a head start." : n == 1 ? "One lens back. Two to find. You're doing better than I did." : "Two! One more and she can see again.");
-            if (!HasLens(0)) lines.Add(ArmsWon ? "The Hall of Arms has gone quiet. Whatever the Captain dropped is still lying in there." : "The Hall of Arms is through the Sunken Ruins, south side. Mind the door. I don't like the look of that portcullis.");
-            if (!HasLens(1)) lines.Add("The tanks are behind the big aquarium: the door marked KEEPERS ONLY. You'll want to be Water to go in. Marlow's count is " + ClotsCleared + " of 4 clear.");
-            if (!HasLens(2)) lines.Add("That helmet with legs was last seen in " + CrabPlaces[CrabStage] + ". Nothing dents it but a really good wallop, the third of three. Then it's on its back, and it's yours.");
             return lines.ToArray();
         }
 
@@ -284,17 +260,14 @@ namespace Patchwork
             if (passport == null) return null;
             if (Tell("passport")) return new[]
             {
-                "Five stamps! A full passport! Do you know, in all my years, nobody has ever filled one in?",
-                "Mostly because I only had the idea this evening. But still. First ever.",
-                "Here: the museum's honorary membership, which entitles you to come in whenever you like, free, for ever. ...You already do that. Well. Now it's official."
+                "Five stamps! A full passport, the first ever. You're an honorary member now."
             };
             if (HasSecret("passport")) return null;
             int n = passport.Count;
             if (n == 0) return new[]
             {
-                "Tickets? No. But! I do have this. A Museum Passport. Five hands-on exhibits, a stamp for every one you try.",
-                "The whale-song gramophone in here, the screw in Deep Time, the lighthouse lens in the Kelp Galleries, the ship's bell in the Ruins, and the message tube in the Keepers' Room.",
-                "They're for touching. That's the whole point of them. Most people are too shy."
+                "No tickets, but here: a Museum Passport. Try the five hands-on machines for a stamp each.",
+                "Turn things. Ring things. Post things. That's what they're for."
             };
             return new[] { n + " of five stamps. " + (n >= 4 ? "Just the one to go!" : "Have you tried them all? Turn things. Ring things. Post things.") };
         }
@@ -303,20 +276,15 @@ namespace Patchwork
         {
             if (Tell("whistle")) return new[]
             {
-                "My whistle! Where on earth... the cave in the Coral Nursery? That's where I dropped it. Nineteen years ago. I was feeding the wrasse.",
-                "I've been betting it ever since. \"I'd bet my whistle.\" I never had a whistle to bet. Don't tell June.",
-                "Listen. ...Still works. The fish used to come to that. I wonder if they remember."
+                "My whistle! Lost nineteen years in the Coral Nursery cave. ...Still works. Thank you."
             };
             if (HasLens(1)) return null;
             int n = ClotsCleared;
             if (n >= 4) return new[] { "Clear! All four! And there's something shining in the water where the last knot was. Go on, it's yours." };
             if (n == 0) return new[]
             {
-                "You've seen them? The tanks? Forty years of my life in those tanks, and tonight they look like washing-up water.",
-                "It's the Fray. There's a great grey knot tied round the heart of each one, drinking the colour out. Coral Nursery, Lantern Deep, Frozen Sea, Mangrove Shallows. All four.",
-                "I can't go in. I'm a bird; I'd never get back out. But you can be Water, can't you? Go in from the catwalk and dive.",
-                "Hit the knot. It'll swell up before it lets off a shock: you'll see it. Back away, then go in again. And mind the jellies. They used to be such gentle things.",
-                "And look: one of those knots is wrapped round something that glints. I saw it. I'd bet my whistle it's off the telescope."
+                "The Fray tied a grey knot in each of my four tanks. It's drinking the colour out.",
+                "Go in as Water from the catwalk. Hit the knot, back off when it swells, then hit it again. One of them has something glinting in it."
             };
             return new[] { n + " of four tanks clear. I can see the colour coming back from here. Keep going: the one with the glint in it is still knotted up." };
         }
@@ -325,17 +293,14 @@ namespace Patchwork
         {
             if (Tell("flawless", "castellan")) return new[]
             {
-                "Not a scratch. Not ONE. I watched from behind the cabinet. Eleven armed opponents, counting the two that got up again, and you came out the far end without a thread out of place.",
-                "I have been Castellan of this hall for thirty years and I have never seen it done. I have never seen it attempted. Strictly speaking there has never been any call.",
-                "I shall have a small brass plate made. \"On this spot.\" It will not say what happened on this spot. People will have to ask."
+                "Not a scratch! Thirty years Castellan and I've never seen it done. I shall have a brass plate made."
             };
             if (HasLens(0)) return new[] { "They're back on their plinths. A little dented. I shall be up all night with the polish, and I shan't mind one bit. Thank you." };
             if (ArmsWon) return new[] { "It's over? It's over. He dropped something, the Captain. Round and blue. It's lying in the aisle; I didn't dare touch it." };
             return new[]
             {
-                "Stay back from the aisle! They've been turning their heads all evening. Not the way they're meant to. All the way round.",
-                "There's grey thread coming out of the gauntlets. And the Knight by the door has something on his chest that he didn't have this morning. Round. Blue. Glass.",
-                "If you go down there the portcullis will drop. It always did have a mind of its own. Three quick blows, mind, and the third one's the one that moves a shield."
+                "Stay back from the aisle! The armour's come alive, and the Knight has a blue glass lens on his chest.",
+                "Go down there and the portcullis drops. Three quick hits: the third moves a shield."
             };
         }
 

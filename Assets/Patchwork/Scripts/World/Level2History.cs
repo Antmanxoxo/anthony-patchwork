@@ -50,7 +50,7 @@ namespace Patchwork
             Trail(kit, 10, new Vector3(-50f, 1.2f, -45f), new Vector3(-53f, 1.2f, -40f), new Vector3(-56f, 1.2f, -35f), new Vector3(-58f, 1.2f, -29f), new Vector3(-60f, 1.2f, -23f), new Vector3(-60f, 1.2f, -17f));
             kit.ThreadLine(new Vector3(-70f, 1.3f, -84f), new Vector3(-55f, 1.3f, -84f), 6);
             kit.Hint(new Vector3(-42f, 1.5f, -78f), new Vector3(8f, 4f, 10f), "The Hall of Deep Time",
-                "The Kelp Galleries are through the arch at the far north end. There's a Heartstring on the longship hanging in the rafters: climb the painters' scaffold beside it, or swing across from the upper gallery.");
+                "A Heartstring hangs on the longship up top.");
             Person(kit, new Vector3(-51f, 0f, -80f), 100f, ToyNpc.Kind.TinSoldier, "Sergeant Stanchion", new Color(0.7f, 0.2f, 0.25f), new Color(1f, 0.82f, 0.4f), 0.8f, () => new[]
             {
                 "Halt! Who goes... oh. It's a doll. Carry on.",
@@ -144,7 +144,7 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cube, ob + Vector3.up * (y + 0.2f + i * 0.4f), new Vector3(1f - i * 0.25f, 0.4f, 1f - i * 0.25f), Brass);
             kit.Updraft(new Vector3(-71f, 0f, -95f), 15f, LevelKit.UpdraftStyle.Steam);
             kit.GoldenButton("L2_b_obelisk", new Vector3(-76f, y + 3.2f, -95f));
-            kit.Hint(new Vector3(-71f, 1.5f, -93f), new Vector3(6f, 4f, 6f), "A Warm Draught", "The heating vent by the obelisk lifts Wind Form all the way to the top. Something's shining up there.", HintTheme.Wind);
+            kit.Hint(new Vector3(-71f, 1.5f, -93f), new Vector3(6f, 4f, 6f), "A Warm Draught", "Ride the vent up as Wind.", HintTheme.Wind);
             Plaque(kit, new Vector3(-76f, 0f, -91.8f), 0f, "Obelisk",
                 "Cut from a single piece of red granite and stood on end without a single crane, more than three thousand years ago.",
                 "Nobody is completely sure how the Egyptians raised them. The best guess involves a great deal of sand, a great deal of rope, and a great many people pulling.");
@@ -374,10 +374,10 @@ namespace Patchwork
             // From the upper gallery: a lantern on a long chain to swing across on.
             kit.Deco(PrimitiveType.Cube, new Vector3(-43f, HistTop - 1f, -32f), new Vector3(0.5f, 0.5f, 6f), DarkWood);
             kit.Anchor(new Vector3(-42.5f, 13.4f, -32f), 13.5f, LevelKit.AnchorStyle.Lantern, HistTop - 1.4f - 13.4f - 0.6f);
-            kit.Hint(new Vector3(-35f, 9.5f, -32f), new Vector3(6f, 4f, 9f), "Across the Rafters", "Yarn Form can swing from the pink lantern across to the scaffold and the longship's bow.", HintTheme.Yarn);
+            kit.Hint(new Vector3(-35f, 9.5f, -32f), new Vector3(6f, 4f, 9f), "Across the Rafters", "Swing across as Yarn.", HintTheme.Yarn);
             // And a fountain by the stern that carries Water Form up to the deck.
             kit.Fountain(new Vector3(-74.6f, 0f, -32f), 10.6f, LevelKit.FountainStyle.Pipe);
-            kit.Hint(new Vector3(-74.6f, 1.5f, -29f), new Vector3(6f, 4f, 6f), "The Ship's Pump", "Water Form can ride this jet up to the longship's stern.", HintTheme.Water);
+            kit.Hint(new Vector3(-74.6f, 1.5f, -29f), new Vector3(6f, 4f, 6f), "The Ship's Pump", "Ride the jet up as Water.", HintTheme.Water);
 
             // ----- Under the ship: how people found their way -----
             // The great globe.

@@ -103,35 +103,35 @@ L2_052|"Half past five. The paint on the old ship has gone pale down one side, a
 L2_053|"Six. Chess case in the Kelp Galleries standing open. Counted the chessmen: seven short. Something in the corner went tick, tick, tick, like claws on tile."
 L2_054|"Seven. Marlow sent for me. Water in the Coral Nursery gone cloudy. Told him it was the filters. I did not think it was the filters."
 L2_055|"Dusk. A tall fellow on the Observatory stair, a thimble for a hat, a lens under each arm and one in his teeth. He bowed to me. Then the lamps went out."
-L2_056|Four moons, the comet's year, and the stars in hundreds. The great telescope turned on its brass, slow as a sunflower, and stopped exactly where the rhyme said she'd be.
-L2_057|Patch turned the little brass wheel, and the lamp remembered what it was for. The grey drew back to the edge of the light and waited there, like a cat that has been told no.
+L2_056|The great telescope turned, slow as a sunflower, and stopped right where she'd be.
+L2_057|The lamp came back on, and the grey backed off like a cat told no.
 L2_058|A brass whistle on a blue cord, at the back of a cave in the coral. It had M. scratched on it, and it had been there some time.
 L2_059|In among the biscuits sat a very small ivory king with his sword across his knees and his eyes shut tight. He was not possessed by anything except good sense.
 L2_060|A jam jar, lid screwed down, with something red going round and round inside it like a goldfish. Somebody tall had put it down here and forgotten it. The label said ENSIGN.
 L2_061|A keeper's torch, still switched on, shining at nothing. JUNE was painted on it in red, in the careful letters of somebody who has lost a torch before.
 L2_062|Tucked in the hollow, out of the current: a rack of jam jars, each with a colour in it, each with a label. CORAL. LANTERN. ICE. MANGROVE. He had been taking the tanks home a jar at a time.
-L2_063|The Object Glass, still warm from the Captain's chest. And at the far end of the hall, up on the toy castle, something very tall unfolded itself, looked at Patch with all its eyes, and folded away again.
-L2_064|Three lenses, safe in Patch's satchel, clinking. Now for the top of the house, and Stella, and the time: which was getting on.
-L2_065|The Object Glass: the big one, the one that gathers the light. It was still warm from the Captain's chest.
-L2_066|The Field Lens, washed clean. All down the hall the tanks were turning blue again, one after another, like lamps being lit.
-L2_067|The Eye Lens: the little one you put your eye to. The helmet lay on its side, quite empty, and only a helmet.
-L2_068|The knot came apart all at once, and the colour came back into the water the way a blush comes into a face.
-L2_069|Nobody had ever hit the Unravelled King before. You could tell, because he didn't know what to do about it. His thimble rang on the floor like a dropped bell, and he was gone before it stopped.
-L2_070|Five rips, five rows of stitches, and not one of them straight. The museum floor had never looked so well mended, or so pleased with itself.
-L2_071|Patch pulled the last stitch tight and the rip was only a scar. Whatever was on the other side of it knocked twice, politely, and went away.
-L2_072|A diving helmet, on legs, with something bright in its claw. It looked at Patch, and Patch looked at it, and then there was only a loose thread where it had been.
+L2_063|The Object Glass. And up on the toy castle, something very tall watched, then folded away.
+L2_064|Three lenses, clinking in the satchel. Now up to Stella.
+L2_065|The Object Glass, still warm from the Captain's chest.
+L2_066|The Field Lens. The tanks turned blue again, one by one.
+L2_067|The Eye Lens. The helmet was only a helmet again.
+L2_068|The knot came apart, and the colour flooded back.
+L2_069|Nobody had ever hit the Unravelled King before. His thimble rang on the floor, and he was gone.
+L2_070|Five rips, five crooked rows of stitches. The floor looked very pleased with itself.
+L2_071|The last stitch pulled tight. Something knocked twice underneath, and went away.
+L2_072|A diving helmet on legs, with something bright in its claw. Then it was gone.
 L2_073|Gone again. But it was running out of museum.
 L2_074|Click, click, click: three lenses home. And on the far side of the dome a tall shape with a thimble for a hat lifted one long arm, and pointed. Out of the dark came the moths.
 L2_075|Click, click, click: three lenses home. And the moment the Night Glass could see again, everything grey in the museum knew it, and came.
-L2_076|And that was the last of them. Nobody bowed this time. Somewhere below, a clock began to strike, and on the Observatory floor a thimble the size of a bucket lay on its side, still rocking. Midnight.
-L2_077|The last moth went out like a candle. The tall shape took off its thimble, which may have been a bow, and stepped backward into a seam. Somewhere below, a clock began to strike. Midnight.
-L2_078|The last moth went out like a candle. Somewhere below, a clock began to strike. Midnight; and the telescope was pointing the right way.
-L2_079|A rip in the floor, as long as a sofa, with fingers of grey thread feeling about its edges. That was how they had come in: up from the Underside, the back of everything, where the knots are.
-L2_080|The water in the tank had gone the colour of dishwater, and in the middle of it hung a knot of grey thread as big as a barrel, with one eye, which opened.
-L2_081|The Captain lifted his sword, and the strings above him twitched; and two suits that had been quite finished with all this stepped down a second time.
-L2_082|The portcullis came down behind Patch like a full stop. And down the hall, one after another, the helmets turned.
-L2_083|Last of all the Knight stepped down: the Hollow Captain, with a round blue glass shining on his chest where a heart would go.
-L2_084|Then it was quiet. Eight suits of armour stood on eight plinths, looking as if they had never moved, and would thank you not to mention it.
+L2_076|The last of them. Nobody bowed this time. Somewhere below, a clock struck midnight.
+L2_077|The last moth went out. The tall shape bowed, and stepped back into a seam. Midnight.
+L2_078|The last moth went out. Midnight, and the telescope pointed the right way.
+L2_079|A rip in the floor, as long as a sofa. That's how the Fray got in.
+L2_080|In the grey water hung a knot as big as a barrel. Its one eye opened.
+L2_081|The Captain raised his sword, and two suits got up again.
+L2_082|The portcullis slammed shut. Down the hall, the helmets turned.
+L2_083|Last came the Hollow Captain, a blue lens shining on his chest.
+L2_084|Then it was quiet. The armour stood still, as if it had never moved.
 L2_085|A Heartstring: one of the golden threads the museum keeps in its big halls. The old lift up to the Observatory won't move without three of them. Hoo. Worth remembering.
 L2_086|About that lift: it's the only way up to the Observatory, and it's old and particular. It won't move an inch without three Heartstrings, the golden threads hidden in the museum's big halls.
 L2_087|A guardian of moonlight!
@@ -141,15 +141,15 @@ L2_090|The card was a lie. A shark grows new teeth all its life, row behind row,
 L2_091|The card was a lie. A starfish has no brain at all: only a ring of nerves round its mouth, with a branch running down each arm.
 L2_092|The card was a lie. It is the father seahorse who carries the eggs in his pouch, and he who gives birth to the young.
 L2_093|It had gone crooked again the moment Patch's back was turned. Pictures do that. Don't they?
-L2_094|The lamps went out, all but three. The music stopped as if somebody had put a hand over it. And the gallery was a good deal longer than it had been.
-L2_095|It was a coat stand. It had been a coat stand the whole time. Somebody had put a dust sheet over it, and a party hat on top, and in its one wooden hand it was holding a cake. The ducks, it turned out, had come for the cake.
+L2_094|The lamps went out, the music stopped, and the gallery got longer.
+L2_095|It was a coat stand, in a party hat, holding a cake. The ducks had come for the cake.
 L2_096|Professor Hoot was not at his perch. Nobody was anywhere. Only the Founder, in his frame, and he seemed to be looking.
 L2_097|Every picture in the gallery was the same picture now. And every one of them was the wrong way up.
 L2_098|There had not been ducks before. Patch was almost sure there had not been ducks.
 L2_099|The ducks were all facing the same way now. It was the way Patch was.
 L2_100|And at the end of the hall, where the end of the hall ought to have been, somebody very tall stood waiting.
-L2_101|Five dust bunnies, in one satchel, all blowing raspberries at once. It sounded like a very small motorcycle.
-L2_102|Out from under the sheet shot something round and grey and fluffy, blowing a raspberry. A dust bunny: the museum sort, which grow rather large. Only a good draught would catch it.
+L2_101|Five dust bunnies in one satchel, all blowing raspberries.
+L2_102|A dust bunny shot out, blowing a raspberry. Only a good draught would catch it.
 L2_103|Male humpback whales sing songs that can last for half an hour, and they sing them over and over, sometimes all day. Every male in the same stretch of ocean sings the same song, and the song slowly changes as the season goes on: they all change it together.
 L2_104|Wind a spiral round a pole, tilt it with its foot in the water, and turn it: the water climbs the spiral, a scoop at a time, all the way to the top. It is named after Archimedes, who lived in Syracuse over two thousand years ago. Screws just like it still pump water today.
 L2_105|In 1822 a French engineer, Augustin Fresnel, built a lens out of rings of glass prisms instead of one great lump of glass. It was far thinner and lighter, and it gathered the lamp's light into a beam that could be seen for over twenty miles out at sea.
@@ -173,5 +173,5 @@ L2_122|Three lenses, three corners of the museum, and one hour to midnight. Hoo.
 L2_123|Patch put his eye to the Night Glass, and turned the little brass wheel, and the sky came close.
 L2_124|And there, far above the glass, went the oldest thing in the whole museum. She saw that she was seen, and she sang.
 L2_125|Her song came down through the dome and into every tank and tapestry, and all the colour that had been going out of the place came back to it.
-L2_126|Patch wound the little clock tower backwards, and the whole night went back with it, three stitches' worth. The moon went home looking, if anything, rather put out.
-L2_127|And then the moon, which had come all that way, only blinked, and yawned enormously, and said it had just wanted a closer look at the whale. Then it went home, rather sheepishly.
+L2_126|Patch wound the clock back, and the moon went home, rather put out.
+L2_127|The moon only yawned. It had just wanted a look at the whale. Then it went home.

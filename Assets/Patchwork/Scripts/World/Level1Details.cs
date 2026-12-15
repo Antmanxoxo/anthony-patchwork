@@ -335,6 +335,9 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, new Vector3(-30f, 22f, -o - 0.2f), new Vector3(16f, 0.1f, 16f), gold, new Vector3(90f, 0f, 0f));
 
             // The nursery wall far behind, with a window full of sky, and the giant furniture.
+            // (Satin, not mirror-polished: the giant brass pieces out here are huge, and at full
+            // shine the sun glared off them in a big shimmering flare.)
+            var farGold = PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.3f);
             var paper = Tiled(PatchworkAssets.Damask(new Color(0.75f, 0.82f, 0.9f)), 24f, 12f);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 160f, 421f), new Vector3(R * 2f, 330f, 2f), paper);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 170f, 418.5f), new Vector3(260f, 200f, 1f), PatchworkAssets.Glow(new Color(0.75f, 0.88f, 1f), 0.6f));
@@ -349,7 +352,7 @@ namespace Patchwork
                 var curtain = Tiled(PatchworkAssets.Fabric(new Color(0.95f, 0.75f, 0.8f)), 6f, 12f);
                 kit.Deco(PrimitiveType.Cube, new Vector3(s * 160f, 160f, 412f), new Vector3(50f, 250f, 4f), curtain, new Vector3(0f, 0f, s * 2f));
             }
-            kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 288f, 410f), new Vector3(3f, 200f, 3f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(0f, 0f, 90f));
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 288f, 410f), new Vector3(3f, 200f, 3f), farGold, new Vector3(0f, 0f, 90f));
             // The bed to the west: a tall wooden frame and a quilted mattress.
             var bedWood = Tiled(PatchworkAssets.Wood(new Color(0.75f, 0.55f, 0.38f)), 4f, 8f);
             kit.Deco(PrimitiveType.Cube, new Vector3(-215f, 28f, 0f), new Vector3(12f, 60f, 260f), bedWood);
@@ -358,7 +361,7 @@ namespace Patchwork
             for (int s = -1; s <= 1; s += 2)
             {
                 kit.Deco(PrimitiveType.Cylinder, new Vector3(-215f, 60f, s * 130f), new Vector3(16f, 62f, 16f), bedWood);
-                kit.Deco(PrimitiveType.Sphere, new Vector3(-215f, 124f, s * 130f), Vector3.one * 20f, PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f));
+                kit.Deco(PrimitiveType.Sphere, new Vector3(-215f, 124f, s * 130f), Vector3.one * 20f, farGold);
             }
             // A chest of drawers to the north-east, and a lamp glowing to the south-west.
             var chest = Tiled(PatchworkAssets.Wood(new Color(0.9f, 0.86f, 0.78f)), 6f, 6f);
@@ -369,10 +372,10 @@ namespace Patchwork
             {
                 kit.Deco(PrimitiveType.Cube, new Vector3(0f, 25f + i * 45f, -41f), new Vector3(136f, 38f, 3f), PatchworkAssets.Wood(new Color(0.75f, 0.85f, 0.95f)), default(Vector3), dr);
                 for (int s = -1; s <= 1; s += 2)
-                    kit.Deco(PrimitiveType.Sphere, new Vector3(s * 35f, 25f + i * 45f, -43f), Vector3.one * 7f, PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), default(Vector3), dr);
+                    kit.Deco(PrimitiveType.Sphere, new Vector3(s * 35f, 25f + i * 45f, -43f), Vector3.one * 7f, farGold, default(Vector3), dr);
             }
-            kit.Deco(PrimitiveType.Cylinder, new Vector3(-230f, 60f, -260f), new Vector3(6f, 62f, 6f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f));
-            kit.Deco(PrimitiveType.Cylinder, new Vector3(-230f, 2f, -260f), new Vector3(60f, 4f, 60f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f));
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(-230f, 60f, -260f), new Vector3(6f, 62f, 6f), farGold);
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(-230f, 2f, -260f), new Vector3(60f, 4f, 60f), farGold);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(-230f, 140f, -260f), new Vector3(90f, 36f, 90f), PatchworkAssets.Glow(new Color(1f, 0.9f, 0.7f), 0.8f));
         }
 

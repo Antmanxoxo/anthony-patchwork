@@ -165,6 +165,8 @@ namespace Patchwork
             LevelRoot = kit.Root;
             // What the Fray looks like here.
             FrayTheme.Style = levelId == LevelId.Level1 ? FrayStyle.Toy : FrayStyle.Thread;
+            DialogueBox.MaxLines = levelId == LevelId.Level2 ? 3 : 0;
+            DialogueBox.MaxChars = levelId == LevelId.Level2 ? 170 : 0;
             switch (levelId)
             {
                 case LevelId.Level1: Level = Level1Builder.Build(kit); break;

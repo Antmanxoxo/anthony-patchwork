@@ -164,7 +164,7 @@ namespace Patchwork
             kit.Fountain(new Vector3(61.6f, RuinSurface, 82f), 9.6f, LevelKit.FountainStyle.Spring);
             SpringMouth(kit, new Vector3(61.6f, RuinSurface, 82f), RuinStone, 200f);
             kit.ThreadLine(new Vector3(58f, 9.4f, 81f), new Vector3(58f, 9.4f, 91f), 6);
-            kit.Hint(new Vector3(52f, 1.5f, 70f), new Vector3(6f, 4f, 6f), "Springs in the Ruins", "Water Form can swim the whole hall. A spring by the tall arch to the north lifts you to the top of it.", HintTheme.Water);
+            kit.Hint(new Vector3(52f, 1.5f, 70f), new Vector3(6f, 4f, 6f), "Springs in the Ruins", "Swim it as Water. The spring lifts you up.", HintTheme.Water);
             // Warm vents for Wind Form: one on the entry terrace, one on the temple.
             kit.Updraft(new Vector3(45.6f, 0f, 61f), 12f, LevelKit.UpdraftStyle.Steam);
             // The pump house on its rock in the north-west corner: only Water Form fits through the drain.
@@ -176,7 +176,7 @@ namespace Patchwork
                 "The city of Thonis-Heracleion was once the greatest port in Egypt. Then the ground beneath it turned to soup, and it slid into the sea and was forgotten for over a thousand years.",
                 "Divers found it again in the year 2000, under ten metres of water and a blanket of sand: temples, statues, sixty-four ships, all still there.");
             kit.Hint(new Vector3(49f, 1.5f, 66f), new Vector3(8f, 4f, 10f), "The Sunken Ruins",
-                "Hop the broken columns to the temple in the middle, then along the fallen column to the dry terrace at the south end. The Observatory lift is in the corner there.");
+                "Hop the columns to the temple.");
             HangingLantern(kit, new Vector3(49f, 9f, 66f), T, 18f, 1.2f);
 
             // ----- The south terrace and the lift -----
@@ -320,7 +320,7 @@ namespace Patchwork
             Plaque(kit, new Vector3(89.4f, 2.2f, 49.6f), 220f, "The Vasa",
                 "In 1628 the grandest warship in Sweden set out on her very first voyage, to cheers and cannon salutes. She had sailed about as far as you could throw a ball twenty times when a puff of wind tipped her over, and down she went.",
                 "She had too many guns up top and not enough weight below. She lay in the cold mud for 333 years, was lifted out nearly whole in 1961, and you can go and see her today.");
-            kit.Hint(new Vector3(88.5f, 3.5f, 44f), new Vector3(6f, 4f, 8f), "The Crow's Nest", "Up the crates to the quarterdeck, then the little round steps up the mast. Wind Form can ride the temple's vent and glide across instead.");
+            kit.Hint(new Vector3(88.5f, 3.5f, 44f), new Vector3(6f, 4f, 8f), "The Crow's Nest", "Climb the crates and the mast.");
             // Barrels and a chest on deck.
             foreach (var p in new[] { new Vector3(95.4f, 2.2f, 49.6f), new Vector3(94.6f, 2.2f, 50.8f), new Vector3(89f, 4.4f, 33.4f) })
             {
@@ -395,7 +395,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, f + new Vector3(1.3f, 2.2f, 1.2f), new Vector3(0.16f, 0.9f, 0.16f), Brass);
             PointLight(kit, f + new Vector3(0f, 2.4f, 0f), new Color(0.5f, 0.9f, 1f), 7f, 1.6f);
             SecretMarble.Place(kit, f + new Vector3(-1f, 1f, 0.6f), "L2_marble_seabed", new Color(0.5f, 0.9f, 0.5f));
-            kit.Hint(foot + new Vector3(0f, 1.5f, -4.6f), new Vector3(7f, 4f, 3f), "The Pump House", "Only Water Form can slip through the drain.", HintTheme.Water);
+            kit.Hint(foot + new Vector3(0f, 1.5f, -4.6f), new Vector3(7f, 4f, 3f), "The Pump House", "Water slips through the drain.", HintTheme.Water);
         }
 
         // ================================================================ The Orrery Bridge
@@ -485,7 +485,7 @@ namespace Patchwork
             Trail(kit, 10, new Vector3(11f, DeckY + 1.2f, 12.6f), new Vector3(7f, DeckY + 1.2f, 11.6f), new Vector3(3f, DeckY + 1.2f, 10f), new Vector3(0f, DeckY + 1.2f, 7.6f));
             kit.ThreadLine(new Vector3(15.5f, low + 1.3f, 10.2f), new Vector3(26.5f, low + 1.3f, 10.2f), 6);
             kit.Hint(new Vector3(36f, DeckY + 1.5f, 12f), new Vector3(10f, 4f, 10f), "The Orrery Bridge",
-                "Step onto a planet as it comes round, ride it to the hub in the middle, and take another across to the far side. If you fall, the stairs are at either end of the floor below.");
+                "Ride the planets across.");
             Plaque(kit, new Vector3(33f, DeckY, 16.4f), 180f, "The Orrery",
                 "A clockwork model of the sun and its planets. Turn the handle and they all go round at the right speeds: years in seconds.",
                 "It's named after the Earl of Orrery, who had one made in about 1704. The clockmaker who actually invented it, George Graham, got rather less of the credit.");
@@ -642,7 +642,7 @@ namespace Patchwork
                 "In the winter of 1609 Galileo pointed a telescope at the night sky, which almost nobody had thought to do. He saw mountains on the Moon. He saw that the Milky Way is made of stars. And he saw four little moons going round Jupiter.",
                 "That last one changed everything. If moons could circle Jupiter, then not everything in the heavens went round the Earth.");
             kit.Hint(C + new Vector3(0f, 1.5f, 14f), new Vector3(14f, 4f, 10f), "The Observatory",
-                "You made it! Climb the steps to the great telescope and take a look. The balcony on the far side looks down over the whole atrium: hop the rail for a quick way back to the Pod.");
+                "You made it! Look through the telescope.");
 
             // ----- The orrery chandelier -----
             var chand = kit.Group("ObservatoryOrrery", C + Vector3.up * 15.5f);

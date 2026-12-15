@@ -123,7 +123,7 @@ namespace Patchwork
             PointLight(kit, clamAt + Vector3.up * 1.6f, new Color(1f, 0.85f, 1f), 7f, 1.3f);
 
             kit.Hint(new Vector3(-60f, -0.4f, 38f), new Vector3(54f, 2.4f, 38f), "Diving",
-                "In Water Form, hold {Ability} to dive. Let go to float back up, or press {Jump} to kick for the surface. Swim through the old Sea Gate, and keep an eye on the giant clam: it doesn't stay shut for long.", HintTheme.Water);
+                "Water: hold {Ability} to dive, {Jump} to surface.", HintTheme.Water);
             // Specks drifting in the water, catching the light.
             Motes(kit, new Vector3(-60f, -3.2f, 38f), new Vector3(54f, 4.6f, 38f), 40, new Color(0.7f, 1f, 0.9f), 1.6f, 0.06f, new Vector3(0.04f, 0.03f, 0.05f));
         }
@@ -200,7 +200,7 @@ namespace Patchwork
             tc.Prize = marble != null ? marble.gameObject : null;
             tc.MarbleId = ChestMarble;
             kit.Hint(new Vector3(96.8f, -3f, 70f), new Vector3(7f, 4f, 4f), "The Drowned Colonnade",
-                "Something glitters at the far end. Swim in with Water Form and see.", HintTheme.Water);
+                "Something glitters in there.", HintTheme.Water);
         }
 
         // ================================================================ The Ruins' pool floor
@@ -209,7 +209,7 @@ namespace Patchwork
         {
             float bed = RuinBed;
             kit.Hint(new Vector3(70f, -0.4f, 40f), new Vector3(50f, 2.4f, 30f), "Diving in the Ruins",
-                "Hold {Ability} in Water Form to dive. There's a whole drowned city down there, and a colonnade along the east wall with a roof on it...", HintTheme.Water);
+                "Hold {Ability} as Water to dive.", HintTheme.Water);
             Motes(kit, new Vector3(72f, -2.8f, 62f), new Vector3(54f, 4f, 74f), 50, new Color(0.75f, 1f, 0.85f), 1.6f, 0.06f, new Vector3(0.05f, 0.03f, 0.04f));
             // A mosaic of the sun on the floor of the pool: rings of coloured felt and gold rays.
             Vector3 m = new Vector3(76f, bed + 0.03f, 76f);

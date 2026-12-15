@@ -170,7 +170,7 @@ namespace Patchwork
             PointLight(kit, LiftUpper + new Vector3(-5.4f, 4.5f, 0f), LampGold, 9f, 0.9f);
 
             kit.Hint(new Vector3(TowerX1 + 4f, 1.5f, 11f), new Vector3(6f, 4f, 8f), "The Observatory Express",
-                "The lift to the Observatory, finest cardboard. It wakes up once you've found three Heartstrings: then walk in and press {Ability}.");
+                "Needs three Heartstrings. Then press {Ability}.");
             Plaque(kit, new Vector3(TowerX1 + 2.2f, 0f, 15.6f), 120f, "The Lift",
                 "Elisha Otis showed off his safety lift in New York in 1854. He rode the platform up high, then had the only rope cut in front of the crowd. The brakes caught, and he raised his hat.",
                 "Without lifts nobody would build tall buildings. This one is made of cardboard, which Mr. Otis never tried.");

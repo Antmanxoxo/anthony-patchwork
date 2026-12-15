@@ -401,7 +401,7 @@ namespace Patchwork
             arrive.CameraFrom = SpawnPoint + new Vector3(-6f, 3.4f, 7f);
             arrive.CameraAt = PodLanding + new Vector3(0f, 2.2f, 0f);
             kit.Hint(SpawnPoint + new Vector3(0f, 1.5f, 3f), new Vector3(10f, 4f, 8f), "The Oceanic Museum",
-                "It's long past closing time, but the doors are open. Read the brass plaques as you go: press Ability beside one.");
+                "Closed for the night. Go on in.");
 
             Person(kit, new Vector3(6.5f, 0f, -118.5f), 200f, ToyNpc.Kind.Nutcracker, "Ticket-master Tock", new Color(0.2f, 0.25f, 0.55f), new Color(1f, 0.8f, 0.35f), 0.82f, () => new[]
             {
@@ -649,7 +649,7 @@ namespace Patchwork
                 "You can climb on nearly everything in the Hall of Deep Time. Don't tell the Sergeant I said."
             });
             kit.Hint(new Vector3(0f, 1.5f, -96f), new Vector3(14f, 4f, 8f), "The Grand Atrium",
-                "The Hall of Deep Time is through the arch on the left. The grand staircase leads to the galleries: there's a Heartstring up on the balcony by the Great Window.");
+                "A Heartstring waits up on the balcony.");
         }
 
         // Little glowing stars and a few stitched constellations on the underside of a ceiling.

@@ -239,7 +239,7 @@ namespace Patchwork
                 "Or do what any sensible sailor'd do, and go as Water. Ye can swim the lot. There's even a spring by the big tank that'll throw ye up to the keepers' catwalk."
             });
             kit.Hint(new Vector3(-60f, 1.5f, 13f), new Vector3(16f, 4f, 8f), "The Kelp Pool",
-                "Only Water Form can swim. Everyone else: hop the star patches (two of them glide from side to side), swing the lanterns on the right, or ride the vents on the left.");
+                "Swim as Water, or hop the star patches across.");
             TrailLine(kit, new Vector3(-60f, 1.2f, -2f), new Vector3(-60f, 1.2f, 16f), 6);
             foreach (float x in new[] { -80f, -70f, -50f, -40f }) TownKit.Bench(kit, new Vector3(x, 0f, 12f), 0f);
 
@@ -369,7 +369,7 @@ namespace Patchwork
                 "In 1960, Jacques Piccard and Don Walsh climbed into a steel ball called the Trieste and sank for nearly five hours, to the bottom of the Challenger Deep: almost eleven kilometres down.",
                 "On the way a window cracked with a bang. They kept going. At the very bottom, in the light of their lamp, they saw a flatfish looking back at them.");
             kit.Hint(new Vector3(-24f, 1.5f, TunnelZ), new Vector3(8f, 4f, 8f), "The Deepsea Tunnel",
-                "Take your time. Half way along is the Bell: bounce on the jelly cushion for the Heartstring at the top of the dome.");
+                "Bounce the jelly cushion up to the Heartstring.");
         }
 
         // One run of the glass tunnel along z = TunnelZ, from x0 to x1: a walkway on stone

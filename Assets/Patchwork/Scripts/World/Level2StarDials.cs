@@ -282,6 +282,7 @@ namespace Patchwork
             dials.Quest = quest;
             dials.Centre = foot;
             dials.Plaques = new[] { riddlePlaques[0], riddlePlaques[1], riddlePlaques[2] };
+            foreach (var rp in dials.Plaques) if (rp != null && rp.Full != null) { rp.Text = rp.Full; rp.KeepWhole = true; }   // these hold Stella's answers: all of it
             dials.Pointers = new Transform[3];
             dials.Spots = new UseSpot[3];
             var navy = PatchworkAssets.Felt(new Color(0.12f, 0.14f, 0.32f));

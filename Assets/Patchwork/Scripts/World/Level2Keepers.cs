@@ -414,7 +414,7 @@ namespace Patchwork
             });
             kit.AddCheckpoint(new Vector3(-60f, 0f, 84f), 0f);
             kit.Hint(new Vector3(-60f, 1.5f, 80.5f), new Vector3(8f, 4f, 4f), "Behind the Glass",
-                "This is where the museum's keepers look after the tanks. Past the next door the tanks are open at the top: in Water Form you can dive straight in, and swim from one to the next through the old pipes underneath.", HintTheme.Water);
+                "Dive into the tanks as Water.", HintTheme.Water);
             Mark("Narration_KeepersDoor", new Vector3(-60f, 1f, 79f));
             Mark("Narration_Marlow", new Vector3(-55f, 1f, 90f));
 
@@ -1837,7 +1837,7 @@ namespace Patchwork
             });
             Z.Add(new Level2Mood.Zone
             {
-                Name = "The Lantern Deep", Line = "The Lantern Deep. No sun has ever come down here. Everything that shines, shines all by itself.",
+                Name = "The Lantern Deep", Line = "The Lantern Deep. Everything here shines by itself.",
                 Box = Box(-57f, -36f, -26f, -0.3f, 98f, 126f),
                 AmbientSky = new Color(0.06f, 0.08f, 0.2f), AmbientSide = new Color(0.04f, 0.05f, 0.14f), AmbientGround = new Color(0.02f, 0.02f, 0.06f),
                 Fog = new Color(0.01f, 0.02f, 0.07f), Backdrop = new Color(0.005f, 0.01f, 0.04f), SunColor = new Color(0.3f, 0.4f, 0.8f), FogStart = 2f, FogEnd = 30f, Sun = 0.05f, Depth = 1f,
@@ -1845,7 +1845,7 @@ namespace Patchwork
             });
             Z.Add(new Level2Mood.Zone
             {
-                Name = "The Frozen Sea", Line = "The Frozen Sea. The coldest water in the museum, and the warmest-hearted penguins.",
+                Name = "The Frozen Sea", Line = "The Frozen Sea. Cold water, warm penguins.",
                 Box = Box(-86f, -63f, -13f, -0.3f, 134f, 175f),
                 AmbientSky = new Color(0.6f, 0.72f, 0.85f), AmbientSide = new Color(0.45f, 0.55f, 0.7f), AmbientGround = new Color(0.3f, 0.35f, 0.45f),
                 Fog = new Color(0.4f, 0.55f, 0.7f), Backdrop = new Color(0.2f, 0.3f, 0.45f), SunColor = new Color(0.85f, 0.92f, 1f), FogStart = 4f, FogEnd = 50f, Sun = 0.35f, Depth = 0.7f,
@@ -1853,7 +1853,7 @@ namespace Patchwork
             });
             Z.Add(new Level2Mood.Zone
             {
-                Name = "The Mangrove", Line = "The Mangrove. Half forest, half sea, and a nursery for nearly everybody.",
+                Name = "The Mangrove", Line = "The Mangrove. Half forest, half sea.",
                 Box = Box(-57f, -36f, -8f, -0.3f, 134f, 175f),
                 AmbientSky = new Color(0.45f, 0.6f, 0.4f), AmbientSide = new Color(0.32f, 0.45f, 0.3f), AmbientGround = new Color(0.22f, 0.2f, 0.14f),
                 Fog = new Color(0.15f, 0.28f, 0.16f), Backdrop = new Color(0.06f, 0.14f, 0.08f), SunColor = new Color(0.9f, 1f, 0.75f), FogStart = 3f, FogEnd = 30f, Sun = 0.3f, Depth = 0.6f,
@@ -1868,7 +1868,7 @@ namespace Patchwork
             });
             Z.Add(new Level2Mood.Zone
             {
-                Name = "Behind the Glass", Line = "Behind the Glass. Every aquarium has a back door, and this is the museum's.",
+                Name = "Behind the Glass", Line = "Behind the Glass: the museum's back door.",
                 Box = Box(-90f, -32f, -27f, KwTop + 2f, KwHall, KwZ1 + 2f),
                 AmbientSky = new Color(0.36f, 0.46f, 0.55f), AmbientSide = new Color(0.26f, 0.34f, 0.42f), AmbientGround = new Color(0.14f, 0.18f, 0.22f),
                 Fog = new Color(0.06f, 0.12f, 0.16f), Backdrop = new Color(0.03f, 0.06f, 0.1f), SunColor = new Color(0.7f, 0.85f, 1f), FogStart = 30f, FogEnd = 150f, Sun = 0.35f, Depth = 0.3f

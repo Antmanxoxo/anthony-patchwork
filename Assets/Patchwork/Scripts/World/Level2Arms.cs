@@ -64,7 +64,7 @@ namespace Patchwork
             kit.AddCheckpoint(new Vector3(cx + 1.7f, 0f, -1f), 180f);   // (its easel stands beside the aisle carpet, not in the doorway)
             TrailLine(kit, new Vector3(cx, 1.2f, 2f), new Vector3(cx, 1.2f, -14f), 6);
             kit.Hint(new Vector3(cx, 1.5f, 0f), new Vector3(10f, 4f, 7f), "The Hall of Arms",
-                "Armour from all over the world, and a model castle at the far end you're allowed to climb. (Mind the helmets. They look.)");
+                "Climb the model castle at the far end.");
 
             // ----- The armours: four a side -----
             float wx = cx - 13f, ex = cx + 13f;
@@ -562,7 +562,7 @@ namespace Patchwork
             kit.GoldenButton("L2_b_keep", c + new Vector3(0.6f, 7.9f, -1.4f));
             SecretMarble.Place(kit, c + new Vector3(-2.6f, 1.2f, -3.4f), "L2_marble_armoury", new Color(0.9f, 0.4f, 0.4f));
             kit.Hint(c + new Vector3(2f, 1.5f, 8f), new Vector3(8f, 4f, 5f), "The Model Castle",
-                "Hop onto the wall, then tower to tower: each is a step taller than the last. The golden button is on top of the keep.");
+                "Tower to tower, up to the golden button.");
             Plaque(kit, c + new Vector3(4.2f, 0f, 8.2f), 0f, "A Castle",
                 "A castle is a machine for making a few people very hard to get at. Every part has a job: the towers stick out so defenders can shoot along the wall, and the stairs wind clockwise so an attacker climbing them has no room to swing his sword arm.",
                 "This model was built by the museum's carpenters, who would like it known that it has been climbed on since the day it was finished.");

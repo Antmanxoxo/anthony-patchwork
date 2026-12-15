@@ -275,7 +275,7 @@ namespace Patchwork
             Plaque(kit, c + new Vector3(8.8f, 0f, 3f), 90f, "The Carousel",
                 "Carousels began as practice for knights: riders galloped in a circle trying to spear a ring. By the 1800s someone had the good sense to swap the real horses for carved ones and add music.",
                 "This one has no horses at all. The museum's carpenters thought the sea creatures deserved a turn.");
-            kit.Hint(c + new Vector3(9f, 1.5f, -4f), new Vector3(6f, 4f, 6f), "The Carousel", "Hop on and take a ride. It never stops.");
+            kit.Hint(c + new Vector3(9f, 1.5f, -4f), new Vector3(6f, 4f, 6f), "The Carousel", "Hop on!");
             Trail(kit, 10, c + new Vector3(0f, 1.9f, 6.2f), c + new Vector3(4.4f, 1.9f, 4.4f), c + new Vector3(6.2f, 1.9f, 0f), c + new Vector3(4.4f, 1.9f, -4.4f), c + new Vector3(0f, 1.9f, -6.2f), c + new Vector3(-4.4f, 1.9f, -4.4f));
         }
 

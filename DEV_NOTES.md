@@ -1080,6 +1080,12 @@ Stuff I need to remember about how Patchwork is put together.
 
 - Saves: the editor uses save.json and a build uses game_save.json, both in persistentDataPath (shared, same company and product name). PlayerPrefs are already separate between the editor and a build. A build starting with no save clears the map fog (MapScreen.ForgetAll).
 
+- Dialogue limits (DialogueBox.MaxLines / MaxChars) are set per level in PatchworkGame: Level 2 is 3 lines and 170 characters, other levels have no limit. Over-long lines are cut at the last full sentence that fits. An Npc with KeepWhole set is never cut (the star-dial answer plaques).
+- Level 2 plaques keep all their cards in ExhibitPlaque.Full but show only the first (Text). StarDials puts the full text back on the three answer plaques.
+- Bloom (LevelLook): threshold 1.3 and clamp 5. The clamp is what stops sun sparkle on shiny materials from flickering into big halos at high resolutions. Level 1: Glow 0.38, SunIntensity 1.2.
+- ScoreBubbles.Settle never nudges anything upward through a collider (it line-casts first), so collectibles in small rooms stay under the ceiling. Check "Bubbles settled" in the audit for big upward moves.
+- Hob's Burrow is 6.5 m tall with a camera zone (-1.5 distance, +3 pitch). The jewel sits at (5.9, 3.95, 6.1) from the room's origin.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

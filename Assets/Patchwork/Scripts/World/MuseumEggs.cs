@@ -326,7 +326,7 @@ namespace Patchwork
             drone.Play();
             game.Blackout(1f);
             Sfx.Play(SfxId.PlatformThunk, 0.5f);
-            Narrator.Say("The lamps went out, all but three. The music stopped as if somebody had put a hand over it. And the gallery was a good deal longer than it had been.");
+            Narrator.Say("The lamps went out, the music stopped, and the gallery got longer.");
         }
 
         void End()
@@ -463,7 +463,7 @@ namespace Patchwork
                         FxBurst.Spawn(FxBurst.Kind.Sparkle, c, Color.white);
                         Sfx.Play(SfxId.PrizeFanfare, 0.7f);
                         Sfx.PlayPitched(SfxId.Squeak, 0.6f, 0.7f);
-                        Narrator.Say("It was a coat stand. It had been a coat stand the whole time. Somebody had put a dust sheet over it, and a party hat on top, and in its one wooden hand it was holding a cake. The ducks, it turned out, had come for the cake.");
+                        Narrator.Say("It was a coat stand, in a party hat, holding a cake. The ducks had come for the cake.");
                         game.Heal(PatchworkGame.MaxHearts);
                         if (!GameState.IsHatUnlocked(5))
                         {
@@ -735,7 +735,7 @@ namespace Patchwork
             if (n >= Count)
             {
                 game.Heal(PatchworkGame.MaxHearts);
-                Narrator.Say("Five dust bunnies, in one satchel, all blowing raspberries at once. It sounded like a very small motorcycle.");
+                Narrator.Say("Five dust bunnies in one satchel, all blowing raspberries.");
                 if (Level2Quest.Instance != null) Level2Quest.Instance.Secret("dusties");
             }
             else game.ShowToast("Hoovered up a dust bunny!  (" + n + " of " + Count + ")");
@@ -957,7 +957,7 @@ namespace Patchwork
             if (!GameState.IsHintSeen("L2_q_hint_dusty"))
             {
                 GameState.SetHintSeen("L2_q_hint_dusty");
-                Narrator.Say("Out from under the sheet shot something round and grey and fluffy, blowing a raspberry. A dust bunny: the museum sort, which grow rather large. Only a good draught would catch it.");
+                Narrator.Say("A dust bunny shot out, blowing a raspberry. Only a good draught would catch it.");
             }
         }
 

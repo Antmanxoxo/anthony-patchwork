@@ -2,6 +2,22 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## December 14, 2026
+
+### Less reading in the museum
+
+- Every hint in Level 2 is now one short line instead of a paragraph.
+- People say their piece in three lines at most, and a very long line stops at the end of a sentence. Wick, Keeper Marlow, the Castellan, Professor Plume, Tock, Mrs. Sudsbury and Old Barnacle had their big speeches rewritten short, with what you need to do up front.
+- Museum plaques show one card each instead of two or three. The three plaques that hold Stella's star-dial answers still show everything.
+- The narrator's unvoiced lines in the museum (lenses found, the armour fight, the seams, the moths) are a sentence each now. The voiced ones are unchanged so they still match their recordings.
+
+### Level 1: the sun glare and Hob's Burrow
+
+- The sunny glare that shimmered in the Windows build: glow now only starts on really bright things, and no single pixel can glow more than a few times over, so tiny glints of sun no longer flare into halos as the camera moves. Level 1's sun is a little softer, and the giant brass bed knobs, drawer handles, lamp and curtain rod round the toybox are satin instead of mirror-shiny.
+- Hob's Burrow (the round door in Thread Ravine): the jewel on Hob's root shelf had been pushed up through the ceiling, out of reach. It now sits on the shelf above the last toadstool step. The burrow is taller, the roots no longer hang over the steps and the shelf, and the camera stays close inside.
+- Score bubbles, prizes and jewels can no longer be pushed up through a roof or ceiling when the game makes room for them.
+- Fixed the trophy room's red runner in the Pod being built inside out (it showed up as a warning in the build log).
+
 ## December 7, 2026
 
 ### The built game has its own save

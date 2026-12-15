@@ -436,6 +436,7 @@ namespace Patchwork
     {
         public string Title = "Exhibit";
         public string[] Text = { "..." };
+        public string[] Full;           // every card it was written with (Text may be just the first)
         public Vector3 Head;
 
         public override string DisplayNameText { get { return Title; } }

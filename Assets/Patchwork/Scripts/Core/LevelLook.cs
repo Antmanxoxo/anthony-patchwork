@@ -97,7 +97,11 @@ namespace Patchwork
             tone.mode.Override(TonemappingMode.Neutral);
 
             var bloom = p.Add<Bloom>(true);
-            bloom.threshold.Override(1.15f);
+            // Only properly bright things glow, and no single pixel can glow more than a few
+            // times over. Without the cap, a tiny glint of sun on a shiny button flares into a
+            // big halo one frame and vanishes the next, so sunny places shimmer as you move.
+            bloom.threshold.Override(1.3f);
+            bloom.clamp.Override(5f);
             bloom.intensity.Override(level.Glow);
             bloom.scatter.Override(0.68f);
             bloom.tint.Override(new Color(1f, 0.93f, 0.86f));

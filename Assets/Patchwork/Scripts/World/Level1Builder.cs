@@ -92,7 +92,8 @@ namespace Patchwork
             info.Contrast = 5f;
             info.Miniature = 0.7f;
             info.Warmth = 9f;
-            info.Glow = 0.55f;
+            info.Glow = 0.38f;
+            info.SunIntensity = 1.2f;   // bright, not glaring: 1.5 bleached the cobbles and sparkled off everything shiny
             info.HeartstringsNeeded = HeartstringsNeeded;
             info.Area.SetMinMax(new Vector3(-Half, -6f, -Half), new Vector3(Half, 40f, Half));
             info.MapArea = new Bounds(Vector3.zero, new Vector3(Half * 2f, 10f, Half * 2f));

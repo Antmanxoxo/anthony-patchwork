@@ -391,6 +391,9 @@ namespace Patchwork
                 Vector3 n = Nudges[i];
                 if (!allowSide && (n.x != 0f || n.z != 0f)) continue;
                 Vector3 q = start + n;
+                // Never through a roof or a ceiling: a jewel pushed up through the top of a
+                // little room ends up out of reach on the far side of it.
+                if (n.y > 0f && Physics.Linecast(start, q + Vector3.up * rad, ~0, QueryTriggerInteraction.Ignore)) continue;
                 if (Clear(q, rad, props)) { result = q; return true; }
             }
             result = start;

@@ -80,7 +80,7 @@ namespace Patchwork
                 ShowBanner("Dawn of the First Stitch", "- Again -");
                 Unsilence();
                 if (Level2Quest.Instance != null) Level2Quest.Instance.Secret("moon");
-                Narrator.Say("Patch wound the little clock tower backwards, and the whole night went back with it, three stitches' worth. The moon went home looking, if anything, rather put out.");
+                Narrator.Say("Patch wound the clock back, and the moon went home, rather put out.");
                 if (Spot != null) Spot.Label = "Wind the little clock tower";
             }
         }
@@ -163,7 +163,7 @@ namespace Patchwork
                     {
                         Sfx.Play(SfxId.Whoosh, 0.6f);
                         Unsilence();
-                        Narrator.Say("And then the moon, which had come all that way, only blinked, and yawned enormously, and said it had just wanted a closer look at the whale. Then it went home, rather sheepishly.");
+                        Narrator.Say("The moon only yawned. It had just wanted a look at the whale. Then it went home.");
                     }
                     if (t > 5.5f)
                     {

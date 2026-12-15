@@ -419,8 +419,8 @@ namespace Patchwork
             Prizes.GrantSticker(StickerId.Telescope);
             Sfx.Play(SfxId.PrizeFanfare, 0.55f);
             var game = PatchworkGame.Instance;
-            if (game != null) game.ShowToast("Click, click, click: the Night Glass swings round and settles. She's in the glass. Go and look!");
-            Narrator.Say("Four moons, the comet's year, and the stars in hundreds. The great telescope turned on its brass, slow as a sunflower, and stopped exactly where the rhyme said she'd be.");
+            if (game != null) game.ShowToast("The Night Glass settles. Go and look!");
+            Narrator.Say("The great telescope turned, slow as a sunflower, and stopped right where she'd be.");
         }
         public int ClotsCleared { get { int n = 0; for (int i = 0; i < 4; i++) if (GameState.IsHintSeen(ClotKey(i))) n++; return n; } }
         int CrabStage { get { return Seen("crab2") ? 2 : Seen("crab1") ? 1 : 0; } }
@@ -477,7 +477,7 @@ namespace Patchwork
             var game = PatchworkGame.Instance;
             if (n >= LampsTotal) Secret("rounds");
             else if (game != null) game.ShowToast("Night lamp lit.  (" + n + " of " + LampsTotal + " on Wick's round)");
-            if (n == 1) Narrator.Say("Patch turned the little brass wheel, and the lamp remembered what it was for. The grey drew back to the edge of the light and waited there, like a cat that has been told no.");
+            if (n == 1) Narrator.Say("The lamp came back on, and the grey backed off like a cat told no.");
         }
 
         void Start()
@@ -610,14 +610,14 @@ namespace Patchwork
                 if (visitor != null)
                 {
                     visitor.Knocked = KingKnocked;
-                    Narrator.Say("The Object Glass, still warm from the Captain's chest. And at the far end of the hall, up on the toy castle, something very tall unfolded itself, looked at Patch with all its eyes, and folded away again.");
+                    Narrator.Say("The Object Glass. And up on the toy castle, something very tall watched, then folded away.");
                     return;
                 }
             }
-            if (n >= 3) Narrator.Say("Three lenses, safe in Patch's satchel, clinking. Now for the top of the house, and Stella, and the time: which was getting on.");
-            else if (which == 0) Narrator.Say("The Object Glass: the big one, the one that gathers the light. It was still warm from the Captain's chest.");
-            else if (which == 1) Narrator.Say("The Field Lens, washed clean. All down the hall the tanks were turning blue again, one after another, like lamps being lit.");
-            else Narrator.Say("The Eye Lens: the little one you put your eye to. The helmet lay on its side, quite empty, and only a helmet.");
+            if (n >= 3) Narrator.Say("Three lenses, clinking in the satchel. Now up to Stella.");
+            else if (which == 0) Narrator.Say("The Object Glass, still warm from the Captain's chest.");
+            else if (which == 1) Narrator.Say("The Field Lens. The tanks turned blue again, one by one.");
+            else Narrator.Say("The Eye Lens. The helmet was only a helmet again.");
         }
 
         // ------------------------------------------------------------------ The Hall of Arms
@@ -645,7 +645,7 @@ namespace Patchwork
             else
             {
                 if (game != null) game.ShowToast(TankNames[which] + " runs clear again!  (" + n + " of 4)");
-                if (n == 1) Narrator.Say("The knot came apart all at once, and the colour came back into the water the way a blush comes into a face.");
+                if (n == 1) Narrator.Say("The knot came apart, and the colour flooded back.");
             }
         }
 
@@ -710,7 +710,7 @@ namespace Patchwork
         void KingKnocked()
         {
             Secret("thimble");
-            Narrator.Say("Nobody had ever hit the Unravelled King before. You could tell, because he didn't know what to do about it. His thimble rang on the floor like a dropped bell, and he was gone before it stopped.");
+            Narrator.Say("Nobody had ever hit the Unravelled King before. His thimble rang on the floor, and he was gone.");
         }
 
         // ------------------------------------------------------------------ The seams
@@ -740,12 +740,12 @@ namespace Patchwork
                 game.ShowToast("All five seams stitched! Nothing more can come up that way.");
                 game.Heal(PatchworkGame.MaxHearts);
                 if (game.Player != null) ScoreKeeper.Bonus(2000, game.Player.Motor.Center);
-                Narrator.Say("Five rips, five rows of stitches, and not one of them straight. The museum floor had never looked so well mended, or so pleased with itself.");
+                Narrator.Say("Five rips, five crooked rows of stitches. The floor looked very pleased with itself.");
             }
             else
             {
                 game.ShowToast("Seam stitched in " + SeamPlaces[which] + "!  (" + n + " of " + Seams + ")");
-                if (n == 1) Narrator.Say("Patch pulled the last stitch tight and the rip was only a scar. Whatever was on the other side of it knocked twice, politely, and went away.");
+                if (n == 1) Narrator.Say("The last stitch pulled tight. Something knocked twice underneath, and went away.");
             }
         }
 
@@ -806,7 +806,7 @@ namespace Patchwork
             Mark(stage == 0 ? "crab1" : "crab2");
             var game = PatchworkGame.Instance;
             if (game != null) game.ShowToast("The Helmet Crab slipped through a seam! It's making for " + CrabPlaces[stage + 1] + ".");
-            if (stage == 0) Narrator.Say("A diving helmet, on legs, with something bright in its claw. It looked at Patch, and Patch looked at it, and then there was only a loose thread where it had been.");
+            if (stage == 0) Narrator.Say("A diving helmet on legs, with something bright in its claw. Then it was gone.");
             else Narrator.Say("Gone again. But it was running out of museum.");
             PlaceCrab(true);
         }
@@ -916,13 +916,13 @@ namespace Patchwork
                     game.ShowToast("The Night Glass is ready. Go and look!");
                     Sfx.Play(SfxId.PrizeFanfare, 0.5f);
                     if (greatSeam != null && greatSeam.Births == 0) Secret("nomoth");
-                    if (HasSecret("thimble")) Narrator.Say("And that was the last of them. Nobody bowed this time. Somewhere below, a clock began to strike, and on the Observatory floor a thimble the size of a bucket lay on its side, still rocking. Midnight.");
+                    if (HasSecret("thimble")) Narrator.Say("The last of them. Nobody bowed this time. Somewhere below, a clock struck midnight.");
                     else if (visitor != null)
                     {
                         visitor.Leave();
-                        Narrator.Say("The last moth went out like a candle. The tall shape took off its thimble, which may have been a bow, and stepped backward into a seam. Somewhere below, a clock began to strike. Midnight.");
+                        Narrator.Say("The last moth went out. The tall shape bowed, and stepped back into a seam. Midnight.");
                     }
-                    else Narrator.Say("The last moth went out like a candle. Somewhere below, a clock began to strike. Midnight; and the telescope was pointing the right way.");
+                    else Narrator.Say("The last moth went out. Midnight, and the telescope pointed the right way.");
                 }
             }
 
@@ -946,7 +946,7 @@ namespace Patchwork
                 {
                     if (s == null || s.IsBeaten || (s.Feet - pp).sqrMagnitude > 170f) continue;
                     Mark("say_seam");
-                    Narrator.Say("A rip in the floor, as long as a sofa, with fingers of grey thread feeling about its edges. That was how they had come in: up from the Underside, the back of everything, where the knots are.");
+                    Narrator.Say("A rip in the floor, as long as a sofa. That's how the Fray got in.");
                     game.ShowToast("A seam! Three hits in a row stitch it shut.");
                     break;
                 }
@@ -962,7 +962,7 @@ namespace Patchwork
                     Vector3 d = ClotSpots[i] - pp;
                     if (new Vector2(d.x, d.z).magnitude > 16f) continue;
                     Mark("say_tanks");
-                    Narrator.Say("The water in the tank had gone the colour of dishwater, and in the middle of it hung a knot of grey thread as big as a barrel, with one eye, which opened.");
+                    Narrator.Say("In the grey water hung a knot as big as a barrel. Its one eye opened.");
                     break;
                 }
             }
@@ -1094,7 +1094,7 @@ namespace Patchwork
                             active.Add(i);
                         }
                         game.ShowToast("The Captain raises his sword: two armours climb down again!");
-                        Narrator.Say("The Captain lifted his sword, and the strings above him twitched; and two suits that had been quite finished with all this stepped down a second time.");
+                        Narrator.Say("The Captain raised his sword, and two suits got up again.");
                     }
                     bool left = false;
                     foreach (int i in active) if (!Guards[i].IsBeaten) left = true;
@@ -1124,7 +1124,7 @@ namespace Patchwork
             Gate.position = new Vector3(80f, 8.2f, 5f);
             Sfx.Play(SfxId.GateRumble, 0.6f);
             game.ShowToast(wave == 0 ? "The portcullis has dropped! Beat the Hollow Guard to raise it." : "The portcullis drops again...");
-            if (wave == 0) Narrator.Say("The portcullis came down behind Patch like a full stop. And down the hall, one after another, the helmets turned.");
+            if (wave == 0) Narrator.Say("The portcullis slammed shut. Down the hall, the helmets turned.");
         }
 
         void StartWave()
@@ -1138,7 +1138,7 @@ namespace Patchwork
                 if (Suits[i] != null) Suits[i].gameObject.SetActive(false);
                 Guards[i].Wake(Landings[i]);
             }
-            if (wave == 2) Narrator.Say("Last of all the Knight stepped down: the Hollow Captain, with a round blue glass shining on his chest where a heart would go.");
+            if (wave == 2) Narrator.Say("Last came the Hollow Captain, a blue lens shining on his chest.");
         }
 
         // Patch unravelled (or got out somehow): the armours go back, and the wave starts over
@@ -1178,7 +1178,7 @@ namespace Patchwork
             Sfx.Play(SfxId.PrizeFanfare, 0.5f);
             game.ShowToast("The Hollow Guard is beaten! The portcullis is up.");
             if (!scratched && Quest != null) Quest.Secret("flawless");
-            Narrator.Say("Then it was quiet. Eight suits of armour stood on eight plinths, looking as if they had never moved, and would thank you not to mention it.");
+            Narrator.Say("Then it was quiet. The armour stood still, as if it had never moved.");
             if (Quest != null) Quest.ArmsBeaten(lastFall);
         }
     }

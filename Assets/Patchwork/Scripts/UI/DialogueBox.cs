@@ -15,6 +15,12 @@ namespace Patchwork
         float openTime;
         int lastBlipChar;
         const float CharsPerSecond = 42f;
+        // The most lines one chat can run to (0: no limit). Set per level: in the museum people
+        // say their piece in a few lines and let you get back to playing.
+        public static int MaxLines;
+        // And the longest a single line can be (0: no limit): a longer one stops at the end of
+        // the last whole sentence that fits.
+        public static int MaxChars;
 
         public DialogueBox(PatchworkGame game)
         {
@@ -25,6 +31,11 @@ namespace Patchwork
         {
             npc = speaker;
             lines = speaker.NextLines();
+            if (lines == null || lines.Length == 0) lines = new[] { "..." };
+            if (MaxLines > 0 && lines.Length > MaxLines && !speaker.KeepWhole) System.Array.Resize(ref lines, MaxLines);
+            else lines = (string[])lines.Clone();
+            if (MaxChars > 0 && !speaker.KeepWhole)
+                for (int i = 0; i < lines.Length; i++) lines[i] = Shorten(lines[i], MaxChars);
             line = 0;
             shown = 0f;
             lastBlipChar = 0;
@@ -47,6 +58,18 @@ namespace Patchwork
 
             // Patch faces the captain.
             game.Player.Motor.Teleport(game.Player.transform.position, Mathf.Atan2(-away.x, -away.z) * Mathf.Rad2Deg);
+        }
+
+        static string Shorten(string s, int max)
+        {
+            if (string.IsNullOrEmpty(s) || s.Length <= max) return s;
+            int cut = -1;
+            for (int i = 40; i < max && i < s.Length - 1; i++)
+            {
+                char c = s[i];
+                if ((c == '.' || c == '!' || c == '?') && s[i + 1] == ' ') cut = i + 1;
+            }
+            return cut > 0 ? s.Substring(0, cut) : s;
         }
 
         // Returns who we were talking to.

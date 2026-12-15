@@ -414,7 +414,8 @@ namespace Patchwork
             ClearGrass(new Vector3(RavineWest - 1.2f, 0f, BurrowZ + 0.8f), 0.6f);
 
             Vector3 o = BurrowRoom;
-            var size = new Vector3(16f, 5.5f, 14f);
+            // (Tall enough that the camera has room behind you on the toadstools and the shelf.)
+            var size = new Vector3(16f, 6.5f, 14f);
             WarpAt(kit, new Vector3(wall + 0.7f, floor + 1.2f, BurrowZ), new Vector3(1.4f, 2.4f, 2.4f), o + new Vector3(-5.6f, 0f, -4f), 90f, true, "Knock");
             kit.Hint(new Vector3(wall + 3f, floor + 1.5f, BurrowZ), new Vector3(4f, 3f, 6f), "A Little Round Door",
                 "Somebody lives down here, in the ravine wall. Perhaps they're in?");
@@ -430,6 +431,7 @@ namespace Patchwork
                 float x = (float)(rng.NextDouble() * 2.0 - 1.0) * (size.x * 0.5f - 1f);
                 float z = (float)(rng.NextDouble() * 2.0 - 1.0) * (size.z * 0.5f - 1f);
                 float len = 0.6f + (float)rng.NextDouble() * 1.2f;
+                if (x > 2f && z > 2.5f) continue;   // none over the toadstool steps and the root shelf
                 kit.Deco(PrimitiveType.Cylinder, o + new Vector3(x, size.y - len * 0.5f, z), new Vector3(0.12f, len * 0.5f, 0.12f), rootMat,
                     new Vector3((float)(rng.NextDouble() * 30.0 - 15.0), 0f, (float)(rng.NextDouble() * 30.0 - 15.0)), gi);
             }
@@ -444,7 +446,7 @@ namespace Patchwork
             Vector3 hearth = o + new Vector3(2f, 0f, -size.z * 0.5f + 0.5f);
             var brick = PatchworkAssets.Brick(new Color(0.62f, 0.4f, 0.34f));
             kit.Block(hearth + new Vector3(0f, 1.1f, 0f), new Vector3(3f, 2.2f, 1f), new Color(0.62f, 0.4f, 0.34f), "Hearth", brick);
-            kit.Block(hearth + new Vector3(0f, 3.9f, -0.1f), new Vector3(1.4f, 3.4f, 0.8f), new Color(0.62f, 0.4f, 0.34f), "Chimney", brick);
+            kit.Block(hearth + new Vector3(0f, 2.2f + (size.y - 2.2f) * 0.5f, -0.1f), new Vector3(1.4f, size.y - 2.2f, 0.8f), new Color(0.62f, 0.4f, 0.34f), "Chimney", brick);
             kit.Deco(PrimitiveType.Cube, hearth + new Vector3(0f, 0.6f, 0.51f), new Vector3(1.6f, 1.1f, 0.02f), PatchworkAssets.Plain(new Color(0.1f, 0.07f, 0.06f), 0.2f), default(Vector3), gi);
             Campfire(kit, gi, hearth + new Vector3(0f, 0.02f, 0.75f), 0.7f);
             kit.Deco(PrimitiveType.Cube, hearth + new Vector3(0f, 2.28f, 0.15f), new Vector3(3.3f, 0.15f, 1.2f), PatchworkAssets.Planks(new Color(0.5f, 0.34f, 0.24f)), default(Vector3), gi);
@@ -494,9 +496,13 @@ namespace Patchwork
                 cap.GetComponent<Renderer>().enabled = false;
             }
             kit.Block(o + new Vector3(5.9f, 3.2f, 6.2f), new Vector3(2.6f, 0.2f, 1.4f), new Color(0.48f, 0.36f, 0.26f), "RootShelf", rootMat);
-            for (int i = 0; i < 3; i++)
-                kit.Deco(PrimitiveType.Cylinder, o + new Vector3(4.8f + i * 1.1f, 4.3f, 6.5f), new Vector3(0.16f, 1.1f, 0.16f), rootMat, new Vector3(10f - i * 10f, 0f, 0f), gi);
-            SecretMarble.Place(kit, o + new Vector3(6.6f, 4.1f, 6.2f), MarbleIds[18], MarbleColor(18));
+            // Two roots holding the shelf up at its ends, and the jewel sitting in the middle of it,
+            // just above where you land off the last toadstool.
+            for (int s = -1; s <= 1; s += 2)
+                kit.Deco(PrimitiveType.Cylinder, o + new Vector3(5.9f + s * 1.45f, 3.3f + (size.y - 3.3f) * 0.5f, 6.75f), new Vector3(0.18f, (size.y - 3.3f) * 0.5f, 0.18f), rootMat, default(Vector3), gi);
+            SecretMarble.Place(kit, o + new Vector3(5.9f, 3.95f, 6.1f), MarbleIds[18], MarbleColor(18));
+            // Low, close camera in here: it's a burrow, not a hall.
+            kit.AddCameraZone(o + Vector3.up * size.y * 0.5f, size, -1.5f, 3f);
             WarmLight(gi, o + new Vector3(-3f, 4f, 3f), 11f, 0.9f, new Color(0.7f, 0.85f, 1f));
 
             var hob = Toy(kit, o + new Vector3(-1.4f, 0.05f, -4.4f), -85f, ToyNpc.Kind.Teddy, "Old Hob", new Color(0.62f, 0.56f, 0.5f), new Color(0.4f, 0.5f, 0.38f), ToyNpc.Instrument.None, 0.7f, new Color(0.45f, 0.5f, 0.4f));
