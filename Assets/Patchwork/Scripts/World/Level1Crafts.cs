@@ -162,7 +162,7 @@ namespace Patchwork
             var g = kit.Group("TapeBridge", anchor);
             // The case: a fat round tape measure standing on the east bank beside the path, with a
             // steel lip on the ground that the tape slides out from under.
-            var body = kit.Group("TapeCase", anchor + new Vector3(1.3f, 0f, 2.9f));
+            var body = kit.Group("TapeCase", anchor + new Vector3(5.4f, 0f, 2.9f));   // (just inside the gate, clear of its tower)
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.5f, 0f), new Vector3(3f, 0.75f, 3f), PatchworkAssets.Plain(new Color(0.95f, 0.4f, 0.3f), 0.75f), new Vector3(90f, 0f, 0f), body);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.5f, -0.76f), new Vector3(1.9f, 0.02f, 1.9f), PatchworkAssets.Plain(new Color(0.99f, 0.95f, 0.86f), 0.5f), new Vector3(90f, 0f, 0f), body);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.5f, -0.8f), new Vector3(0.5f, 0.03f, 0.5f), steel, new Vector3(90f, 0f, 0f), body);

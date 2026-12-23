@@ -347,7 +347,7 @@ namespace Patchwork
             kit.Block(new Vector3(25.5f, -0.1f, 0f), new Vector3(13f, 0.3f, 10f), CobbleCol, "EastStreet", cobble);
             kit.AddCheckpoint(SquareSpot, 0f);
             kit.Hint(SquareSpot + new Vector3(0f, 1.5f, 0f), new Vector3(10f, 4f, 6f), "Toybox Town",
-                "It's the Mayor's wedding day, but the Fray has spoiled the town band's instruments! Press {Ability} to talk to the toys, and {Map} to open the town map.");
+                "The Fray has spoiled the wedding band! {Ability} talks to the toys, {Map} opens the map.");
 
             // ----- The bandstand -----
             Vector3 b = Bandstand;
@@ -514,7 +514,7 @@ namespace Patchwork
             kit.Thread(t + new Vector3(-4.7f, 16.8f, -1f), LevelKit.Palette.Gold);
             kit.Thread(t + new Vector3(-4.7f, 16.8f, -3f), LevelKit.Palette.Gold);
             kit.Hint(new Vector3(-9f, 1.5f, 20f), new Vector3(5f, 4f, 4f), "Chimney Smoke",
-                "Wind Form can ride the smoke from chimneys and the steam from vents, right up over the rooftops.", HintTheme.Wind);
+                "Wind rides smoke and steam up over the rooftops.", HintTheme.Wind);
 
             // The Fray's knot, wrapped round the south clock face.
             var knot = kit.Group("TowerKnot", t + new Vector3(0f, 19f, -4.9f));
@@ -577,7 +577,7 @@ namespace Patchwork
             };
             Challenge(foes, MakeHeartstring(kit, "L1_hs_tangle", "Tin Tangle", new Vector3(0f, 1.7f, 46f), true));
             kit.Hint(new Vector3(0f, 1.5f, 34.5f), new Vector3(8f, 4f, 3f), "Snarlings!",
-                "The Fray's little creatures have taken over the barracks. Jump on their heads to unravel them, but don't let them nip you: three nips and you unravel!");
+                "Jump on their heads to unravel them. Three nips and you unravel!");
             kit.AddCheckpoint(new Vector3(0f, 0.06f, 35.5f), 0f);
         }
 
@@ -594,7 +594,7 @@ namespace Patchwork
             TownKit.StreetLamp(kit, new Vector3(-34f, 0f, -5.5f));
             kit.AddCheckpoint(new Vector3(-32.4f, 0f, 1.5f), -90f);
             kit.Hint(new Vector3(-34.5f, 1.5f, 0f), new Vector3(4f, 4f, 9f), "Swing on Anything Pink",
-                "As Yarn, hold {Ability} near anything wrapped in pink yarn to swing: pegs on a clothesline, lanterns, big knots. Let go to fly!", HintTheme.Yarn);
+                "As Yarn, hold {Ability} near anything pink to swing. Let go to fly!", HintTheme.Yarn);
 
             // The clothesline over the ravine. The golden button hangs under the middle of the swing.
             TownKit.Clothesline(kit, new Vector3(RavineEast + 2.4f, 0f, 1.5f), new Vector3(RavineWest - 0.6f, 0f, 1.5f), 9.4f, 1.4f, new[] { 0.53f });
@@ -676,7 +676,7 @@ namespace Patchwork
             TownKit.Bench(kit, new Vector3(46.2f, 0.05f, -22f), -90f);
             kit.AddCheckpoint(new Vector3(43.5f, 0.05f, 0f), 90f);
             kit.Hint(new Vector3(43.5f, 1.5f, 8f), new Vector3(6f, 3f, 4f), "Deep Water",
-                "Only Water Form can swim, and it swims fast! Hop in through a gap in the railings, and {Jump} to leap back out.", HintTheme.Water);
+                "Only Water can swim. {Jump} to leap back out.", HintTheme.Water);
             // Threads floating down the canal for swimmers.
             kit.ThreadLine(new Vector3(36f, CanalSurface + 0.45f, -78f), new Vector3(36f, CanalSurface + 0.45f, -52f), 5);
             kit.ThreadLine(new Vector3(36f, CanalSurface + 0.45f, 48f), new Vector3(36f, CanalSurface + 0.45f, 78f), 5);
@@ -767,7 +767,7 @@ namespace Patchwork
                     kit.Deco(PrimitiveType.Cube, L(-hw - 0.04f, 4f + f * 4f, i * 3.5f), new Vector3(0.06f, 1.6f, 1.2f), pane);
                 }
             kit.Hint(L(0f, 1.5f, -hd - 2.5f), new Vector3(6f, 3f, 3f), "The Dye Works",
-                "The trumpet's valve dew collects in the reservoir up top, but only while all three dye taps are running: two inside, and the intake out in the canal. The only way in is the drain. Squeeze through as Water!", HintTheme.Water);
+                "Turn on all three dye taps: two inside, one out in the canal. The way in is the drain, as Water!", HintTheme.Water);
             var wheel = kit.Group("Waterwheel", L(-hw - 1.4f, 4.2f, 0f));
             var wood = PatchworkAssets.Wood(new Color(0.55f, 0.38f, 0.26f));
             for (int i = 0; i < 12; i++)
@@ -888,7 +888,7 @@ namespace Patchwork
             // Up: a steam vent in the lane lifts Wind onto the first roof.
             kit.Updraft(new Vector3(0f, 0.05f, -38.5f), 12f, LevelKit.UpdraftStyle.Steam);
             kit.Hint(new Vector3(0f, 1.5f, -38.5f), new Vector3(6f, 4f, 4f), "Over the Rooftops",
-                "Steam and chimney smoke lift Wind Form. Float up, then glide from roof to roof. Tap {Ability} mid-glide for a gust.", HintTheme.Wind);
+                "Float up as Wind, then glide roof to roof. Tap {Ability} for a gust.", HintTheme.Wind);
             kit.Thread(new Vector3(0f, 6f, -38.5f), LevelKit.Palette.Cream);
             kit.Thread(new Vector3(0f, 10f, -38.5f), LevelKit.Palette.Cream);
             kit.AddCameraZone(new Vector3(0f, 10f, -57f), new Vector3(20f, 22f, 38f), 3f, 6f);

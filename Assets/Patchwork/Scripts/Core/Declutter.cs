@@ -14,6 +14,8 @@ namespace Patchwork
     public static class Declutter
     {
         const float MaxMove = 2f;
+        // Trees closer than this much of their two canopies' reach are growing into each other.
+        const float Crowded = 0.74f;
 
         static readonly HashSet<string> Trees = new HashSet<string>
         { "SpookyPine", "PomTree", "Birch", "GnarledTree", "ButtonTree", "YarnTree", "GiantOak", "HollowOak", "WishingWillow" };
@@ -22,6 +24,9 @@ namespace Patchwork
         // Little filler pieces: when two things overlap, these are the ones that move.
         static readonly HashSet<string> Fillers = new HashSet<string>
         { "Fern", "Mushroom", "MossyRock", "Stump", "FlowerPot", "LanternPost", "Signpost", "Crystals", "Barrel", "Lantern" };
+
+        // Solid lumps nothing can grow inside (unlike a camp or a yard, which has room in it).
+        static readonly HashSet<string> Lumps = new HashSet<string> { "YarnBall", "HillReel", "Puffball" };
 
         public static bool IsTree(string name) { return Trees.Contains(name); }
 
@@ -70,7 +75,7 @@ namespace Patchwork
                     Thing a = trees[i], b = trees[j];
                     if (!a.T.gameObject.activeSelf || !b.T.gameObject.activeSelf) continue;
                     float ca = Mathf.Max(a.B.size.x, a.B.size.z) * 0.5f, cb = Mathf.Max(b.B.size.x, b.B.size.z) * 0.5f;
-                    if (Flat(a.T.position - b.T.position) >= (ca + cb) * 0.55f) continue;
+                    if (Flat(a.T.position - b.T.position) >= (ca + cb) * Crowded) continue;
                     Thing go = a.Size < b.Size ? a : b;
                     if (Landmarks.Contains(go.T.name) || !go.Pure) go = go == a ? b : a;
                     if (Landmarks.Contains(go.T.name) || !go.Pure) continue;
@@ -80,6 +85,21 @@ namespace Patchwork
                         if (Flat(box.position - go.T.position) < Mathf.Max(1f, Mathf.Max(go.B.size.x, go.B.size.z) * 0.15f)) box.gameObject.SetActive(false);
                     removed++;
                 }
+
+            // (And trees growing up through a giant ball of yarn.)
+            foreach (var ball in things)
+            {
+                if (ball.T.name != "YarnBall" || !ball.T.gameObject.activeSelf) continue;
+                foreach (var tr in trees)
+                {
+                    if (!tr.T.gameObject.activeSelf || !tr.Pure || Landmarks.Contains(tr.T.name)) continue;
+                    if (Flat(tr.T.position - ball.B.center) > Mathf.Min(ball.B.size.x, ball.B.size.z) * 0.5f + 0.3f) continue;
+                    tr.T.gameObject.SetActive(false);
+                    foreach (var box in BoxesOf(tr, boxes))
+                        if (Flat(box.position - tr.T.position) < 1f) box.gameObject.SetActive(false);
+                    removed++;
+                }
+            }
 
             // 2. Small props clear of trunks, of bigger things and of each other.
             var small = things.FindAll(x => !x.Tree && x.Pure && Mathf.Max(x.B.size.x, x.B.size.z) < 4f && x.B.size.y < 5f);
@@ -129,9 +149,26 @@ namespace Patchwork
                     s.B.center += push;
                     moved++;
                 }
+            // 3. A little filler piece (a fern, a mushroom...) that still has its middle inside
+            // something bigger had nowhere to go: leave it out.
+            foreach (var s in small)
+            {
+                if (!s.Filler || !s.T.gameObject.activeSelf) continue;
+                Vector3 c = s.B.center;
+                foreach (var o in things)
+                {
+                    if (o == s || !Lumps.Contains(o.T.name) || !o.T.gameObject.activeSelf) continue;
+                    if (s.B.min.y >= o.B.max.y - 0.35f || o.B.min.y >= s.B.max.y - 0.2f) continue;
+                    if (Mathf.Abs(c.x - o.B.center.x) > o.B.extents.x * 0.7f || Mathf.Abs(c.z - o.B.center.z) > o.B.extents.z * 0.7f) continue;
+                    foreach (var box in BoxesOf(s, boxes)) box.gameObject.SetActive(false);
+                    s.T.gameObject.SetActive(false);
+                    removed++;
+                    break;
+                }
+            }
             int orphans = RemoveOrphanBoxes(root, boxes);
             if (removed > 0 || moved > 0 || orphans > 0)
-                Debug.Log("Patchwork: tidied the level (" + removed + " crowded trees taken out, " + moved + " nudges to keep props out of each other, "
+                Debug.Log("Patchwork: tidied the level (" + removed + " crowded trees and buried plants taken out, " + moved + " nudges to keep props out of each other, "
                     + orphans + " invisible walls with nothing there taken away).");
         }
 

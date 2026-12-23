@@ -169,7 +169,7 @@ namespace Patchwork
             }
             kit.AddCameraZone(new Vector3(9f, 28f, -91f), new Vector3(46f, 26f, 42f), 3f, 6f);
             kit.Hint(clouds[0] + Vector3.up * 1.5f, new Vector3(6f, 3f, 6f), "Cloud Hopping",
-                "Every cloud has a puff of steam on it. Ride it up as Wind, then glide across to the next cloud. Fall, and you'll only land in the lane.", HintTheme.Wind);
+                "Ride the steam up as Wind, then glide to the next cloud.", HintTheme.Wind);
 
             var go = new GameObject("ScaredPiper");
             go.transform.SetParent(kit.Root, false);
@@ -221,7 +221,7 @@ namespace Patchwork
             var c = DyeTapAt(kit, quest, "L1_dye_sky", "Sky-blue", sky, new Vector3(CanalEast - 0.25f, CanalSurface, 8f), -90f, vat, 2, true);
             quest.Taps = new[] { a, b, c };
             kit.Hint(new Vector3(CanalEast + 2.6f, 1.5f, 8f), new Vector3(4f, 3f, 6f), "The Works' Intake",
-                "The Dye Works draws its sky-blue dye in from the canal here. The tap's down at the waterline: swim to it as Water.", HintTheme.Water);
+                "The tap's down at the waterline: swim to it as Water.", HintTheme.Water);
         }
 
         static DyeTap DyeTapAt(LevelKit kit, DyeWorksQuest quest, string key, string dye, Color tint, Vector3 feet, float yaw, Vector3 vat, int layer, bool inCanal)

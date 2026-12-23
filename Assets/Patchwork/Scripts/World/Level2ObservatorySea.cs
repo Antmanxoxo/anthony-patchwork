@@ -78,7 +78,9 @@ namespace Patchwork
                     }
                 }
                 // Kelp, every so often, standing up from the back rocks past the top of the windows.
-                if (step % 5 == 0)
+                // (Not where the anchor and the sea chest stand.)
+                float kelpAt = Mathf.Atan2(dir.z, dir.x) * Mathf.Rad2Deg;
+                if (step % 5 == 0 && Mathf.Abs(Mathf.DeltaAngle(kelpAt, 28f)) > 7f && Mathf.Abs(Mathf.DeltaAngle(kelpAt, 172f)) > 7f)
                 {
                     Vector3 kp = C + dir * (R + 3.1f);
                     Kelp(t, kp.x - C.x, -(kp.z - C.z), Rn(9f, 15f), kelpCols[step % kelpCols.Length], 0.5f);

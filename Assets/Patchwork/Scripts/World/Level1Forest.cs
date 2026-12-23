@@ -96,9 +96,10 @@ namespace Patchwork
 
             var wood = kit.Group("ForestFloor", Vector3.zero);
             // Floors: lighter at the edge, darker the deeper you go (the deep corner has its own).
-            kit.Deco(PrimitiveType.Cube, new Vector3(-83.1f, 0.01f, -23f), new Vector3(63.8f, 0.02f, 30f), PatchworkAssets.Felt(new Color(0.42f, 0.56f, 0.4f)), default(Vector3), wood);
-            kit.Deco(PrimitiveType.Cube, new Vector3(-83.1f, 0.01f, -54.75f), new Vector3(63.8f, 0.02f, 33.5f), PatchworkAssets.Felt(new Color(0.31f, 0.43f, 0.35f)), default(Vector3), wood);
-            kit.Deco(PrimitiveType.Cube, new Vector3(-61.6f, 0.01f, -93f), new Vector3(20.8f, 0.02f, 43f), PatchworkAssets.Felt(new Color(0.28f, 0.39f, 0.32f)), default(Vector3), wood);
+            // One big patch with the darker ones laid over it, each with its own wavy edge.
+            GroundPatch(wood, "WoodFloor", -116.5f, -116f, -51.2f, -6.8f, 0.014f, PatchworkAssets.Felt(new Color(0.42f, 0.56f, 0.4f)), true, true);
+            GroundPatch(wood, "WoodFloorMid", -115.5f, -115f, -51.2f, -37f, 0.0175f, PatchworkAssets.Felt(new Color(0.31f, 0.43f, 0.35f)), false, true);
+            GroundPatch(wood, "WoodFloorDeep", -115f, -114.8f, -51.2f, -69.5f, 0.0205f, PatchworkAssets.Felt(new Color(0.28f, 0.39f, 0.32f)), false, true);
             // Mossy patches and fallen leaves to break the floor up.
             Color[] moss = { new Color(0.36f, 0.5f, 0.36f), new Color(0.26f, 0.36f, 0.3f), new Color(0.55f, 0.48f, 0.3f) };
             for (int i = 0; i < 26; i++)
@@ -133,7 +134,7 @@ namespace Patchwork
             // A sign arch where the stairs come up from the ravine.
             Gate(kit, new Vector3(-56f, 0f, -29.5f), 95f);
             kit.Hint(new Vector3(-58f, 1.5f, -29.5f), new Vector3(5f, 4f, 5f), "The Whispering Wood",
-                "The old wood is full of magic. Deep inside, the Gloom has smothered the Moonglow Glade... and something glimmers under the wishing willow.");
+                "Something glimmers under the wishing willow...");
 
             BuildMoonGlade(kit);
             WishingWillow(kit);
@@ -501,7 +502,7 @@ namespace Patchwork
             glade.Spot = spot;
             Signpost(kit, c + new Vector3(-6.5f, 0f, -3.5f), new[] { 255f, 160f, 45f }, new[] { SignWood, SignWood, SignTown });
             kit.Hint(c + new Vector3(4.5f, 1.5f, 5f), new Vector3(5f, 3f, 5f), "Moonglow Glade",
-                "The Gloom has smothered the moon pool. Only a guardian of moonlight can chase it away... and that needs the Moonlit Needle.");
+                "Only the Moonlit Needle can chase the Gloom away.");
             glade.Marble = SecretMarble.Place(kit, c + Vector3.up * 1.6f, MarbleIds[15], MarbleColor(15), true);
             glade.Prize = PrizeBubble.Place(kit, c + new Vector3(2f, 1.8f, -1.2f), "prize_wizardhat", true);
         }

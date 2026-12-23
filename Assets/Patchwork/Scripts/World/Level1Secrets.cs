@@ -191,7 +191,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, outPipe + Vector3.left * 0.12f, new Vector3(1.9f, 0.05f, 1.9f), PatchworkAssets.Glow(new Color(0.75f, 0.9f, 1f), 0.6f), new Vector3(0f, 0f, 90f));
             WarpAt(kit, outPipe + Vector3.left * 0.8f, new Vector3(1.4f, 2.4f, 2.2f), new Vector3(CanalWest - 1.5f, 0f, -20f), -90f, false, "");
             kit.Hint(o + new Vector3(-7f, 1.5f, -5f), new Vector3(5f, 3f, 5f), "The Drain Grotto",
-                "A secret cave under the town, full of sugar crystals. Climb the crystals (or ride the spring as Water) up to the ledge. The glowing pipe takes you back.");
+                "Climb the crystals, or ride the spring as Water. The glowing pipe takes you back.");
 
             // Sugar crystals growing up from the floor and down from the ceiling.
             Color[] crystal = { new Color(0.55f, 0.85f, 1f), new Color(1f, 0.6f, 0.85f), new Color(0.75f, 0.6f, 1f) };
@@ -333,7 +333,7 @@ namespace Patchwork
             for (int i = 0; i < tune.Length; i++)
                 kit.Deco(PrimitiveType.Sphere, new Vector3(-0.54f + i * 0.18f, -0.25f + tune[i] * 0.12f, -0.035f), new Vector3(0.12f, 0.1f, 0.02f), PatchworkAssets.Plain(keyCols[tune[i]], 0.6f), default(Vector3), sheet);
             kit.Hint(stand + new Vector3(0f, 1.5f, 0f), new Vector3(3f, 3f, 3f), "A Song Sheet",
-                "Seven coloured notes. Red, orange and yellow... just like the first three keys of the bridge. (Jump to play a key twice!)");
+                "Red, orange, yellow... like the keys of the bridge. (Jump to play a key twice!)");
         }
 
         // ---------------------------------------------------------------- 4 & 5. Things to dig up
@@ -474,7 +474,7 @@ namespace Patchwork
             gn.Half = new Vector3(1f, 1.1f, 2.3f);
             gn.Marble = SecretMarble.Place(kit, new Vector3(82f + FootballShift, 1.8f, g.z), MarbleIds[7], MarbleColor(7), true);
             kit.Hint(new Vector3(74f + FootballShift, 1.5f, g.z - 3f), new Vector3(5f, 3f, 4f), "Camp-Ball",
-                "Kick the ball into the net! Run into it, push it with {Grab}, or blow it along with Wind's gust.");
+                "Get the ball in the net! Run into it, push it, or blow it along as Wind.");
         }
 
         // ---------------------------------------------------------------- 9. Under the crate
@@ -573,7 +573,7 @@ namespace Patchwork
             var mum = PathMover.Oval(pond, 1.6f, 1.2f, 20);
             Duck(kit, mum, 0f, 2.4f);
             kit.Hint(pond + new Vector3(0f, 1.5f, -7.5f), new Vector3(6f, 3f, 3f), "Mama Duck",
-                "Quack! My duckling paddled off towards the ravine and hasn't come back. Could you find it?");
+                "Quack! My duckling went off to the ravine. Could you find it?");
         }
     }
 }

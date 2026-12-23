@@ -35,7 +35,7 @@ namespace Patchwork
                 });
             };
             kit.Hint(SpawnPoint + new Vector3(0f, 1.5f, 2f), new Vector3(8f, 4f, 6f), "Landing Meadow",
-                "The Pod came down with a bit of a bump! That's Toybox Town up the road. Follow the King's Road over the river to the Toybox Gate. Walk back up to the hatch any time to fly home.");
+                "Follow the road over the river to Toybox Town. Come back to the hatch to fly home.");
 
             // Patch hops out of the Pod's door when you arrive.
             var go = new GameObject("PodArrival");
@@ -175,7 +175,7 @@ namespace Patchwork
             };
             kit.ThreadLine(c + new Vector3(-4f, 4.5f, -2f), c + new Vector3(4f, 4.5f, -2f), 5);
             kit.Hint(c + new Vector3(0f, 1.5f, -10f), new Vector3(8f, 3f, 4f), "The Tumbling Castle",
-                "The whole floor bounces! Bounce onto a corner tower, then bounce from there to the top of the keep.");
+                "The whole floor bounces! Corner tower first, then the top.");
             kit.AddCameraZone(c + new Vector3(0f, 6f, 0f), new Vector3(22f, 14f, 18f), 3f, 6f);
         }
 
@@ -216,7 +216,7 @@ namespace Patchwork
                 kit.Updraft(c, heights[after + 1] - c.y + 4f, LevelKit.UpdraftStyle.Steam);
             }
             kit.Hint(towerFeet + new Vector3(-3.5f, 1.5f, -3.5f), new Vector3(5f, 3f, 3f), "Tilting Rings",
-                "A knight's game, played in the sky. Step on the button, then float up the updraft as Wind and glide through all eight rings before time runs out! Too low? Land on a rest cloud and ride its steam back up. Tap {Ability} for a gust if you're dropping too fast.", HintTheme.Wind);
+                "Step on the button, float up as Wind and glide through all eight rings! Clouds lift you back up.", HintTheme.Wind);
         }
     }
 

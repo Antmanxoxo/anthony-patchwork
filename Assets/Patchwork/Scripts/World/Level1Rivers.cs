@@ -312,8 +312,13 @@ namespace Patchwork
             var grass = PatchworkAssets.Grass(GrassCol);
             var sand = PatchworkAssets.Felt(new Color(0.86f, 0.8f, 0.62f));
             // South of the town (all the way to the toybox's south wall) and north of it.
-            HeightField(kit, "SouthMeadow", RavineEast, -Half, Half, CanalSouthEnd, 1.5f, MeadowHeight, -0.62f, grass, sand, 2.5f);
-            HeightField(kit, "NorthMeadow", RavineEast, CanalNorthEnd, Half, Half, 1.5f, MeadowHeight, -0.62f, grass, sand, 2.5f);
+            // (The ground turns to sand well under the water; the beach you see is a smooth strip
+            // laid along the bank, so its edge follows the river instead of the ground's squares.)
+            HeightField(kit, "SouthMeadow", RavineEast, -Half, Half, CanalSouthEnd, 1.5f, MeadowHeight, -1.05f, grass, sand, 2.5f);
+            HeightField(kit, "NorthMeadow", RavineEast, CanalNorthEnd, Half, Half, 1.5f, MeadowHeight, -1.05f, grass, sand, 2.5f);
+            var shore = kit.Group("RiverShore", Vector3.zero);
+            SandyShore(shore, RiverSouth, sand, RavineEast, -Half, Half, CanalSouthEnd, 1.5f);
+            SandyShore(shore, RiverNorth, sand, RavineEast, CanalNorthEnd, Half, Half, 1.5f);
             // A darker bed under the sandy shallows, so the deep middle of the river reads as deep.
             var deepBed = PatchworkAssets.Felt(new Color(0.12f, 0.2f, 0.42f));
             foreach (var path in new[] { RiverSouth, RiverNorth })
@@ -416,7 +421,9 @@ namespace Patchwork
         {
             var bankStone = PatchworkAssets.Cobble(new Color(0.6f, 0.58f, 0.55f));
             var deepBed = PatchworkAssets.Felt(new Color(0.12f, 0.2f, 0.42f));
-            HeightField(kit, "RavineFloor", RavineWest, -Half, RavineEast, Half, 1f, RavineFloorHeight, -5.3f, bankStone, deepBed, 2.5f);
+            // (Dark only down in the deep middle: any higher and the dark squares stick out past the
+            // edge of the water.)
+            HeightField(kit, "RavineFloor", RavineWest, -Half, RavineEast, Half, 0.75f, RavineFloorHeight, -6.6f, bankStone, deepBed, 2.5f);
             var path = new List<Vector2>();
             for (float z = -Half; z <= Half + 0.01f; z += 1.5f) path.Add(new Vector2(StreamX(z), z));
             RibbonWater(kit, "Brook", path.ToArray(), t => 2.05f, StreamSurface, -8f, new Vector2(0f, 0.05f));

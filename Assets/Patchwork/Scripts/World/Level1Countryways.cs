@@ -61,9 +61,9 @@ namespace Patchwork
         // track, in the same earth, so they join without a seam).
         static readonly Vector2[][] CountryLanes =
         {
-            // The East Lane, south half: from the Pod's meadow path, east of the Tilting Rings, to
-            // the East Gate's track.
-            new[] { new Vector2(96.5f, -51f), new Vector2(103f, -40f), new Vector2(110f, -28f), new Vector2(112.5f, -12f), new Vector2(110.5f, 1f), new Vector2(107.5f, 10.5f) },
+            // The East Lane, south half: off the King's Road just outside the Toybox Gate, round
+            // under the wall, east of the Tilting Rings, to the East Gate's track.
+            new[] { new Vector2(67f, -81.5f), new Vector2(73f, -74f), new Vector2(81.5f, -66f), new Vector2(90f, -58f), new Vector2(96.5f, -51f), new Vector2(103f, -40f), new Vector2(110f, -28f), new Vector2(112.5f, -12f), new Vector2(110.5f, 1f), new Vector2(107.5f, 10.5f) },
             // North half: from the end of the East Gate's track past the meadow to the farm.
             new[] { new Vector2(110.6f, 17.5f), new Vector2(110.5f, 32f), new Vector2(107f, 50f), new Vector2(103.5f, 68f), new Vector2(102f, 84f) },
         };

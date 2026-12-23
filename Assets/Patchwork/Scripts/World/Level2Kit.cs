@@ -1002,10 +1002,23 @@ namespace Patchwork
             return t;
         }
 
+        // Where kelp would grow up through something worth seeing (x, z, radius): the giant clam,
+        // the sunken boat and the spring in the Kelp Galleries.
+        static readonly Vector3[] KelpClear = { new Vector3(-80f, 52f, 2.6f), new Vector3(-44f, 46f, 3f), new Vector3(-80.2f, 25f, 3f) };
+
         // A clump of kelp: three stalks with leaves, swaying.
         static void Kelp(TankSpace t, float x, float z, float height, Color col, float y = 0f)
         {
             var kit = t.Kit;
+            // (Shuffled along the glass until it's clear.)
+            for (int tries = 0; tries < 4; tries++)
+            {
+                Vector3 at = t.At(x, y, z);
+                bool blocked = false;
+                foreach (var k in KelpClear) if (new Vector2(at.x - k.x, at.z - k.y).magnitude < k.z) blocked = true;
+                if (!blocked) break;
+                x += x > 0f ? -2.2f : 2.2f;
+            }
             int segs = Mathf.Clamp(Mathf.RoundToInt(height / 3.2f), 3, 6);
             float segLen = height / segs;
             var mat = PatchworkAssets.Glow(col, 0.28f);

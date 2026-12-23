@@ -55,7 +55,8 @@ namespace Patchwork
             for (int k = 0; k < 5; k++)
             {
                 float a = (float)rng.NextDouble() * Mathf.PI * 2f, d = r + 1.2f + (float)rng.NextDouble() * 2.5f;
-                kit.Deco(PrimitiveType.Cube, new Vector3(Mathf.Cos(a) * d, 0.3f, Mathf.Sin(a) * d), new Vector3(0.9f, 0.6f, 0.7f), stone, new Vector3((float)rng.NextDouble() * 30f, (float)rng.NextDouble() * 360f, 12f), g);
+                var fallen = kit.Deco(PrimitiveType.Cube, new Vector3(Mathf.Cos(a) * d, 0.3f, Mathf.Sin(a) * d), new Vector3(0.9f, 0.6f, 0.7f), stone, new Vector3((float)rng.NextDouble() * 30f, (float)rng.NextDouble() * 360f, 12f), g);
+                fallen.gameObject.AddComponent<BoxCollider>();
             }
             // Ivy patches up the side.
             for (int k = 0; k < 7; k++)

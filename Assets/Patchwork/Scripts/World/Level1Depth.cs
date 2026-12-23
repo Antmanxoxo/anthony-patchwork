@@ -240,7 +240,7 @@ namespace Patchwork
                 "If you do get up there, there's a board sticking out over the bailey. Some folk jump off it on purpose. Some folk glide.",
             };
             kit.Hint(new Vector3(xl - 0.8f, 1.5f, front - 0.6f), new Vector3(4f, 3f, 2.4f), "The Masons' Scaffold",
-                "Plank ramps zig-zag all the way up the keep's south face. Something glints on the top deck.");
+                "Ramps zig-zag up the keep. Something glints at the top.");
             kit.AddCameraZone(new Vector3(mid, top * 0.5f + 1f, face - 2.5f), new Vector3(xr - xl + 3f, top + 4f, 6f), 3f, 4f);
         }
 
@@ -284,7 +284,7 @@ namespace Patchwork
             kit.Hint(grate + new Vector3(2.4f, 0.8f, 0f), new Vector3(3.5f, 3f, 4.5f), "A Bent Grate",
                 "One of the bars has been bent aside. Something runny could squeeze through...");
             kit.Hint(new Vector3(CanalWest - 1.4f, 1.5f, CellarZ - 3.5f), new Vector3(3f, 3f, 3f), "Under the Quay",
-                "Is that someone humming, down under the street? It seems to come from a grate in the canal wall.");
+                "Someone's humming behind a grate in the canal wall.");
 
             // Inside: the pipe you came out of, with a puddle under it.
             Vector3 pipe = o + new Vector3(-size.x * 0.5f + 0.05f, 1.3f, -4f);
@@ -366,7 +366,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, door + new Vector3(0.55f, 1.2f, 0.1f), new Vector3(0.22f, 0.02f, 0.22f), iron, new Vector3(90f, 0f, 0f), g);
             WarpAt(kit, door + new Vector3(0f, 1.2f, 0.8f), new Vector3(2f, 2.4f, 1.4f), new Vector3(CanalWest - 1.6f, 0f, CellarZ + 2.5f), -90f, true, "Climb out");
             kit.Hint(o + new Vector3(-6f, 1.5f, -4f), new Vector3(4f, 3f, 4f), "The Smugglers' Cellar",
-                "An old jam cellar under the town, full of somebody's sweets. The door in the south wall takes you back up to the quay.");
+                "Somebody's secret sweets! The door leads back up to the quay.");
         }
 
         // ---------------------------------------------------------------- Hob's Burrow
@@ -515,7 +515,7 @@ namespace Patchwork
                 "There's a crown jewel up on my root shelf, found it in a seam. Hop up the toadstools, they're sturdier than they look.",
             };
             kit.Hint(o + new Vector3(-5.6f, 1.5f, -4f), new Vector3(4f, 3f, 4f), "Hob's Burrow",
-                "A snug burrow behind the round door, lit by glowing toadstools. The door is the way back out.");
+                "A snug burrow. The door is the way back out.");
         }
 
         // ---------------------------------------------------------------- The Bramble Maze
@@ -696,7 +696,7 @@ namespace Patchwork
             foreach (var p in course) RushBubbleAt(kit, rush, c + p, purple);
             rush.Marble = SecretMarble.Place(kit, btn + new Vector3(0f, 2.2f, 0f), MarbleIds[20], MarbleColor(20), true);
             kit.Hint(btn + new Vector3(0f, 1.5f, 2f), new Vector3(4f, 3f, 2.4f), "The Squire's Trial",
-                "Up the lane, round the quintain and back, over the hay bales. Step on the stopwatch and catch every purple bubble!");
+                "Step on the stopwatch and catch every purple bubble!");
             var squire = Toy(kit, c + new Vector3(-24.6f, 0.05f, 5.8f), 120f, ToyNpc.Kind.TinSoldier, "Squire Bodkin", KnightBlue, new Color(0.95f, 0.92f, 0.85f),
                 ToyNpc.Instrument.None, 1.2f, new Color(0.3f, 0.42f, 0.65f));
             squire.Lines = () => new[]
@@ -763,7 +763,7 @@ namespace Patchwork
             };
             Vector3 foot = feet + Quaternion.Euler(0f, 140f, 0f) * Vector3.forward * 5.4f;
             kit.Hint(foot + Vector3.up * 1.5f, new Vector3(3f, 3f, 3f), "The Mill Gallery",
-                "Plank steps wind up round the back of the mill to a gallery. Keep clear of the sails!");
+                "Steps wind up the back of the mill. Mind the sails!");
         }
 
         // ---------------------------------------------------------------- The Woodcutters' Camp
@@ -1006,7 +1006,7 @@ namespace Patchwork
                 "That chest's for anyone who climbs all the way up. Help yourself.",
             };
             kit.Hint(t + new Vector3(2.4f, 1.5f, 0f), new Vector3(3f, 3f, 3f), "The Lookout Oak",
-                "Steps wind up round the old oak to a crow's nest. You can see the whole toybox from up there.");
+                "Steps wind up the old oak to a crow's nest.");
             kit.Info.MapPins.Add(new MapPin("Lookout Oak", t));
         }
 
@@ -1048,7 +1048,7 @@ namespace Patchwork
             var down = WarpAt(kit, wellAt + new Vector3(0f, 1.45f, 0f), new Vector3(1.3f, 0.9f, 1.3f), o + new Vector3(-3.6f, 0f, -3.6f), 45f, false, "");
             down.WaterOnly = true;
             kit.Hint(wellAt + new Vector3(0f, 1.5f, 0f), new Vector3(4.5f, 3f, 4.5f), "The Wishing Well",
-                "Folk say if you drop in a wish, something drops out. Only something runny could fit down it, though.");
+                "Only something runny could fit down it...");
 
             Room(kit, o, size, PatchworkAssets.Felt(new Color(0.45f, 0.55f, 0.42f)), PatchworkAssets.Cobble(new Color(0.62f, 0.62f, 0.6f)),
                 PatchworkAssets.Cobble(new Color(0.5f, 0.5f, 0.5f)), "WellBottom");
@@ -1108,7 +1108,7 @@ namespace Patchwork
                 "Ride the bucket back up when you're done. Mind your head on the way.",
             };
             kit.Hint(o + new Vector3(-3.6f, 1.5f, -3.6f), new Vector3(4f, 3f, 4f), "The Bottom of the Well",
-                "Full of wishes, and somebody who keeps them. The bucket in the middle rides back up.");
+                "The bucket in the middle rides back up.");
         }
 
         // ---------------------------------------------------------------- The Lily Pad Run
@@ -1238,7 +1238,7 @@ namespace Patchwork
             }
             rush.Marble = SecretMarble.Place(kit, btn + new Vector3(0f, 2.2f, 0f), MarbleIds[26], MarbleColor(26), true);
             kit.Hint(btn + new Vector3(-1.6f, 1.5f, 0f), new Vector3(2.4f, 3f, 4f), "The Harvest Rush",
-                "Step on the stopwatch, then run the furrows up and down and catch every purple bubble before the time's up!");
+                "Step on the stopwatch and catch every purple bubble!");
             // A barrow of cabbages by the gap, and the farmer.
             Vector3 barrow = btn + new Vector3(-0.4f, 0f, -2.6f);
             var wood = PatchworkAssets.Wood(new Color(0.62f, 0.44f, 0.3f));

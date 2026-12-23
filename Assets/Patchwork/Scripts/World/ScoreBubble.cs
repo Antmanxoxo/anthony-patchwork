@@ -338,6 +338,11 @@ namespace Patchwork
                         s.Home = p;
                         s.transform.position = p;
                     }
+                    else if (!Physics.CheckSphere(s.Home, rad * 0.5f, ~0, QueryTriggerInteraction.Ignore))
+                    {
+                        // Only inside a prop's outline, not in anything solid: that's a trail
+                        // through a pipe or a hoop. Leave it where it was put.
+                    }
                     else
                     {
                         Dropped++;

@@ -1086,6 +1086,14 @@ Stuff I need to remember about how Patchwork is put together.
 - ScoreBubbles.Settle never nudges anything upward through a collider (it line-casts first), so collectibles in small rooms stay under the ceiling. Check "Bubbles settled" in the audit for big upward moves.
 - Hob's Burrow is 6.5 m tall with a camera zone (-1.5 distance, +3 pitch). The jewel sits at (5.9, 3.95, 6.1) from the room's origin.
 
+- Level1Edges.cs: GateArchTrim (curved arch over a gateway, looks only, no collider), GroundPatch (coloured ground with a wavy stitched edge, cut out of a 1 m grid; avoidRiver, avoidTown and ravineSide keep it off the water, out of town and straight along the ravine) and SandyShore (sand strip laid on the meadow mesh). Patch heights: wood 0.014 / 0.0175 / 0.0205 / 0.0235, the rest 0.02, under the roads (0.025 and up).
+- HeightField's "wet" cells must stay hidden under the water. RavineFloor is 0.75 m cells with wet below -6.6 (reaches 2.5 m from the middle; the water is 2.75 m). The meadows are wet below -1.05 and SandyShore covers the rest.
+- Backdrop gaps: FoothillsBehind and FrontHillsBehind fill every gap in the front ranges, 0.6 to 0.8 m from the wall.
+- Declutter: Crowded (0.74) is how close two trees can stand, as a share of their canopies' reach. Lumps are things nothing can grow inside.
+- ScoreBubbles.Settle only drops a bubble that is inside something solid. One that is only inside a prop's outline (a pipe, a hoop) stays where it was put.
+- The Workshop catapult is all placed from pivotPos, except the shelf's bubbles (the Trail call at the top of Fun).
+- KelpClear (Level2Kit.cs) lists the spots kelp keeps away from.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

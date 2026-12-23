@@ -37,7 +37,7 @@ namespace Patchwork
             }
             TapeBall.Create(kit, home);
             kit.Hint(home + Vector3.up * 1.5f, new Vector3(7f, 4f, 7f), "The Lost & Found",
-                "A Tape Ball! Run into it, or hold {Grab} to push it. Small things stick to it and it grows, so it can pick up bigger things. Make it big enough and it becomes a star!");
+                "Push the Tape Ball over small things and it grows. Make it big enough to become a star!");
             LostAndFoundSign(kit, new Vector3(-90f, 0f, 62f));
 
             Scatter(kit, home, new Vector2(-113f, 52f), new Vector2(-92f, 113f), 95);

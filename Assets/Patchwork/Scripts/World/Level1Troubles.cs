@@ -237,7 +237,7 @@ namespace Patchwork
                 ScoreBubbles.Place(kit, bottom + new Vector3(Mathf.Cos(a) * 2.2f, height + 1.2f, Mathf.Sin(a) * 2.2f), 25);
             }
             kit.Hint(bottom + Vector3.up * 1.5f, new Vector3(5f, 3f, 5f), "Warm air",
-                "Hot air rises off the fire here. Wind Form can ride it right up, and glide off across the Barony.", HintTheme.Wind);
+                "Wind can ride the hot air up and glide away.", HintTheme.Wind);
         }
     }
 }

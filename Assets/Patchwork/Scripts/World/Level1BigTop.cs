@@ -44,7 +44,7 @@ namespace Patchwork
             Vector3 doorFront = tent + face * 2.9f;
             WarpAt(kit, doorFront + Vector3.up * 1.2f, new Vector3(2.4f, 2.6f, 1.6f), o + new Vector3(0f, 0f, -15f), 0f, true, "Enter the Mummers' Tent");
             kit.Hint(doorFront + face * 1.5f + Vector3.up * 1.5f, new Vector3(5f, 3f, 4f), "The Mummers' Tent",
-                "The travelling mummers are in town! Step inside for a fight with a beast, a game of Whack-a-Snarl and a trapeze run.");
+                "A beast, a game of Whack-a-Snarl and a trapeze. Step inside!");
 
             Vector3 door = o + new Vector3(0f, 0f, -size.z * 0.5f);
             kit.Deco(PrimitiveType.Cube, door + new Vector3(0f, 1.5f, 0.05f), new Vector3(2.6f, 3f, 0.08f), PatchworkAssets.Plain(new Color(0.1f, 0.08f, 0.14f), 0.2f));
@@ -292,7 +292,7 @@ namespace Patchwork
             var prize = PrizeBubble.Place(kit, rc + Vector3.up * 2.2f, "deco_plush", !beaten);
             kit.Hint(rc + new Vector3(0f, 1.5f, -8f), new Vector3(6f, 3f, 3f), "The Grumblewool",
                 beaten ? "You beat the Grumblewool! The crowd still talks about it."
-                       : "Ring the bell to wake it. Dodge its charge so it crashes into the ring wall, then jump on its head while it's dizzy!");
+                       : "Ring the bell. Dodge its charge, then jump on its head while it's dizzy!");
 
             Vector3 bell = rc + new Vector3(4f, 0f, -6f);
             kit.Deco(PrimitiveType.Cylinder, bell + Vector3.up * 1.1f, new Vector3(0.18f, 1.1f, 0.18f), PatchworkAssets.Print(PatchworkAssets.PrintKind.Stripes, CircusRed, CircusCream));
@@ -408,7 +408,7 @@ namespace Patchwork
                 ScriptedHop.Fly(mouth, top, 3.5f, 1.3f);
             };
             kit.Hint(cannon + new Vector3(0f, 1.5f, -4.4f), new Vector3(4f, 3f, 2.4f), "The Trapeze",
-                "Climb in the cannon to fly up to the trapeze. Then swing across as Yarn: hold {Ability} near the yarn buttons.");
+                "Climb in the cannon, then swing across as Yarn: hold {Ability} near the yarn buttons.");
 
             // The two platforms, on striped poles.
             var plat = PatchworkAssets.Print(PatchworkAssets.PrintKind.Stripes, CircusNavy, CircusGold);

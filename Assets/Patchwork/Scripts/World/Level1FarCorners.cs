@@ -195,7 +195,7 @@ namespace Patchwork
             AbbeyUndercroft(kit, c, ringer);
             AbbeyGarden(kit, c);
             kit.Hint(c + new Vector3(0f, 1.5f, -6f), new Vector3(10f, 4f, 6f), "The Old Abbey",
-                "The roofless ruin of St. Stitch-the-Elder. Climb the bell tower: steps go round the outside, there's a beam to swing from as Yarn, and warm air rises in the old cloister for Wind.");
+                "Climb the bell tower: by the steps, by the beam as Yarn, or on the warm air as Wind.");
             kit.Info.MapPins.Add(new MapPin("Old Abbey", c));
             Remark(kit, "abbey", c + Vector3.up * 2f, 24f, "The Old Abbey. Older than the town, older than the keep, and unimpressed by both.");
             return true;
@@ -220,7 +220,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.36f, 0f), new Vector3(0.9f, 0.02f, 0.2f), carving, default(Vector3), slab);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.36f, 0f), new Vector3(0.2f, 0.02f, 0.9f), carving, default(Vector3), slab);
             kit.Hint(hatch + Vector3.up * 1.4f, new Vector3(4f, 3f, 4f), "The Sealed Slab",
-                "Carved on it, worn almost smooth: RING, AND I SHALL OPEN. The bell's at the top of the tower.");
+                "It says: RING, AND I SHALL OPEN.");
             // Into the undercroft.
             Vector3 o = CryptRoom;
             var size = new Vector3(16f, 6.5f, 12f);
@@ -302,7 +302,7 @@ namespace Patchwork
             keeper.Quilt = quilt.gameObject;
             for (int i = 0; i < 8; i++) ScoreBubbles.Place(kit, o + new Vector3(-4f + i * 1.2f, 1.2f, -3.8f), 10);
             kit.Hint(o + new Vector3(-5f, 1.5f, 0f), new Vector3(4f, 3f, 6f), "The Undercroft",
-                "Where the monks kept the first patchwork. Light all four candles: one's easy, the others are up on the tomb, the ledge and the high shelf.");
+                "Light all four candles: one low, one on the tomb, one on the ledge, one on the high shelf.");
             kit.AddCameraZone(o + Vector3.up * 3f, size, 0f, 4f);
         }
 
@@ -368,7 +368,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.3f, new Vector3(2.2f, 0.3f, 2.2f), PatchworkAssets.Cobble(new Color(0.72f, 0.7f, 0.66f)));
             Solid(kit, c + Vector3.up * 0.3f, new Vector3(1.8f, 0.6f, 1.8f));
             kit.Hint(c + Vector3.up * 1.5f, new Vector3(5f, 4f, 5f), "The Thimble Stones",
-                "Nine giant thimbles in a ring. Touch one and it lights up. Light all nine before the first one goes out!");
+                "Touch one and it lights up. Light all nine before the first goes out!");
             kit.Info.MapPins.Add(new MapPin("Thimble Stones", c));
             return true;
         }
@@ -535,7 +535,7 @@ namespace Patchwork
             HelterSkelter(kit, c);
             FortuneTent(kit, c);
             kit.Hint(c + new Vector3(0f, 1.5f, -6f), new Vector3(10f, 4f, 5f), "The May Fair",
-                "Dancing round the maypole, a Fray-pot shy to knock down any way you like, Big Barnaby's ring-the-bell, and the helter-skelter: climb it, then fly off the top.");
+                "Knock down the Fray-pots, ring Barnaby's bell and climb the helter-skelter!");
             kit.Info.MapPins.Add(new MapPin("May Fair", c));
             Remark(kit, "mayfair", c + Vector3.up * 2f, 22f, "The May Fair. Nobody is quite sure it's May. Nobody has dared to tell the maypole.");
             return 1;
@@ -594,7 +594,7 @@ namespace Patchwork
             }
             for (int i = 0; i < 5; i++) ScoreBubbles.Place(kit, c + new Vector3(Mathf.Cos(i * 1.26f) * 1.2f, H + 0.8f, Mathf.Sin(i * 1.26f) * 1.2f), 25);
             kit.Hint(c + new Vector3(R1 + 1f, 1.5f, 0f), new Vector3(5f, 4f, 6f), "The Helter-Skelter",
-                "Walk up the slide, or bounce off the drum onto it. Ring the bell at the top, then glide back down to the fair as Wind.");
+                "Walk up the slide, or bounce off the drum. Ring the bell at the top!");
             kit.Info.MapPins.Add(new MapPin("Helter-Skelter", c));
         }
 

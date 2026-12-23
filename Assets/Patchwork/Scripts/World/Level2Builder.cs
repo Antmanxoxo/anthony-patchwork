@@ -580,8 +580,8 @@ namespace Patchwork
             Trail(kit, 10, new Vector3(-27f, 9.2f, -62f), new Vector3(-27f, 9.2f, -66f), new Vector3(-27f, 9.2f, -70f), new Vector3(-27f, 9.2f, -74f), new Vector3(-28f, 9.2f, -78f));
             kit.ThreadLine(new Vector3(-27f, 9.3f, -86f), new Vector3(-27f, 9.3f, -104f), 6);
             // The east balcony, right up against the Great Window: the first Heartstring.
-            Level1Builder.MakeHeartstring(kit, "L2_hs_balcony", "The Whale's Balcony", new Vector3(25f, 9.8f, -51f), false);
-            Trail(kit, 10, new Vector3(9f, 5.6f, -51f), new Vector3(12f, 6.6f, -51f), new Vector3(15f, 7.6f, -51f), new Vector3(18.5f, 9.2f, -51f), new Vector3(22f, 9.2f, -51f));
+            Level1Builder.MakeHeartstring(kit, "L2_hs_balcony", "The Whale's Balcony", new Vector3(23.6f, 9.8f, -51f), false);
+            Trail(kit, 10, new Vector3(9f, 5.6f, -51f), new Vector3(12f, 6.6f, -51f), new Vector3(15f, 7.6f, -51f), new Vector3(18.5f, 9.2f, -51f), new Vector3(21f, 9.2f, -51f));
             Plaque(kit, new Vector3(20.5f, 8f, -49.6f), 180f, "Heartstrings",
                 "A Heartstring is the thread that holds a place together. Three of them will wake the Observatory lift, at the far end of the Sunken Ruins.");
 

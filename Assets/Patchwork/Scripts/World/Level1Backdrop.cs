@@ -166,6 +166,26 @@ namespace Patchwork
                 // The front hills: low and green, and solid (it's the edge of the world).
                 float seed = wall * 1.7f;
                 System.Func<float, float> near = a => 4.2f + 2.2f * Mathf.Sin(a / 11f + seed) + 1.2f * Mathf.Sin(a / 5.3f + seed * 2f) + 0.8f * Mathf.Sin(a / 2.1f);
+                // Behind the gaps, the same hills carry on painted on the back wall, so you never
+                // see a bare blue strip where the crayons lean or the rivers leave.
+                if (gaps.Count > 0)
+                {
+                    var rest = new List<Vector2>();
+                    gaps.Sort((p, q) => p.x.CompareTo(q.x));
+                    float from = -Half;
+                    foreach (var gp in gaps) { rest.Add(new Vector2(from, gp.x - 1f)); from = gp.y + 1f; }
+                    rest.Add(new Vector2(from, Half));
+                    FlatRange(kit, root, wallPoint, u, n, 0.62f, farFoot, Peaks(5 + wall * 3, 10f, 3f, 8f, 14f, 26f, 18f), rest, new Color(0.4f, 0.58f, 0.55f), 0f, "FoothillsBehind", false,
+                        (p, y) =>
+                        {
+                            if (pineEvery++ % 3 != 0) return;
+                            float s = 1.6f + (float)rng.NextDouble() * 1.4f;
+                            var at = p + Vector3.up * (y - 0.4f) + n * 0.1f;
+                            pines.Blade(at, s * 2.6f, s, Vector3.zero, Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg);
+                            pines.Blade(at + Vector3.up * s * 0.9f, s * 2f, s * 0.8f, Vector3.zero, Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg);
+                        });
+                    FlatRange(kit, root, wallPoint, u, n, 0.8f, farFoot, near, rest, new Color(0.55f, 0.74f, 0.5f), 0f, "FrontHillsBehind", false, null);
+                }
                 FlatRange(kit, root, wallPoint, u, n, 3f, a => -1f, near, gaps, new Color(0.55f, 0.74f, 0.5f), 0f, "FrontHills", true, null);
                 // The toybox showing through: masking tape over the joins, and stage braces at the foot.
                 for (float a = -Half + 12f; a < Half - 8f; a += 22f + (float)rng.NextDouble() * 14f)

@@ -44,7 +44,7 @@ namespace Patchwork
                 Snarling.Create(root, a + Vector3.up * 0.06f, b + Vector3.up * 0.06f);
             }
 
-            Vector3[] hoppers = { new Vector3(-18f, 0f, 22f), new Vector3(24f, 0f, 30f), new Vector3(54f, 0f, -10f), Level1Builder.OnHill(new Vector3(-66f, 4f, 30f)), new Vector3(70f, 0f, 40f), new Vector3(-20f, 0f, 100f), new Vector3(80f, 0f, -100f) };
+            Vector3[] hoppers = { new Vector3(-18f, 0f, 22f), new Vector3(24f, 0f, 30f), new Vector3(54f, 0f, -10f), Level1Builder.OnHill(new Vector3(-66f, 4f, 30f)), new Vector3(73f, 0f, 36.5f), new Vector3(-20f, 0f, 100f), new Vector3(80f, 0f, -100f) };
             foreach (var h in hoppers)
             {
                 Vector3 p;

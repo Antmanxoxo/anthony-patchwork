@@ -97,7 +97,7 @@ namespace Patchwork
             kit.Info.MapPins.Add(new MapPin("Weft Bridge", new Vector3(bc.x, 0f, bc.y)));
 
             // Lantern posts and milestones along the way, on alternate sides.
-            float run = 0f, next = 10f;
+            float run = 0f, next = 10f, along;
             int side = 1;
             for (int i = 1; i < road.Length; i++)
             {
@@ -107,7 +107,7 @@ namespace Patchwork
                 if (Vector2.Distance(road[i], bc) < span * 0.5f + 2f) continue;
                 Vector2 dir = (road[Mathf.Min(i + 1, road.Length - 1)] - road[i - 1]).normalized;
                 Vector2 q = road[i] + new Vector2(-dir.y, dir.x) * side * 3.9f;
-                if (RiverEdgeDistance(new Vector3(q.x, 0f, q.y)) < 3f) continue;
+                if (RiverEdgeDistance(new Vector3(q.x, 0f, q.y)) < 3f || PathDistance(q, CountryLanes[0], out along) < 3.6f) continue;
                 LanternPost(kit, new Vector3(q.x, 0f, q.y));
                 side = -side;
             }
@@ -131,8 +131,8 @@ namespace Patchwork
         static void GateTracks(LevelKit kit, Transform root, Material earth, Material verge)
         {
             tracks.Clear();
-            tracks.Add(Smooth(new[] { new Vector2(EastGateAt.x + 2.4f, EastGateAt.z), new Vector2(104f, 8f), new Vector2(109f, 13f), new Vector2(111f, 19f) }, 3));
-            tracks.Add(Smooth(new[] { new Vector2(NorthGateAt.x, NorthGateAt.z + 2.6f), new Vector2(9f, 130f), new Vector2(12.5f, 138f), new Vector2(15f, 146f) }, 3));
+            tracks.Add(Smooth(new[] { new Vector2(EastGateAt.x - 0.1f, EastGateAt.z), new Vector2(98f, 8f), new Vector2(104f, 8f), new Vector2(109f, 13f), new Vector2(111f, 19f) }, 3));
+            tracks.Add(Smooth(new[] { new Vector2(NorthGateAt.x, NorthGateAt.z - 0.55f), new Vector2(8f, 124f), new Vector2(9f, 130f), new Vector2(12.5f, 138f), new Vector2(15f, 146f) }, 3));
             int gateTracks = tracks.Count;
             // The country lanes, in the same earth (see Level1Countryways).
             foreach (var lane in CountryLanes) tracks.Add(Smooth(lane, 3));

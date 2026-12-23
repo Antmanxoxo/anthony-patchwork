@@ -482,7 +482,7 @@ namespace Patchwork
             AlphabetBlock(kit, new Vector3(79.5f, 7.5f, 78.5f) + ToyCorner, 5f, -15f, new Color(0.95f, 0.55f, 0.4f), new Color(0.98f, 0.9f, 0.75f), 1);
             kit.ThreadLine(new Vector3(79f, 10.8f, 78.5f) + ToyCorner, new Vector3(80f, 10.8f, 78.5f) + ToyCorner, 2);
             AlphabetBlock(kit, new Vector3(-30f, 1.5f, 84f), 3f, 30f, new Color(0.35f, 0.55f, 0.85f), new Color(0.98f, 0.9f, 0.75f), 2);
-            AlphabetBlock(kit, new Vector3(51f, 1.5f, -86f), 3f, -20f, new Color(0.85f, 0.35f, 0.35f), new Color(0.98f, 0.9f, 0.75f), 3);
+            AlphabetBlock(kit, new Vector3(46.5f, 1.5f, -87f), 3f, -20f, new Color(0.85f, 0.35f, 0.35f), new Color(0.98f, 0.9f, 0.75f), 3);
 
             // Crayons leaning on the walls.
             Color[] crayons = { new Color(0.85f, 0.25f, 0.3f), new Color(0.3f, 0.5f, 0.9f), new Color(0.95f, 0.8f, 0.25f), new Color(0.4f, 0.7f, 0.4f), new Color(0.6f, 0.4f, 0.8f) };
@@ -1085,7 +1085,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, st + new Vector3(2.3f, 2.6f, -0.4f), new Vector3(0.7f, 0.06f, 0.7f), PatchworkAssets.Felt(LevelKit.Palette.Cream), new Vector3(90f, 0f, 0f));
             kit.Deco(PrimitiveType.Cylinder, st + new Vector3(2.3f, 2.6f, -0.36f), new Vector3(0.8f, 0.05f, 0.8f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(90f, 0f, 0f));
             kit.Hint(st + new Vector3(0f, 1.5f, -1.4f), new Vector3(9f, 3f, 3f), "All Aboard!",
-                "Jump onto the open wagon as it goes by to ride the Clockwork Caravan. Something's waiting on the tunnel roof...");
+                "Jump onto the open wagon as it goes by!");
             var master = Toy(kit, st + new Vector3(1.2f, 0.4f, 0.2f), 0f, ToyNpc.Kind.TinSoldier, "Stationmaster Cogg", new Color(0.25f, 0.4f, 0.3f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 0.9f, new Color(0.25f, 0.4f, 0.3f));
             master.Lines = () => new[] { "All aboard the Clockwork Caravan! Next stop... this stop. Then this stop again.", "She goes round and round, never late once in forty years.",
                                          "If you're hunting golden buttons, look high and low. One hums a tune, they say. Up on the rooftops, I'd wager." };
@@ -1278,7 +1278,7 @@ namespace Patchwork
             kit.AddDrumPad(new Vector3(-77f, 0f, -68.5f), 21f, new Color(0.45f, 0.7f, 0.45f));
             kit.AddDrumPad(new Vector3(-8.5f, 0f, -38f), 21f, new Color(0.75f, 0.5f, 0.85f));
             kit.Hint(new Vector3(-7.5f, 1.5f, 9.5f), new Vector3(3f, 3f, 3f), "The Tabor Drums",
-                "Jump on a tabor drum to bounce up high. There are drums all over town. Where do they lead?");
+                "Jump on a drum to bounce up high.");
             ClearGrass(new Vector3(77f, 0f, 72f) + ToyCorner, 1.4f);
             ClearGrass(new Vector3(-77f, 0f, -68.5f), 1.4f);
 

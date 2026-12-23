@@ -282,7 +282,7 @@ namespace Patchwork
             flag.gameObject.AddComponent<FlagWave>();
             g.rotation = rot;
             // The sentry box by the door, on the town side.
-            Vector3 boxAt = feet + rot * new Vector3(-1.4f, 0f, 3.5f);
+            Vector3 boxAt = feet + rot * new Vector3(-1.4f, 0f, 4.2f);
             var box = kit.Group("SentryBox", boxAt);
             box.rotation = rot;
             for (int i = 0; i < 4; i++)

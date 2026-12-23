@@ -204,7 +204,7 @@ namespace Patchwork
                 ribbons.Add(LostRibbon(kit, green + Quaternion.Euler(0f, ribbons.Count * 120f, 0f) * toRoad * 4f + Vector3.up * 2.1f, ribbons.Count));
             quest.Ribbons = ribbons.ToArray();
             kit.Hint(wardAt + Vector3.up * 1.5f - outward * 1f, new Vector3(10f, 4f, 8f), "The Barred Gate",
-                "The watch has barred the gates while the Fray's about. Wedding guests only! Talk to the Gatewarden.");
+                "Wedding guests only! Talk to the Gatewarden.");
         }
 
         static RibbonPickup LostRibbon(LevelKit kit, Vector3 at, int index)

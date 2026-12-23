@@ -270,7 +270,7 @@ namespace Patchwork
                     kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.12f, (s - 1) * 0.18f), Vector3.one * (s == 1 ? 0.14f : 0.18f), black, default(Vector3), ant);
                 if (k % 3 == 0) kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.3f, 0f), Vector3.one * 0.2f, PatchworkAssets.Felt(new Color(0.9f, 0.25f, 0.28f)), default(Vector3), ant);
             }
-            kit.Hint(c + q * new Vector3(-6f, 1.5f, -4f), new Vector3(5f, 4f, 5f), "The Giant's Feast", "Somebody very big left their dinner out. Climb the biscuit, the sandwich and the cupcake to reach the teapot lid!");
+            kit.Hint(c + q * new Vector3(-6f, 1.5f, -4f), new Vector3(5f, 4f, 5f), "The Giant's Feast", "Climb the biscuit, the sandwich and the cupcake to the teapot lid!");
         }
 
         // ---------------------------------------------------------------- Pom-Pom Grove

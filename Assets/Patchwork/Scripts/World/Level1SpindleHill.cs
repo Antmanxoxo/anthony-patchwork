@@ -306,7 +306,7 @@ namespace Patchwork
             Vector3 foot = HillPoint(startA, 1.08f);
             foot.y = 0f;
             kit.Hint(foot + Vector3.up * 1.5f, new Vector3(6f, 3f, 6f), "Climb Spindle Hill",
-                "It's far too steep to walk up! Hop up the stumps and ledges round its side. The pincushion gives you a boost, and as Yarn you can swing on the lantern hanging off the big knitting needle.", HintTheme.Yarn);
+                "Too steep to walk! Hop up the stumps, or swing on the big needle's lantern as Yarn.", HintTheme.Yarn);
             kit.AddCheckpoint(foot, Mathf.Atan2(-HillOutward(startA).x, -HillOutward(startA).z) * Mathf.Rad2Deg);
             kit.AddCameraZone(new Vector3(-65f, 9f, 29f), new Vector3(20f, 22f, 30f), 2.5f, 5f);
             HillSignpost(kit, foot + HillOutward(startA) * 1.4f + Vector3.right * 1.6f);

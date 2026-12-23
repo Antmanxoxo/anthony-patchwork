@@ -106,7 +106,7 @@ namespace Patchwork
             var wood = kit.Group("WhisperingWood", Vector3.zero);
 
             // The darker, mossy forest floor.
-            kit.Deco(PrimitiveType.Cube, new Vector3(-93f, 0.012f, -93f), new Vector3(43f, 0.02f, 43f), PatchworkAssets.Felt(new Color(0.24f, 0.33f, 0.28f)), default(Vector3), wood);
+            GroundPatch(wood, "DeepWoodFloor", -114.5f, -114.5f, -70.5f, -70.5f, 0.0235f, PatchworkAssets.Felt(new Color(0.24f, 0.33f, 0.28f)), false);
             for (int i = 0; i < 9; i++)
             {
                 Vector3 m = new Vector3(-110f + (float)rng.NextDouble() * 34f, 0.026f, -110f + (float)rng.NextDouble() * 34f);
@@ -141,7 +141,7 @@ namespace Patchwork
             Pumpkin(kit, new Vector3(-86.5f, 0f, -84.5f), 0.6f, 60f);
             Pumpkin(kit, new Vector3(-90f, 0f, -94f), 0.8f, 150f);
             kit.Hint(WoodGate + new Vector3(-2f, 1.5f, -2f), new Vector3(6f, 4f, 6f), "The Whispering Wood",
-                "It's awfully dark in here... Somewhere among the trees, three spirit lanterns are waiting to be lit.");
+                "Three spirit lanterns are waiting to be lit.");
 
             // The hollow tree and its owl, and the three spirit lanterns.
             var secretGo = new GameObject("WoodSecret");
@@ -686,7 +686,7 @@ namespace Patchwork
             // A little signpost where the trail to the wood leaves the orchard.
             Signpost(kit, new Vector3(-38f, 0f, -97f), new[] { 135f, 45f, -60f }, new[] { new Color(0.4f, 0.35f, 0.55f), new Color(0.9f, 0.45f, 0.5f), new Color(1f, 0.8f, 0.35f) });
             kit.Hint(new Vector3(-6f, 1.5f, -99f), new Vector3(10f, 4f, 6f), "Button Orchard",
-                "The town's buttons grow here! The trail west leads to the Whispering Wood... if you dare.");
+                "The trail west leads to the Whispering Wood... if you dare.");
         }
 
         static Transform ButtonTree(LevelKit kit, Vector3 feet, float h, Color leaf, Color[] buttons, System.Random rng)
@@ -1164,12 +1164,13 @@ namespace Patchwork
         {
             var tint = kit.Group("BiomeGround", Vector3.zero);
             // Ground colours (just above the grass, under everything else).
-            kit.Deco(PrimitiveType.Cube, new Vector3(-5f, 0.012f, -101f), new Vector3(62f, 0.02f, 26f), PatchworkAssets.Grass(new Color(0.62f, 0.72f, 0.4f)), default(Vector3), tint);
-            kit.Deco(PrimitiveType.Cube, new Vector3(78.3f, 0.012f, -100.2f), new Vector3(73.2f, 0.02f, 28.6f), PatchworkAssets.Grass(new Color(0.58f, 0.78f, 0.44f)), default(Vector3), tint);
-            kit.Deco(PrimitiveType.Cube, new Vector3(101.4f, 0.012f, 33f), new Vector3(27.2f, 0.02f, 50f), PatchworkAssets.Grass(new Color(0.68f, 0.8f, 0.48f)), default(Vector3), tint);
+            // Each is a patch sewn onto the green, clear of the river and the town wall.
+            GroundPatch(tint, "OrchardGround", -36.5f, -114.8f, 27f, -87f, 0.02f, PatchworkAssets.Grass(new Color(0.62f, 0.72f, 0.4f)), true, false, true);
+            GroundPatch(tint, "HamletGround", 41f, -115.5f, 116f, -84.5f, 0.02f, PatchworkAssets.Grass(new Color(0.58f, 0.78f, 0.44f)), true, false, true, true);
+            GroundPatch(tint, "MeadowGround", 87f, 7f, 116f, 59f, 0.02f, PatchworkAssets.Grass(new Color(0.68f, 0.8f, 0.48f)), true, false, false, true);
             // (stops at the ravine's edge: past it there's no ground under it to stand on)
-            kit.Deco(PrimitiveType.Cube, new Vector3(-69.7f, 0.012f, 102.4f), new Vector3(36.6f, 0.02f, 25.2f), PatchworkAssets.Grass(new Color(0.38f, 0.6f, 0.4f)), default(Vector3), tint);
-            kit.Deco(PrimitiveType.Cube, new Vector3(99.4f, 0.012f, 98.4f), new Vector3(31.2f, 0.02f, 33.2f), PatchworkAssets.Grass(new Color(0.62f, 0.74f, 0.4f)), default(Vector3), tint);
+            GroundPatch(tint, "DellGround", -89f, 88.8f, -51.4f, 116f, 0.02f, PatchworkAssets.Grass(new Color(0.38f, 0.6f, 0.4f)), true, true);
+            GroundPatch(tint, "FarmGround", 82.8f, 80.8f, 116f, 116f, 0.02f, PatchworkAssets.Grass(new Color(0.62f, 0.74f, 0.4f)), true, false, false, true);
 
             // The orchard's hedge along its north side, with a flower arch where the lane comes in.
             var hedge = PatchworkAssets.Knit(new Color(0.34f, 0.55f, 0.34f));
@@ -1414,8 +1415,6 @@ namespace Patchwork
                 new[] { new Vector3(47f, 0f, -97f), new Vector3(28f, 0f, -97f), new Vector3(0f, 0f, -97.5f), new Vector3(-34f, 0f, -97f), new Vector3(-36f, 0f, -92f), new Vector3(-52.5f, 0f, -92f), new Vector3(-60f, 0f, -86f), WoodGate + new Vector3(4f, 0f, 1.8f) },
                 // The weathervane lane down to the orchard.
                 new[] { new Vector3(0f, 0f, -80f), new Vector3(1f, 0f, -96f) },
-                // The Pod's meadow east to the sandpit and the Sky Hoops.
-                new[] { new Vector3(58f, 0f, -86f), new Vector3(80f, 0f, -66f), new Vector3(96f, 0f, -52f) },
                 // Out of the East Gate to the Wildflower Meadow.
                 new[] { new Vector3(98.5f, 0f, 8f), new Vector3(100f, 0f, 18f), new Vector3(100f, 0f, 27f) },
                 // Out of the Farm Gate to the farm.

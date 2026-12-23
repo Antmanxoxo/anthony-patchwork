@@ -2,6 +2,30 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## December 23, 2026
+
+### Toybox Town: edges, gates and roads
+
+- Every gate in the town wall has a real curved stone arch with a wooden band. Before, a stretched disc stood in for the arch and looked like a wooden oval stuck over the way in. The water gates got the same.
+- The different grounds (the wood, the orchard, Gate Hamlet, the meadow, the dell, the farm) were big square slabs with a stretched texture. They are now soft wavy patches with a running stitch round the edge, like patches sewn onto the grass. Gate Hamlet's no longer hangs out over the river, and the farm's and meadow's no longer run under the town wall.
+- The dark stream bed in Thread Ravine no longer sticks out past the water in jagged squares.
+- The river's beaches are smooth strips of sand that follow the bank, not a staircase of squares.
+- The painted hills carry on behind the giant crayons and the river mouths, where there used to be bare blue strips.
+- The roads run right up into the East and North Gates, and the East Lane joins the King's Road outside the Toybox Gate instead of stopping in a field.
+
+### Toybox Town: things in each other's way
+
+- The see-saw catapult was built 2.5 m into the house behind it. The see-saw, its shelf and the prize moved clear together.
+- The alphabet block no longer sits on the road at the Toybox Gate. The tape measure's case is out of the wall tower it was buried in, the guardhouse's sentry box is off its wall, and the beach ball is out of the guardhouse.
+- Trees growing into each other are thinned out more, none grow up through the giant yarn balls, and ferns no longer sprout inside them.
+- The fallen stones round the Old Watchtower are solid.
+
+### Less reading in Toybox Town, and the museum
+
+- The long pop-up hints in Toybox Town are cut to a line each, about half as much reading in all.
+- The trails of points through the museum's keepers' pipes are back. They were being taken away because a pipe's outline counted as something solid.
+- The balcony Heartstring is clear of the palm beside it, and kelp no longer grows through the giant clam, the sunken boat, the spring, the lost anchor or the sea chest.
+
 ## December 14, 2026
 
 ### Less reading in the museum

@@ -60,7 +60,7 @@ namespace Patchwork
             ScoreBubbles.Place(kit, TrainCentre + new Vector3(12f, 3.9f, -1.6f), 50);
             // The Toy Workshop: inside the pen, and up on the shelf.
             Ring(kit, new Vector3(58f, 0f, 50.5f), 2.2f, 8, 1.1f);
-            Trail(kit, new Vector3(66.2f, 8.9f, 47f), new Vector3(69.8f, 8.9f, 47f), 4, -1f, 50);
+            Trail(kit, new Vector3(66.2f, 8.9f, 51.5f), new Vector3(69.8f, 8.9f, 51.5f), 4, -1f, 50);
         }
 
         // A line of bubbles (collect every one of them for a "perfect trail" bonus).
@@ -103,7 +103,7 @@ namespace Patchwork
             // Beach balls to kick about.
             Grabbable.BeachBall(kit, new Vector3(9f, 0f, -6f), 0.75f);
             Grabbable.BeachBall(kit, new Vector3(-1f, 0f, 64f), 0.9f);
-            Grabbable.BeachBall(kit, new Vector3(66f, 0f, -56f), 0.75f);
+            Grabbable.BeachBall(kit, new Vector3(60.5f, 0f, -45f), 0.75f);
             Grabbable.BeachBall(kit, OnHill(new Vector3(-65f, 4f, 27.5f)), 0.7f);
             // A tower of building blocks in the park, just asking to be knocked over.
             Color[] cols = { new Color(0.9f, 0.35f, 0.35f), new Color(0.35f, 0.6f, 0.9f), new Color(1f, 0.8f, 0.3f), new Color(0.45f, 0.75f, 0.45f), new Color(0.75f, 0.5f, 0.85f) };
@@ -124,7 +124,7 @@ namespace Patchwork
             var card = new Color(0.78f, 0.62f, 0.45f);
             var red = new Color(0.85f, 0.3f, 0.32f);
             kit.Hint(c + new Vector3(0f, 1.5f, -6f), new Vector3(10f, 3f, 4f), "The Toymakers' Guildhall",
-                "Hold {Grab} next to a crate to take hold of it. Walk to push it, back away to pull it. Let go of {Grab} to drop it.");
+                "Hold {Grab} by a crate, then walk to push or pull it.");
 
             // A sign on two posts.
             Vector3 sign = c + new Vector3(-6f, 0f, -6f);
@@ -178,7 +178,8 @@ namespace Patchwork
             ClearGrass(new Vector3(gx, 0f, (z0 + z1) * 0.5f), 5f);
 
             // 2) The see-saw catapult: stand on the low end, pull the lever, fly up to the shelf.
-            Vector3 pivotPos = c + new Vector3(8f, 0.6f, -6f);
+            // (Clear of the houses on Spinners' Lane behind it: its raised end needs 4 m.)
+            Vector3 pivotPos = c + new Vector3(8f, 0.6f, -1.5f);
             var wood = PatchworkAssets.Planks(new Color(0.85f, 0.65f, 0.4f));
             kit.Deco(PrimitiveType.Cube, pivotPos + Vector3.down * 0.3f, new Vector3(1.2f, 0.6f, 1.2f), PatchworkAssets.Wood(TownKit.DarkWood), new Vector3(0f, 0f, 0f));
             Solid(kit, pivotPos + Vector3.down * 0.3f, new Vector3(1.2f, 0.6f, 1.2f));
@@ -267,7 +268,7 @@ namespace Patchwork
             var aPrize = PrizeBubble.Place(kit, new Vector3(7f, 1.6f, -9f) + new Vector3(-0.45f, 0f, -0.9f).normalized * 2.2f, "prize_moon", true);
             a.Done = fresh => aPrize.Reveal();
             kit.Hint(new Vector3(6f, 1.5f, -11f), new Vector3(5f, 3f, 4f), "Sticker Board",
-                "Press {Sticker} to open your stickers. Aim at the outline, pick the Gold Star and stick it on!");
+                "Press {Sticker}, aim at the outline and stick on the Gold Star!");
 
             // On the Toy Shop's blank east wall, facing the domino run.
             var b = StickerPlaque(kit, new Vector3(16.56f, 2.2f, 27f), Vector3.right, StickerId.Heart, "L1_sticker_heart");

@@ -195,10 +195,8 @@ namespace Patchwork
             Vector3 lintelSize = alongX ? new Vector3(inner, beam, WallThick + 0.6f) : new Vector3(WallThick + 0.6f, beam, inner);
             var lintel = kit.Block(centre + Vector3.up * (clear + beam * 0.5f), lintelSize, new Color(0.9f, 0.85f, 0.75f), "GateArch", wallStone);
             lintel.SetParent(g, true);
-            // The arch's curved underside, painted, and its battlements.
-            var arch = kit.Deco(PrimitiveType.Cylinder, centre + Vector3.up * clear, alongX ? new Vector3(inner, 0.5f, WallThick + 0.62f) : new Vector3(WallThick + 0.62f, 0.5f, inner), wallTrim, default(Vector3), g);
-            arch.rotation = alongX ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.Euler(0f, 0f, 90f);
-            arch.localScale = alongX ? new Vector3(inner, (WallThick + 0.62f) * 0.5f, 0.7f) : new Vector3(0.7f, (WallThick + 0.62f) * 0.5f, inner);
+            // The arch over the way in (the oak doors fill the other end), and its battlements.
+            GateArchTrim(kit, g, centre + Vector3.up * clear + outward * (WallThick * 0.5f + 0.3f), outward, inner, 1.3f, 0.6f, 0.3f);
             int teeth = Mathf.Max(2, Mathf.FloorToInt(inner / 1.4f));
             for (int i = 0; i < teeth; i++)
             {
@@ -461,9 +459,8 @@ namespace Patchwork
             var lintel = kit.Block(W(0f, clear + beam * 0.5f, 0f), new Vector3(way + 0.02f, beam, depth), new Color(0.9f, 0.85f, 0.75f), "GateArch", wallStone);
             lintel.rotation = g.rotation;
             lintel.SetParent(g, true);
-            // The rounded underside of the arch, a trim and the battlements on top.
-            var arch = kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, clear, 0f), new Vector3(way, depth * 0.5f + 0.02f, 1.4f * scale), wallTrim, new Vector3(90f, 0f, 0f), g);
-            arch.name = "GateArchCurve";
+            // The arch over the way in, a trim and the battlements on top.
+            GateArchTrim(kit, g, W(0f, clear, depth * 0.5f), outward, way, 1.3f * scale, 0.6f * scale, 0.3f * scale);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, clear + beam, 0f), new Vector3(inner + 0.4f, 0.24f, depth + 0.3f), wallTrim, default(Vector3), g);
             int teeth = Mathf.Max(3, Mathf.FloorToInt(inner / 1.3f));
             for (int i = 0; i < teeth; i++)
@@ -538,8 +535,8 @@ namespace Patchwork
             body.rotation = rot;
             body.SetParent(root, true);
             kit.Deco(PrimitiveType.Cube, centre + Vector3.up * (OuterHeight - 0.05f), new Vector3(OuterThick + 0.2f, 0.2f, len), wallTrim, new Vector3(0f, yaw, 0f), root);
-            var arch = kit.Deco(PrimitiveType.Cylinder, centre + Vector3.up * bottom, new Vector3(2.4f, (OuterThick + 0.04f) * 0.5f, len - 1.2f), wallTrim, new Vector3(0f, yaw, 90f), root);
-            arch.name = "WaterArch";
+            for (int s = -1; s <= 1; s += 2)
+                GateArchTrim(kit, root, centre + Vector3.up * bottom + rot * Vector3.right * s * OuterThick * 0.5f, rot * Vector3.right * s, len - 0.4f, 1.1f, 0.4f, 0.28f);
             var iron = PatchworkAssets.Plain(TownKit.Iron, 0.5f);
             for (float u = -len * 0.5f + 0.6f; u < len * 0.5f - 0.5f; u += 0.6f)
                 kit.Deco(PrimitiveType.Cube, centre + along * u + Vector3.up * (bottom - 0.35f), new Vector3(0.12f, 0.8f, 0.12f), iron, new Vector3(0f, yaw, 0f), root);

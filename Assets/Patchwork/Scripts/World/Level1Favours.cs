@@ -79,7 +79,7 @@ namespace Patchwork
             FavourCrown = crown.gameObject;
             Solid(kit, feet + Vector3.up * 1.45f, new Vector3(3.8f, 2.9f, 0.4f), yaw);
             kit.Hint(feet + g.rotation * new Vector3(0f, 1.5f, 2.2f), new Vector3(4f, 3f, 3f), "The Roll of Good Turns",
-                "A pennant for every good turn done in Toybox Town. Help somebody, then go back and tell them: they'll pin yours up.");
+                "Help somebody, then tell them: they'll pin up a pennant.");
             kit.Info.MapPins.Add(new MapPin("Roll of Good Turns", feet));
         }
     }
