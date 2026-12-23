@@ -112,8 +112,8 @@ namespace Patchwork
 
         static void PaperBoatPond(LevelKit kit, Vector3 c)
         {
-            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.03f, new Vector3(15f, 0.02f, 13f), PatchworkAssets.Water(new Color(0.42f, 0.66f, 0.92f)));
-            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.025f, new Vector3(16f, 0.02f, 14f), PatchworkAssets.Felt(new Color(0.85f, 0.78f, 0.6f)));
+            PondWater(kit, c, 15f, 13f);
+            kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.012f, new Vector3(16f, 0.02f, 14f), PatchworkAssets.Felt(new Color(0.85f, 0.78f, 0.6f)));
             for (int k = 0; k < 32; k++)
             {
                 float a = k * Mathf.PI * 2f / 32f;
@@ -193,6 +193,7 @@ namespace Patchwork
 
         static void GiantsPicnic(LevelKit kit, Vector3 c)
         {
+            ClearGrassUnder(c, 15.4f, 11.4f, 8f);
             kit.Deco(PrimitiveType.Cube, c + Vector3.up * 0.02f, new Vector3(15f, 0.02f, 11f), PatchworkAssets.Print(PatchworkAssets.PrintKind.Gingham, new Color(0.99f, 0.96f, 0.9f), new Color(0.9f, 0.3f, 0.35f)), new Vector3(0f, 8f, 0f));
             var q = Quaternion.Euler(0f, 8f, 0f);
             // A climbing route: biscuit, sandwich, cupcake, teapot.

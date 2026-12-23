@@ -132,6 +132,7 @@ namespace Patchwork
             var tape = PatchworkAssets.Felt(new Color(0.95f, 0.9f, 0.74f));
             var brace = PatchworkAssets.Wood(new Color(0.68f, 0.5f, 0.34f));
             var rng = new System.Random(303);
+            var backRng = new System.Random(304);   // (its own, so the ranges behind never move anything in front)
             for (int wall = 0; wall < 4; wall++)
             {
                 Vector3 u = wall < 2 ? Vector3.forward : Vector3.right;
@@ -148,13 +149,17 @@ namespace Patchwork
                 var far = Peaks(11 + wall * 7, 20f, 6f, 17f, 16f, 30f, 26f);
                 System.Func<float, float> farRidge = far;
                 if (wall == 2) farRidge = a => Mathf.Lerp(far(a), 16f, Mathf.Exp(-(a * a) / (16f * 16f)));
-                // (Over the ravine it stops short of the ground, so the brook's culvert still shows.)
+                // (Over the ravine it stops at ground level, so the brick end wall and culvert show.)
                 bool ravineWall = wall >= 2;
-                System.Func<float, float> farFoot = a => ravineWall && a > RavineWest - 0.5f && a < RavineEast + 0.5f ? 1.4f : -5f;
+                System.Func<float, float> farFoot = a => ravineWall && a > RavineWest - 0.5f && a < RavineEast + 0.5f ? 0f : -5f;
                 FlatRange(kit, root, wallPoint, u, n, 0.4f, farFoot, farRidge, noGaps, new Color(0.58f, 0.63f, 0.8f), 28f, "FarMountains", false, null);
                 // The foothills, with a fringe of cut-out pines along their tops.
-                int pineEvery = 0;
-                FlatRange(kit, root, wallPoint, u, n, 1.8f, a => -1f, Peaks(5 + wall * 3, 10f, 3f, 8f, 14f, 26f, 18f), gaps, new Color(0.4f, 0.58f, 0.55f), 0f, "Foothills", false,
+                // (They stop a bit short of the front hills at each gap: level with them, a strip of
+                // teal showed between the front hills and the ones painted behind.)
+                var wide = new List<Vector2>();
+                foreach (var g in gaps) wide.Add(new Vector2(g.x - 8f, g.y + 8f));
+                int pineEvery = 0, backPine = 0;
+                FlatRange(kit, root, wallPoint, u, n, 1.8f, a => -1f, Peaks(5 + wall * 3, 10f, 3f, 8f, 14f, 26f, 18f), wide, new Color(0.4f, 0.58f, 0.55f), 0f, "Foothills", false,
                     (p, y) =>
                     {
                         if (pineEvery++ % 3 != 0) return;
@@ -170,16 +175,27 @@ namespace Patchwork
                 // see a bare blue strip where the crayons lean or the rivers leave.
                 if (gaps.Count > 0)
                 {
+                    // (They carry on a good way behind the front ranges too: with only a metre of
+                    // overlap, a blue slit opened up whenever you looked along the wall.)
+                    const float lap = 20f;
                     var rest = new List<Vector2>();
                     gaps.Sort((p, q) => p.x.CompareTo(q.x));
                     float from = -Half;
-                    foreach (var gp in gaps) { rest.Add(new Vector2(from, gp.x - 1f)); from = gp.y + 1f; }
-                    rest.Add(new Vector2(from, Half));
+                    foreach (var gp in gaps)
+                    {
+                        if (gp.x - lap > from) rest.Add(new Vector2(from, gp.x - lap));
+                        from = Mathf.Max(from, gp.y + lap);
+                    }
+                    if (from < Half) rest.Add(new Vector2(from, Half));
                     FlatRange(kit, root, wallPoint, u, n, 0.62f, farFoot, Peaks(5 + wall * 3, 10f, 3f, 8f, 14f, 26f, 18f), rest, new Color(0.4f, 0.58f, 0.55f), 0f, "FoothillsBehind", false,
                         (p, y) =>
                         {
-                            if (pineEvery++ % 3 != 0) return;
-                            float s = 1.6f + (float)rng.NextDouble() * 1.4f;
+                            // (Pines only where the front range has none of its own.)
+                            float along = Vector3.Dot(p, u);
+                            bool open = false;
+                            foreach (var gp in wide) if (along > gp.x && along < gp.y) open = true;
+                            if (!open || backPine++ % 3 != 0) return;
+                            float s = 1.6f + (float)backRng.NextDouble() * 1.4f;
                             var at = p + Vector3.up * (y - 0.4f) + n * 0.1f;
                             pines.Blade(at, s * 2.6f, s, Vector3.zero, Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg);
                             pines.Blade(at + Vector3.up * s * 0.9f, s * 2f, s * 0.8f, Vector3.zero, Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg);

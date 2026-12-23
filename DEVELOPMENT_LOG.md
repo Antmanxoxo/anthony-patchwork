@@ -26,6 +26,17 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 - The trails of points through the museum's keepers' pipes are back. They were being taken away because a pipe's outline counted as something solid.
 - The balcony Heartstring is clear of the palm beside it, and kelp no longer grows through the giant clam, the sunken boat, the spring, the lost anchor or the sea chest.
 
+### Second pass: small things that looked wrong up close
+
+- The museum's wooden and stone floors show their grain. Each board's texture was shifted by millions of repeats, too far for a graphics card to work out, so boards could smear into flat colour or shimmer as you moved.
+- Every well in Toybox Town has water in it. The water was a centimetre under the stone rim, so they all looked bricked up, even the one that is a secret way down.
+- Labels on the map are no longer printed twice (the Windmill, Weft Mill, Bramble Maze, Old Watchtower, Lookout Oak, Woodcutters' Camp, the Lists and the Keep).
+- The Paper Boat Pond and the Toadstool Dell's pond have the same stitched, moving water as the rivers. They were flat blue.
+- No more thin blue and teal slits between the painted hills when you look along the edge of the box.
+- Thread Ravine ends in a brick wall with a drain arch at both ends. The box's blue wallpaper used to show there. The last dark teeth along the edge of the brook are gone too.
+- Grass no longer pokes through the Giant's Feast picnic cloth or the paving in the Keep's yard.
+- The May Fair has more room to be placed. It only just fitted before, and a small change nearby could have left it out.
+
 ## December 14, 2026
 
 ### Less reading in the museum

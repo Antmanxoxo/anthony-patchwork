@@ -370,7 +370,6 @@ namespace Patchwork
         {
             var root = kit.Group("TheKeep", Vector3.zero);
             float x0 = Bailey.x, z0 = Bailey.y, x1 = Bailey.z, z1 = Bailey.w;
-            kit.Info.MapPins.Add(new MapPin("The Keep", new Vector3((x0 + x1) * 0.5f, 0f, (z0 + z1) * 0.5f)));
             // The bailey wall, with towers at the corners and its gate facing Castle Way.
             float gz = (z0 + z1) * 0.5f;
             WallRun(kit, root, new Vector3(x0, 0f, z0), new Vector3(x1, 0f, z0));
@@ -385,7 +384,7 @@ namespace Patchwork
             Gatehouse(kit, root, new Vector3(x1, 0f, gz), false, 9.2f, "Keep Gate");
             var yard = kit.Deco(PrimitiveType.Cube, new Vector3((x0 + x1) * 0.5f, 0.03f, gz), new Vector3(x1 - x0 - 1f, 0.04f, z1 - z0 - 1f), PatchworkAssets.Cobble(new Color(0.78f, 0.74f, 0.68f)), default(Vector3), root);
             yard.name = "BaileyYard";
-            ClearGrass(new Vector3((x0 + x1) * 0.5f, 0f, gz), (z1 - z0) * 0.45f);
+            ClearGrassUnder(new Vector3((x0 + x1) * 0.5f, 0f, gz), x1 - x0, z1 - z0);
 
             // The keep.
             var stone = PatchworkAssets.Cobble(new Color(0.9f, 0.85f, 0.75f));

@@ -1093,6 +1093,13 @@ Stuff I need to remember about how Patchwork is put together.
 - ScoreBubbles.Settle only drops a bubble that is inside something solid. One that is only inside a prop's outline (a pipe, a hoop) stays where it was put.
 - The Workshop catapult is all placed from pivotPos, except the shelf's bubbles (the Trail call at the top of Fun).
 - KelpClear (Level2Kit.cs) lists the spots kelp keeps away from.
+- FloorSlide (Level2Kit.cs) is how far a floorboard's texture is shifted. Keep texture offsets small (tens, not thousands) or they lose detail on the graphics card.
+- YarnGrass.ClearRects keeps grass off things with corners. Add to it with ClearGrassUnder(centre, width, depth, yaw). ClearGrass is still the round one.
+- PondWater(centre, width, depth) makes a pond's surface. Put any shore under it at least 1.5 cm lower.
+- HeightField's `under`: only squares wholly below that height get the wet material.
+- Backdrop: the ranges behind the gaps overlap the front ones by 20 m, and the front foothills stop 8 m short of the front hills at each gap, so no slit shows from the side. The ranges behind have their own random numbers (backRng).
+- RoomBegin ignores anything within 5 m of the box's edge (the painted hills and their props).
+- A place adds its map pin once, inside its own builder, after it knows it has room.
 
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);

@@ -532,7 +532,6 @@ namespace Patchwork
             float x1 = x0 + W * cell, z1 = z0 + H * cell;
             var centre = new Vector3((x0 + x1) * 0.5f, 0f, (z0 + z1) * 0.5f);
             ClearForDepth(kit, new Rect(x0 - 0.6f, z0 - 0.6f, W * cell + 1.2f, H * cell + 1.2f), "the Bramble Maze");
-            kit.Info.MapPins.Add(new MapPin("Bramble Maze", centre));
 
             // A maze carved by a random walk that backs up when it's stuck (so every cell can
             // be reached, by exactly one way), then two walls knocked through so there's more
@@ -780,7 +779,6 @@ namespace Patchwork
                 return;
             }
             ClearForDepth(kit, new Rect(c.x - 5f, c.z - 5f, 10f, 10f), "the Woodcutters' Camp");
-            kit.Info.MapPins.Add(new MapPin("Woodcutters' Camp", c));
             var g = kit.Group("WoodcuttersCamp", Vector3.zero);
             var bark = PatchworkAssets.Wood(new Color(0.48f, 0.34f, 0.24f));
             var cut = PatchworkAssets.Felt(new Color(0.92f, 0.8f, 0.6f));
@@ -891,7 +889,6 @@ namespace Patchwork
                 return;
             }
             ClearForDepth(kit, new Rect(t.x - 6.5f, t.z - 6.5f, 13f, 13f), "the Lookout Oak");
-            kit.Info.MapPins.Add(new MapPin("Lookout Oak", t));
             var g = kit.Group("LookoutOak", Vector3.zero);
             var bark = PatchworkAssets.Wood(new Color(0.5f, 0.36f, 0.26f));
             var plankCol = new Color(0.72f, 0.55f, 0.38f);

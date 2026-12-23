@@ -26,6 +26,10 @@ namespace Patchwork
                 // stand up, and not the sky or the box's own walls.
                 if (b.max.y < 0.7f || b.size.y < 0.45f) continue;
                 if (b.min.y > 14f) continue;
+                // (Nor the painted hills and their props, right at the edge: nobody can get past the
+                // front hills, and RoomFor keeps inside them anyway.)
+                float edge = BoxHalf - 5f;
+                if (b.min.x > edge || b.max.x < -edge || b.min.z > edge || b.max.z < -edge) continue;
                 if (Mathf.Max(b.size.x, b.size.z) > 40f) continue;
                 RoomAdd(b);
             }

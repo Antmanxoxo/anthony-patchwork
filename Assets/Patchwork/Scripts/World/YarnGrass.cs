@@ -16,6 +16,9 @@ namespace Patchwork
         // Spots to keep bare (x, z, radius): paths, ponds, train track, flower beds.
         // Cleared at the start of each level build.
         public static readonly List<Vector3> ClearZones = new List<Vector3>();
+        // The same with corners, for cloths and paved yards (turned by Yaw, in radians).
+        public struct Rug { public float X, Z, HalfW, HalfD, Yaw; }
+        public static readonly List<Rug> ClearRects = new List<Rug>();
 
         static bool OnGrass(Vector3 p, float groundY, out float y)
         {
@@ -25,6 +28,12 @@ namespace Patchwork
                 var c = ClearZones[i];
                 float dx = p.x - c.x, dz = p.z - c.y;
                 if (dx * dx + dz * dz < c.z * c.z) return false;
+            }
+            for (int i = 0; i < ClearRects.Count; i++)
+            {
+                var c = ClearRects[i];
+                float dx = p.x - c.X, dz = p.z - c.Z, cos = Mathf.Cos(c.Yaw), sin = Mathf.Sin(c.Yaw);
+                if (Mathf.Abs(dx * cos - dz * sin) < c.HalfW && Mathf.Abs(dx * sin + dz * cos) < c.HalfD) return false;
             }
             RaycastHit hit;
             if (!Physics.Raycast(new Vector3(p.x, groundY + 40f, p.z), Vector3.down, out hit, 41f, ~0, QueryTriggerInteraction.Ignore)) return false;

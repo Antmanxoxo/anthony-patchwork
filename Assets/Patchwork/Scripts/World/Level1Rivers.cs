@@ -150,7 +150,7 @@ namespace Patchwork
         // A height-field of ground from (x0,z0) to (x1,z1), split in two: cells above `wetBelow`
         // get the dry material, cells below it the wet one. Both are solid.
         static void HeightField(LevelKit kit, string name, float x0, float z0, float x1, float z1, float step,
-            System.Func<float, float, float> height, float wetBelow, Material dry, Material wet, float uvScale)
+            System.Func<float, float, float> height, float wetBelow, Material dry, Material wet, float uvScale, float under = float.MaxValue)
         {
             int nx = Mathf.CeilToInt((x1 - x0) / step), nz = Mathf.CeilToInt((z1 - z0) / step);
             float sx = (x1 - x0) / nx, sz = (z1 - z0) / nz;
@@ -163,7 +163,9 @@ namespace Patchwork
                 for (int j = 0; j < nz; j++)
                 {
                     float lo = Mathf.Min(Mathf.Min(hgt[i, j], hgt[i + 1, j]), Mathf.Min(hgt[i, j + 1], hgt[i + 1, j + 1]));
-                    var part = parts[lo < wetBelow ? 1 : 0];
+                    // (`under`: only squares wholly below this are dark, so none stick out of the water.)
+                    float hi = Mathf.Max(Mathf.Max(hgt[i, j], hgt[i + 1, j]), Mathf.Max(hgt[i, j + 1], hgt[i + 1, j + 1]));
+                    var part = parts[lo < wetBelow && hi < under ? 1 : 0];
                     Vector3 a = new Vector3(x0 + i * sx, hgt[i, j], z0 + j * sz);
                     Vector3 b = new Vector3(x0 + i * sx, hgt[i, j + 1], z0 + (j + 1) * sz);
                     Vector3 c = new Vector3(x0 + (i + 1) * sx, hgt[i + 1, j], z0 + j * sz);
@@ -423,7 +425,7 @@ namespace Patchwork
             var deepBed = PatchworkAssets.Felt(new Color(0.12f, 0.2f, 0.42f));
             // (Dark only down in the deep middle: any higher and the dark squares stick out past the
             // edge of the water.)
-            HeightField(kit, "RavineFloor", RavineWest, -Half, RavineEast, Half, 0.75f, RavineFloorHeight, -6.6f, bankStone, deepBed, 2.5f);
+            HeightField(kit, "RavineFloor", RavineWest, -Half, RavineEast, Half, 0.75f, RavineFloorHeight, -6.6f, bankStone, deepBed, 2.5f, StreamSurface - 0.12f);
             var path = new List<Vector2>();
             for (float z = -Half; z <= Half + 0.01f; z += 1.5f) path.Add(new Vector2(StreamX(z), z));
             RibbonWater(kit, "Brook", path.ToArray(), t => 2.05f, StreamSurface, -8f, new Vector2(0f, 0.05f));

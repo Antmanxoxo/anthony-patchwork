@@ -245,7 +245,8 @@ namespace Patchwork
             var wood = PatchworkAssets.Wood(TownKit.DarkWood);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.45f, 0f), new Vector3(1.7f, 0.45f, 1.7f), stone, default(Vector3), g);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.91f, 0f), new Vector3(1.85f, 0.04f, 1.85f), PatchworkAssets.Cobble(new Color(0.85f, 0.82f, 0.76f)), default(Vector3), g);
-            kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.92f, 0f), new Vector3(1.3f, 0.02f, 1.3f), PatchworkAssets.Plain(new Color(0.15f, 0.2f, 0.32f), 0.3f), default(Vector3), g);
+            // (Brimming: the water sits just proud of the rim's lid, or you'd never see it.)
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.95f, 0f), new Vector3(1.3f, 0.02f, 1.3f), PatchworkAssets.Water(new Color(0.24f, 0.46f, 0.76f)), default(Vector3), g);
             for (int s = -1; s <= 1; s += 2)
                 kit.Deco(PrimitiveType.Cube, new Vector3(s * 0.8f, 1.5f, 0f), new Vector3(0.14f, 1.3f, 0.14f), wood, default(Vector3), g);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.75f, 0f), new Vector3(0.12f, 0.8f, 0.12f), wood, new Vector3(0f, 0f, 90f), g);

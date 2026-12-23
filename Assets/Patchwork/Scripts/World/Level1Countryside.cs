@@ -19,9 +19,6 @@ namespace Patchwork
             Windmill(kit, WindmillAt);
             WeftMill(kit, new Vector3(50f, 0f, -131f));
             Watchtower(kit, new Vector3(-134f, 0f, 42f));
-            kit.Info.MapPins.Add(new MapPin("The Lists", ListsAt));
-            kit.Info.MapPins.Add(new MapPin("Windmill", WindmillAt));
-            kit.Info.MapPins.Add(new MapPin("Old Watchtower", new Vector3(-134f, 0f, 42f)));
             Ford(kit, new Vector2(44f, 141f));
             Smithy(kit);
         }
@@ -370,7 +367,6 @@ namespace Patchwork
             var house = new Vector3(hp.x, 0f, hp.y);
             if (Physics.CheckBox(house + Vector3.up * 2f, new Vector3(4f, 1.6f, 4f), Quaternion.identity, ~(1 << 2), QueryTriggerInteraction.Ignore) || Taken(house, 5f)) return;
             Take(house, 6f);
-            kit.Info.MapPins.Add(new MapPin("Weft Mill", house));
             Vector2 face = -n;
             float yaw = Mathf.Round(Mathf.Atan2(face.x, face.y) * Mathf.Rad2Deg / 90f) * 90f;
             TownKit.MakeHouse(kit, house, new Vector3(7f, 5f, 6f), yaw, Walls[0], new Color(0.86f, 0.72f, 0.42f), 777, 1, 1.5f);

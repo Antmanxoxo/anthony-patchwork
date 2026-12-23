@@ -1005,8 +1005,8 @@ namespace Patchwork
             Vector3 pond = new Vector3(-62f, 0f, 103f);
             var rng = new System.Random(77);
             // The pond: satin water in a ring of pebbles.
-            kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.03f, new Vector3(14f, 0.02f, 11f), PatchworkAssets.Water(new Color(0.4f, 0.65f, 0.9f)));
-            kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.025f, new Vector3(15f, 0.02f, 12f), PatchworkAssets.Felt(new Color(0.55f, 0.48f, 0.4f)));
+            PondWater(kit, pond, 14f, 11f);
+            kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.012f, new Vector3(15f, 0.02f, 12f), PatchworkAssets.Felt(new Color(0.55f, 0.48f, 0.4f)));
             for (int k = 0; k < 30; k++)
             {
                 float a = k * Mathf.PI * 2f / 30f;

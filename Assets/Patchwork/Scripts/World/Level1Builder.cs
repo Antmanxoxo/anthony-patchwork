@@ -122,6 +122,7 @@ namespace Patchwork
             P.Add(new MapPin("Wisp the Piper", new Vector3(1.4f, 0f, -71.2f), MapPin.Kind.Band, Level1Director.PiperId));
 
             YarnGrass.ClearZones.Clear();
+            YarnGrass.ClearRects.Clear();
             // Each quarter of town paints its shutters and doors its own colours (see Level1Cohesion).
             QuestSpots.Clear();
             TownKit.ShutterTint = ShutterAt;

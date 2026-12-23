@@ -291,7 +291,7 @@ namespace Patchwork
                         if (b - a < 0.15f) continue;
                         int pick = FloorHash(c + seed, r * 7 + seed) % n;
                         Lay(batches[pick], new Vector3(-size.x * 0.5f + (a + b) * 0.5f, y, -size.z * 0.5f + rz * (r + 0.5f)), b - a - 0.05f, rz - 0.05f, true,
-                            FloorHash(c, r + seed) * 0.013f, FloorHash(r, c + seed) * 0.017f, 3f, 3f);
+                            FloorSlide(c, r + seed) * 0.013f, FloorSlide(r, c + seed) * 0.017f, 3f, 3f);
                     }
                 }
             }
@@ -316,7 +316,7 @@ namespace Patchwork
                         int pick = FloorHash(r + seed, k * 13) % n;
                         float mid = -along * 0.5f + (a + b) * 0.5f, off = -across * 0.5f + w * (r + 0.5f);
                         Lay(batches[pick], alongX ? new Vector3(mid, y, off) : new Vector3(off, y, mid), b - a - 0.02f, w - 0.02f, alongX,
-                            FloorHash(r, k + seed) * 0.013f, FloorHash(k, r + seed) * 0.017f);
+                            FloorSlide(r, k + seed) * 0.013f, FloorSlide(k, r + seed) * 0.017f);
                     }
                 }
             }
@@ -341,7 +341,7 @@ namespace Patchwork
                             // (Mostly the panel's own stain, with the odd board from the next tin.)
                             int m = (pick + (FloorHash(ix * 5 + j, iz * 3 + seed) % 4 == 0 ? 1 : 0)) % n;
                             Lay(batches[m], alongX ? new Vector3(px, y, pz + off) : new Vector3(px + off, y, pz), along, w - 0.018f, alongX,
-                                FloorHash(ix + j * 7, iz + seed) * 0.013f, FloorHash(iz + j * 3, ix + seed) * 0.017f);
+                                FloorSlide(ix + j * 7, iz + seed) * 0.013f, FloorSlide(iz + j * 3, ix + seed) * 0.017f);
                         }
                     }
                 // Our signature: a line of stitching all the way round, a little in from the edge.
@@ -364,6 +364,11 @@ namespace Patchwork
 
         static readonly List<Vector4> floorsLaid = new List<Vector4>();
         static readonly List<float> floorTops = new List<float>();
+
+        // How far to slide a board's texture so no two match. Kept small: a graphics card only has
+        // so many digits, and out at millions of repeats the grain smears into flat colour or
+        // shimmers as you move.
+        static int FloorSlide(int a, int b) { return FloorHash(a, b) % 1000; }
 
         static int FloorHash(int a, int b)
         {

@@ -153,6 +153,21 @@ namespace Patchwork
             YarnGrass.ClearZones.Add(new Vector3(p.x, p.z, radius));
         }
 
+        // The same for something with corners: a picnic cloth or a paved yard.
+        static void ClearGrassUnder(Vector3 p, float width, float depth, float yaw = 0f)
+        {
+            YarnGrass.ClearRects.Add(new YarnGrass.Rug { X = p.x, Z = p.z, HalfW = width * 0.5f, HalfD = depth * 0.5f, Yaw = yaw * Mathf.Deg2Rad });
+        }
+
+        // Still water for a pond: the same stitched blue satin as the rivers, drifting very slowly.
+        static void PondWater(LevelKit kit, Vector3 pond, float width, float depth)
+        {
+            var water = kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.03f, new Vector3(width, 0.02f, depth), PatchworkAssets.CraftWater(0.95f, new Vector2(width / 4f, depth / 4f)));
+            var ripple = water.gameObject.AddComponent<PaintLake>();
+            ripple.Drift = new Vector2(0.02f, 0.01f);
+            ripple.Setup(water.GetComponent<Renderer>().sharedMaterial);
+        }
+
         // A lollipop tree: a striped felt trunk and a big round knitted pompom.
         static void PomTree(LevelKit kit, Vector3 feet, float height, Color leaves)
         {
@@ -866,10 +881,18 @@ namespace Patchwork
             rocks.Build(kit.Group("RavineRocks", Vector3.zero), "Rocks", rock, true);
             // A brick culvert at the north end where the stream comes in through the toybox wall.
             var brick = PatchworkAssets.Brick(new Color(0.7f, 0.45f, 0.38f));
+            // (The brickwork carries on across the end of the ravine, where the toybox's blue
+            // wallpaper used to show below the skirting board.)
+            foreach (float end in new[] { -Half, Half })
+                kit.Deco(PrimitiveType.Cube, new Vector3((RavineWest + RavineEast) * 0.5f, -4.2f, end - Mathf.Sign(end) * 0.05f), new Vector3(RavineEast - RavineWest, 8.6f, 0.1f), brick).name = "CulvertWall";
             // (It sits over the deep stream channel, with the water pouring out at the surface.)
             x0 = StreamX(Half);
             kit.Deco(PrimitiveType.Cylinder, new Vector3(x0, StreamSurface + 0.6f, Half - 0.2f), new Vector3(4.6f, 0.3f, 4.6f), brick, new Vector3(90f, 0f, 0f));
             kit.Deco(PrimitiveType.Cylinder, new Vector3(x0, StreamSurface + 0.6f, Half - 0.55f), new Vector3(3.6f, 0.05f, 3.6f), PatchworkAssets.Plain(new Color(0.12f, 0.1f, 0.12f), 0.2f), new Vector3(90f, 0f, 0f));
+            // And the matching arch at the south end, where it runs out again.
+            float xs = StreamX(-Half);
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(xs, StreamSurface + 0.6f, -Half + 0.2f), new Vector3(4.6f, 0.3f, 4.6f), brick, new Vector3(90f, 0f, 0f));
+            kit.Deco(PrimitiveType.Cylinder, new Vector3(xs, StreamSurface + 0.6f, -Half + 0.55f), new Vector3(3.6f, 0.05f, 3.6f), PatchworkAssets.Plain(new Color(0.12f, 0.1f, 0.12f), 0.2f), new Vector3(90f, 0f, 0f));
             var fall = kit.Deco(PrimitiveType.Cube, new Vector3(x0, StreamSurface + 0.25f, Half - 0.9f), new Vector3(3.2f, 0.9f, 0.08f), PatchworkAssets.Bubble(new Color(0.65f, 0.85f, 1f, 0.6f)), new Vector3(-35f, 0f, 0f));
             fall.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
@@ -981,10 +1004,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.75f, 0f), new Vector3(1f, 0.04f, 0.5f), PatchworkAssets.Wicker(new Color(0.85f, 0.65f, 0.4f)), new Vector3(90f, 0f, 0f), basket);
             // A pond with stones round it, a little jetty and two ducklings.
             Vector3 pond = new Vector3(14f, 0f, 74f);
-            var pondWater = kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.03f, new Vector3(10f, 0.02f, 8f), PatchworkAssets.CraftWater(0.95f, new Vector2(2.5f, 2f)));
-            var ripple = pondWater.gameObject.AddComponent<PaintLake>();
-            ripple.Drift = new Vector2(0.02f, 0.01f);
-            ripple.Setup(pondWater.GetComponent<Renderer>().sharedMaterial);
+            PondWater(kit, pond, 10f, 8f);
             // The stones round the edge keep everyone out of the pond (it's for the ducklings).
             for (int i = 0; i < 16; i++)
             {
