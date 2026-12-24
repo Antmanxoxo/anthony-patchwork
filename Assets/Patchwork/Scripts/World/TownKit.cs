@@ -289,34 +289,60 @@ namespace Patchwork
             var iron = PatchworkAssets.Plain(Iron, 0.5f);
             kit.Deco(PrimitiveType.Cube, wallPoint + r * new Vector3(0f, 0.4f, 0.55f), new Vector3(0.06f, 0.06f, 1.1f), iron, new Vector3(0f, yaw, 0f));
             Vector3 c = wallPoint + r * new Vector3(0f, -0.15f, 0.9f);
-            kit.Deco(PrimitiveType.Cube, c, new Vector3(0.08f, 0.85f, 0.95f), PatchworkAssets.Planks(new Color(0.55f, 0.35f, 0.25f)), new Vector3(0f, yaw, 0f));
-            kit.Deco(PrimitiveType.Cube, c, new Vector3(0.1f, 0.95f, 1.05f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(0f, yaw, 0f));
-            Vector3 side = r * Vector3.right;
+            // (The gold is a rim round the edge of the board, so it's bigger but thinner.)
+            kit.Deco(PrimitiveType.Cube, c, new Vector3(0.1f, 0.85f, 0.95f), PatchworkAssets.Planks(new Color(0.55f, 0.35f, 0.25f)), new Vector3(0f, yaw, 0f));
+            kit.Deco(PrimitiveType.Cube, c, new Vector3(0.07f, 0.95f, 1.05f), PatchworkAssets.Plain(LevelKit.Palette.Gold, 0.7f), new Vector3(0f, yaw, 0f));
             for (int s = -1; s <= 1; s += 2)
             {
-                Vector3 f = c + side * (s * 0.07f);
+                // One flat piece of the picture: how far along the board and up it, and its size
+                // (along, up). They stand a little proud of the wood, each layer over the last.
+                int layer = 0;
+                System.Action<PrimitiveType, float, float, float, float, Material> piece = (shape, along, up, wide, tall, mat) =>
+                {
+                    Vector3 at = c + r * new Vector3(s * (0.06f + layer * 0.012f), up, along);
+                    // (A cylinder's flat ends face out along the board's thin side.)
+                    if (shape == PrimitiveType.Cylinder) kit.Deco(shape, at, new Vector3(tall, 0.02f, wide), mat, new Vector3(0f, yaw, 90f));
+                    else kit.Deco(shape, at, new Vector3(0.04f, tall, wide), mat, new Vector3(0f, yaw, 0f));
+                    layer++;
+                };
+                var cream = PatchworkAssets.Felt(LevelKit.Palette.Cream);
+                var dark = PatchworkAssets.Felt(new Color(0.15f, 0.12f, 0.16f));
+                var rose = PatchworkAssets.Felt(LevelKit.Palette.Rose);
                 switch (sign)
                 {
-                    case Sign.Bread:
-                        kit.Deco(PrimitiveType.Capsule, f, new Vector3(0.05f, 0.25f, 0.2f), PatchworkAssets.Felt(new Color(0.85f, 0.6f, 0.3f)), new Vector3(90f, yaw, 0f));
+                    case Sign.Bread:        // a loaf with three cuts in the crust
+                        piece(PrimitiveType.Sphere, 0f, 0f, 0.66f, 0.38f, PatchworkAssets.Felt(new Color(0.85f, 0.6f, 0.3f)));
+                        for (int k = -1; k <= 1; k++) piece(PrimitiveType.Cube, k * 0.15f, 0.04f, 0.04f, 0.18f, cream);
                         break;
-                    case Sign.Teacup:
-                        kit.Deco(PrimitiveType.Cylinder, f, new Vector3(0.05f, 0.18f, 0.32f), PatchworkAssets.Felt(new Color(0.95f, 0.95f, 0.98f)), new Vector3(0f, yaw, 90f));
+                    case Sign.Teacup:       // a cup, its handle, and a saucer
+                        piece(PrimitiveType.Cylinder, 0.2f, 0.03f, 0.24f, 0.24f, cream);
+                        piece(PrimitiveType.Cube, -0.04f, 0.03f, 0.4f, 0.3f, cream);
+                        piece(PrimitiveType.Cube, -0.04f, 0.1f, 0.4f, 0.05f, rose);
+                        piece(PrimitiveType.Cube, -0.02f, -0.2f, 0.62f, 0.07f, cream);
                         break;
-                    case Sign.Spool:
-                        kit.Deco(PrimitiveType.Cylinder, f, new Vector3(0.05f, 0.25f, 0.4f), PatchworkAssets.Felt(LevelKit.Palette.Rose), new Vector3(0f, yaw, 90f));
+                    case Sign.Spool:        // a reel of thread
+                        piece(PrimitiveType.Cube, 0f, 0f, 0.34f, 0.4f, rose);
+                        piece(PrimitiveType.Cube, 0f, 0.23f, 0.5f, 0.09f, cream);
+                        piece(PrimitiveType.Cube, 0f, -0.23f, 0.5f, 0.09f, cream);
                         break;
-                    case Sign.Hat:
-                        kit.Deco(PrimitiveType.Cube, f, new Vector3(0.05f, 0.3f, 0.26f), PatchworkAssets.Felt(new Color(0.15f, 0.12f, 0.16f)), new Vector3(0f, yaw, 0f));
+                    case Sign.Hat:          // a top hat with a ribbon
+                        piece(PrimitiveType.Cube, 0f, 0.07f, 0.34f, 0.38f, dark);
+                        piece(PrimitiveType.Cube, 0f, -0.06f, 0.36f, 0.08f, rose);
+                        piece(PrimitiveType.Cube, 0f, -0.15f, 0.62f, 0.07f, dark);
                         break;
-                    case Sign.Dye:
-                        kit.Deco(PrimitiveType.Sphere, f, new Vector3(0.05f, 0.35f, 0.3f), PatchworkAssets.Felt(new Color(0.4f, 0.6f, 0.9f)), new Vector3(0f, yaw, 0f));
+                    case Sign.Dye:          // a blot of dye and two drops
+                        piece(PrimitiveType.Sphere, 0f, -0.06f, 0.44f, 0.4f, PatchworkAssets.Felt(new Color(0.4f, 0.6f, 0.9f)));
+                        piece(PrimitiveType.Sphere, -0.24f, 0.2f, 0.14f, 0.18f, rose);
+                        piece(PrimitiveType.Sphere, 0.22f, 0.22f, 0.14f, 0.18f, PatchworkAssets.Felt(LevelKit.Palette.Butter));
                         break;
-                    case Sign.Clock:
-                        kit.Deco(PrimitiveType.Cylinder, f, new Vector3(0.38f, 0.05f, 0.38f), PatchworkAssets.Felt(LevelKit.Palette.Cream), new Vector3(0f, yaw, 90f));
+                    case Sign.Clock:        // a clock face, at three o'clock
+                        piece(PrimitiveType.Cylinder, 0f, 0f, 0.56f, 0.56f, cream);
+                        piece(PrimitiveType.Cube, 0f, 0.09f, 0.05f, 0.2f, dark);
+                        piece(PrimitiveType.Cube, 0.06f, 0f, 0.14f, 0.05f, dark);
                         break;
-                    default:
-                        kit.Deco(PrimitiveType.Sphere, f, new Vector3(0.05f, 0.3f, 0.3f), PatchworkAssets.Felt(LevelKit.Palette.Butter), new Vector3(0f, yaw, 0f));
+                    default:                // a toy ball with a stripe
+                        piece(PrimitiveType.Cylinder, 0f, 0f, 0.5f, 0.5f, PatchworkAssets.Felt(LevelKit.Palette.Butter));
+                        piece(PrimitiveType.Cube, 0f, 0f, 0.48f, 0.12f, rose);
                         break;
                 }
             }

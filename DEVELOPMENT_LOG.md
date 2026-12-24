@@ -37,6 +37,21 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 - Grass no longer pokes through the Giant's Feast picnic cloth or the paving in the Keep's yard.
 - The May Fair has more room to be placed. It only just fitted before, and a small change nearby could have left it out.
 
+### The map, redone
+
+- Far fewer markers. Toybox Town's map had 54 numbered dots; the whole-town view now shows nine landmarks, and smaller places fade in as you zoom. Tiny things (a bridge, a pond, a crane) are off the map.
+- No more numbers or "?" badges. Names are written on the map beside their markers, and they move out of each other's way so nothing overlaps.
+- Each marker has a picture for what it is: a sight, nature, fun and games, or a shop.
+- A gold pin shows where to go next, and an arrow at the edge points to it when it's off the view.
+- The long list of places at the side is gone. In its place: where you are, what to do next, what's left to find, and a short key.
+- Only checkpoints you've reached are shown.
+- The picture is sharper when zoomed in and is painted in the background, so it no longer holds the game up when a level starts. The museum's map has softer colours.
+
+### Third pass: signs and the slide
+
+- Shop signs show a proper painted picture on a wooden board: a loaf, a teacup, a spool, a top hat, dye, a clock or a ball. The gold trim used to cover the whole board, and some pictures stuck out through it sideways.
+- The helter-skelter's slide is one smooth ribbon with an unbroken red lip, not separate boards with gaps.
+
 ## December 14, 2026
 
 ### Less reading in the museum

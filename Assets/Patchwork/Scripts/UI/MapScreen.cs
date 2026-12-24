@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -25,7 +26,8 @@ namespace Patchwork
     }
 
     // The pull-up map (Map button: R3 / M). A big illustrated map of the level on the left, and
-    // a stitched sidebar on the right with where you are, what's left to find, and the key.
+    // a stitched sidebar on the right with where you are, what to do next, what's left to find,
+    // and the key. MapPlaces says which places are worth a marker.
     //  - The picture is painted once from a camera high overhead (a felt look for outdoor
     //    levels; a brighter "lamplit plan" for dark indoor ones).
     //  - Places you haven't been yet stay under a soft cloud of parchment until you walk there,
@@ -36,7 +38,8 @@ namespace Patchwork
     public class MapScreen
     {
         readonly PatchworkGame game;
-        Texture2D painting, arrowTex, starTex, flagTex, fogTex, podTex;
+        Texture2D painting, tipTex, starTex, flagTex, fogTex, podTex, noteTex, pinTex;
+        Texture2D[] iconTex;
         float openTime;
         Bounds area;
         float half;
@@ -333,13 +336,14 @@ namespace Patchwork
         Camera capCam;
         RenderTexture capRT;
         int capFrames;
+        Task<Color32[]> job;     // the picture being painted, on another thread so the game doesn't stall
 
         public void Prepare()
         {
-            if (painting != null || capCam != null) return;
+            if (painting != null || capCam != null || job != null) return;
             var level = game.Level;
             SetArea();
-            const int size = 1024;
+            const int size = 1536;
             capRT = new RenderTexture(size, size, 24, RenderTextureFormat.ARGB32);
             capRT.Create();
             var camGo = new GameObject("MapCamera");
@@ -380,6 +384,12 @@ namespace Patchwork
                     if (saveTimer <= 0f) { saveTimer = 20f; SaveFog(); }
                 }
             }
+            if (job != null && job.IsCompleted)
+            {
+                if (job.IsFaulted) Debug.LogWarning("Map painting failed: " + job.Exception.GetBaseException().Message);
+                else painting = Finish(job.Result);
+                job = null;
+            }
             if (capCam == null) return;
             capFrames++;
             if (capFrames < 4) return;
@@ -393,8 +403,9 @@ namespace Patchwork
                 raw.Apply(false);
                 RenderTexture.active = prev;
                 bool indoor = game.Level.MapCameraHeight < 20f;
-                painting = indoor ? Lamplit(raw) : Stylize(raw);
+                var px = raw.GetPixels();
                 Object.Destroy(raw);
+                job = Task.Run(() => indoor ? Lamplit(px, size, size) : Stylize(px, size, size));
             }
             catch (System.Exception e)
             {
@@ -414,10 +425,10 @@ namespace Patchwork
         // is smoothed, every pixel is matched to one of a few flat map colours (meadow, wood,
         // water, path, stone, and soft pastels for roofs and toys), and a thin darker line is
         // drawn wherever two colours meet.
-        static Texture2D Stylize(Texture2D src)
+        static Color32[] Stylize(Color[] px, int w, int h)
         {
-            int w = src.width, h = src.height;
-            var px = Blur(Blur(src.GetPixels(), w, h, 2), w, h, 2);
+            Blur(px, w, h, 3);
+            Blur(px, w, h, 3);
             var kind = new int[w * h];
             for (int i = 0; i < px.Length; i++) MapColour(px[i], out kind[i]);
             // Tidy stray specks: a pixel takes the commonest kind around it.
@@ -436,37 +447,39 @@ namespace Patchwork
                         }
                     tidy[y * w + x] = best;
                 }
-            var outPx = new Color[w * h];
+            var outPx = new Color32[w * h];
             var line = new Color(0.3f, 0.24f, 0.26f);
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     int i = y * w + x, k = tidy[i];
                     Color c = KindColour(k);
+                    // The outline: darkest on the join and softer either side, so it reads as a smooth line.
                     int r = tidy[y * w + Mathf.Min(x + 1, w - 1)], d = tidy[Mathf.Max(y - 1, 0) * w + x];
+                    int l = tidy[y * w + Mathf.Max(x - 1, 0)], u = tidy[Mathf.Min(y + 1, h - 1) * w + x];
                     int r2 = tidy[y * w + Mathf.Min(x + 2, w - 1)], d2 = tidy[Mathf.Max(y - 2, 0) * w + x];
-                    if (r != k || d != k) c = Color.Lerp(c, line, 0.42f);          // the outline
-                    else if (r2 != k || d2 != k) c = Color.Lerp(c, line, 0.16f);
+                    if (r != k || d != k) c = Color.Lerp(c, line, 0.42f);
+                    else if (l != k || u != k) c = Color.Lerp(c, line, 0.26f);
+                    else if (r2 != k || d2 != k) c = Color.Lerp(c, line, 0.14f);
                     // A soft drop shadow down-right of every edge, so things sit up off the cloth.
-                    int ul = tidy[Mathf.Min(y + 3, h - 1) * w + Mathf.Max(x - 3, 0)];
+                    int ul = tidy[Mathf.Min(y + 5, h - 1) * w + Mathf.Max(x - 5, 0)];
                     if (ul != k && k <= 1) c *= 0.9f;
                     float grain = (Hash(x, y) - 0.5f) * 0.02f;                         // a breath of felt
                     c.r += grain; c.g += grain; c.b += grain;
                     c.a = 1f;
                     outPx[i] = c;
                 }
-            return Finish(outPx, w, h);
+            return outPx;
         }
 
         // Indoor levels (dark, lamplit halls): the real colours kept, but brightened and
         // levelled so the floor plan reads, flattened into a few soft bands like a hand-tinted
         // plan, with an ink line round every wall and a little paper grain.
-        static Texture2D Lamplit(Texture2D src)
+        static Color32[] Lamplit(Color[] raw, int w, int h)
         {
-            int w = src.width, h = src.height;
-            var raw = src.GetPixels();
             var bg = new Color(0.93f, 0.88f, 0.76f);
-            var px = Blur(raw, w, h, 1);
+            var px = (Color[])raw.Clone();
+            Blur(px, w, h, 1);
             // Find the dark and bright ends of the picture (leaving out the paper behind it).
             var hist = new int[256];
             int count = 0;
@@ -487,7 +500,7 @@ namespace Patchwork
             acc = 0;
             for (int b = 255; b >= 0; b--) { acc += hist[b]; if (acc > count * 0.02f) { hi = b / 255f; break; } }
             float range = Mathf.Max(0.05f, hi - lo);
-            var outPx = new Color[px.Length];
+            var outPx = new Color32[px.Length];
             var band = new float[px.Length];
             for (int i = 0; i < px.Length; i++)
             {
@@ -501,7 +514,7 @@ namespace Patchwork
                 float q = Mathf.Round(vl * 4f) / 4f;
                 vl = Mathf.Lerp(vl, q, 0.65f);
                 vl = Mathf.Lerp(0.34f, 0.97f, vl);
-                s = Mathf.Clamp01(s * 0.9f + 0.06f);
+                s = Mathf.Min(0.55f, s * 0.7f + 0.05f);      // gentle: the sea and carpets came out neon
                 band[i] = q;
                 outPx[i] = Color.HSVToRGB(hh, s, vl);
             }
@@ -538,40 +551,46 @@ namespace Patchwork
                     c.a = 1f;
                     outPx[i] = c;
                 }
-            return Finish(outPx, w, h);
+            return outPx;
         }
 
-        static Texture2D Finish(Color[] px, int w, int h)
+        static Texture2D Finish(Color32[] px)
         {
-            var t = new Texture2D(w, h, TextureFormat.RGBA32, true);
+            int size = Mathf.RoundToInt(Mathf.Sqrt(px.Length));
+            var t = new Texture2D(size, size, TextureFormat.RGBA32, true);
             t.wrapMode = TextureWrapMode.Clamp;
             t.filterMode = FilterMode.Trilinear;
             t.anisoLevel = 4;
-            t.SetPixels(px);
+            t.SetPixels32(px);
             t.Apply(true);
             return t;
         }
 
-        static Color[] Blur(Color[] src, int w, int h, int radius)
+        // A soft blur, in place (one row or column of scratch, not another whole picture).
+        static void Blur(Color[] px, int w, int h, int radius)
         {
-            var tmp = new Color[src.Length];
-            var dst = new Color[src.Length];
+            var line = new Color[Mathf.Max(w, h)];
             float n = radius * 2 + 1;
             for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++) line[x] = px[y * w + x];
                 for (int x = 0; x < w; x++)
                 {
                     Color sum = Color.clear;
-                    for (int o = -radius; o <= radius; o++) sum += src[y * w + Mathf.Clamp(x + o, 0, w - 1)];
-                    tmp[y * w + x] = sum / n;
+                    for (int o = -radius; o <= radius; o++) sum += line[Mathf.Clamp(x + o, 0, w - 1)];
+                    px[y * w + x] = sum / n;
                 }
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
+            }
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++) line[y] = px[y * w + x];
+                for (int y = 0; y < h; y++)
                 {
                     Color sum = Color.clear;
-                    for (int o = -radius; o <= radius; o++) sum += tmp[Mathf.Clamp(y + o, 0, h - 1) * w + x];
-                    dst[y * w + x] = sum / n;
+                    for (int o = -radius; o <= radius; o++) sum += line[Mathf.Clamp(y + o, 0, h - 1)];
+                    px[y * w + x] = sum / n;
                 }
-            return dst;
+            }
         }
 
         // Map colours: 0-5 are the land, 6+ are twelve pastel hues (roofs, toys, tents) in a light
@@ -617,56 +636,98 @@ namespace Patchwork
             }
         }
 
-        void MakeIcons()
+        // The little pictures on the markers, drawn from simple shapes. Each is worked out at four
+        // times the detail and averaged down, so the edges are smooth at any size.
+        static Texture2D Glyph(System.Func<float, float, bool> inside)
         {
-            if (arrowTex != null) return;
-            const int n = 64;
-            arrowTex = new Texture2D(n, n, TextureFormat.RGBA32, false);
-            starTex = new Texture2D(n, n, TextureFormat.RGBA32, false);
-            flagTex = new Texture2D(n, n, TextureFormat.RGBA32, false);
-            podTex = new Texture2D(n, n, TextureFormat.RGBA32, false);
-            var a = new Color[n * n];
-            var s = new Color[n * n];
-            var f = new Color[n * n];
-            var p = new Color[n * n];
+            const int n = 96, ss = 4;
+            var px = new Color[n * n];
             for (int y = 0; y < n; y++)
                 for (int x = 0; x < n; x++)
                 {
-                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
-                    // Arrow pointing up (+v): a chunky triangle with a notch.
-                    float inTri = (v > -0.7f && Mathf.Abs(u) < (0.9f - v) * 0.5f && v < 0.9f && !(v < -0.25f && Mathf.Abs(u) < (-0.25f - v) * 0.9f)) ? 1f : 0f;
-                    a[y * n + x] = new Color(1f, 1f, 1f, inTri);
-                    // Five-pointed star.
-                    float ang = Mathf.Atan2(v, u), r = Mathf.Sqrt(u * u + v * v);
-                    float k = Mathf.Cos(5f * (ang - Mathf.PI * 0.5f));
-                    float edge = Mathf.Lerp(0.45f, 0.95f, k * 0.5f + 0.5f);
-                    s[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01((edge - r) * 12f));
-                    // An embroidery hoop with a heart stitched in it (the checkpoints).
-                    float hr = Mathf.Sqrt(u * u + (v - 0.08f) * (v - 0.08f));
-                    bool ring = hr > 0.66f && hr < 0.86f;
-                    bool screw = Mathf.Abs(u) < 0.12f && v > 0.8f && v < 1f;
-                    float hx = Mathf.Abs(u) / 0.42f, hy = (v - 0.02f) / 0.42f;   // a little heart
-                    float hh2 = hx * hx + Mathf.Pow(hy - Mathf.Sqrt(hx), 2f);
-                    bool heartIn = hh2 < 1f;
-                    f[y * n + x] = new Color(1f, 1f, 1f, ring || screw || heartIn ? 1f : 0f);
-                    // The Pod: a round capsule with a porthole and two little fins.
-                    float body = (u * u) / 0.35f + (v * v) / 0.72f;
-                    bool fin = v < -0.45f && v > -0.9f && Mathf.Abs(u) > 0.35f && Mathf.Abs(u) < 0.75f && Mathf.Abs(u) - 0.35f < (v + 0.95f) * 0.8f;
-                    bool hole = u * u + (v - 0.15f) * (v - 0.15f) < 0.06f;
-                    p[y * n + x] = new Color(1f, 1f, 1f, (body < 1f && !hole) || fin ? 1f : 0f);
+                    int hit = 0;
+                    for (int sy = 0; sy < ss; sy++)
+                        for (int sx = 0; sx < ss; sx++)
+                            if (inside((x + (sx + 0.5f) / ss) / n * 2f - 1f, (y + (sy + 0.5f) / ss) / n * 2f - 1f)) hit++;
+                    px[y * n + x] = new Color(1f, 1f, 1f, hit / (float)(ss * ss));
                 }
-            arrowTex.SetPixels(a); arrowTex.Apply();
-            starTex.SetPixels(s); starTex.Apply();
-            flagTex.SetPixels(f); flagTex.Apply();
-            podTex.SetPixels(p); podTex.Apply();
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, true);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Trilinear;
+            t.SetPixels(px);
+            t.Apply(true);
+            return t;
+        }
+
+        static bool Box(float u, float v, float x0, float x1, float y0, float y1) { return u > x0 && u < x1 && v > y0 && v < y1; }
+        static bool Disc(float u, float v, float x, float y, float r) { return (u - x) * (u - x) + (v - y) * (v - y) < r * r; }
+
+        // (u runs left to right and v bottom to top, both -1 to 1.)
+        void MakeIcons()
+        {
+            if (tipTex != null) return;
+            // An arrowhead with a notch in its tail, so it's plain which way it points.
+            tipTex = Glyph((u, v) => v > -0.85f && v < 0.95f && Mathf.Abs(u) < (0.95f - v) * 0.42f && v > -0.85f + (0.76f - Mathf.Abs(u)) * 0.55f);
+            starTex = Glyph((u, v) =>
+            {
+                // A five-pointed star: inside at least four of its five lines.
+                int n = 0;
+                for (int i = 0; i < 5; i++)
+                {
+                    float a = (90f + 36f + i * 72f) * Mathf.Deg2Rad;
+                    if (u * Mathf.Cos(a) + (v + 0.06f) * Mathf.Sin(a) < 0.36f) n++;
+                }
+                return n >= 4 && u * u + v * v < 1f;
+            });
+            // An embroidery hoop with a heart stitched in it (the checkpoints).
+            flagTex = Glyph((u, v) =>
+            {
+                float r = Mathf.Sqrt(u * u + (v + 0.08f) * (v + 0.08f));
+                if (r > 0.7f && r < 0.88f || Box(u, v, -0.13f, 0.13f, 0.76f, 1f)) return true;
+                float hx = Mathf.Abs(u) / 0.44f, hy = (v + 0.1f) / 0.44f;
+                float t = hy - Mathf.Sqrt(hx) * 0.8f;
+                return hx * hx + t * t < 1f;
+            });
+            // The Pod: a round capsule with a porthole and two little fins.
+            podTex = Glyph((u, v) =>
+            {
+                bool fin = v < -0.3f && v > -0.9f && Mathf.Abs(u) > 0.3f && Mathf.Abs(u) - 0.3f < (v + 0.95f) * 0.7f;
+                return (u * u / 0.3f + v * v / 0.85f < 1f && !Disc(u, v, 0f, 0.2f, 0.24f)) || fin;
+            });
+            // A music note (the Town Band).
+            noteTex = Glyph((u, v) => Disc(u, v * 1.15f, -0.42f, -0.72f, 0.3f) || Disc(u, v * 1.15f, 0.44f, -0.56f, 0.3f)
+                || Box(u, v, -0.3f, -0.12f, -0.62f, 0.62f) || Box(u, v, 0.56f, 0.74f, -0.48f, 0.8f)
+                || (u > -0.3f && u < 0.74f && v < 0.68f + u * 0.18f + 0.02f && v > 0.36f + u * 0.18f));
+            // A map pin: a round head running down to a point.
+            pinTex = Glyph((u, v) => Disc(u, v, 0f, 0.14f, 0.69f) || (v < 0f && v > -0.98f && Mathf.Abs(u) < (v + 0.98f) * 0.66f));
+            iconTex = new Texture2D[5];
+            // A castle tower.
+            iconTex[(int)MapIcon.Sight] = Glyph((u, v) => (Box(u, v, -0.52f, 0.52f, -0.85f, 0.3f) && !(Mathf.Abs(u) < 0.2f && v < -0.35f) && !Disc(u, v, 0f, -0.35f, 0.2f))
+                || Box(u, v, -0.72f, 0.72f, 0.2f, 0.5f) || (v >= 0.45f && v < 0.85f && (Mathf.Abs(u) < 0.2f || (Mathf.Abs(u) > 0.42f && Mathf.Abs(u) < 0.72f))));
+            // A tree.
+            iconTex[(int)MapIcon.Nature] = Glyph((u, v) => Box(u, v, -0.13f, 0.13f, -0.9f, 0f) || Disc(u, v, 0f, 0.42f, 0.44f) || Disc(u, v, -0.36f, 0.02f, 0.38f) || Disc(u, v, 0.36f, 0.02f, 0.38f));
+            // A tent with a flag.
+            iconTex[(int)MapIcon.Fun] = Glyph((u, v) => (v > -0.78f && v < 0.42f && Mathf.Abs(u) < 0.12f + (0.42f - v) * 0.66f && !(v < -0.1f && Mathf.Abs(u) < (-0.1f - v) * 0.42f))
+                || Box(u, v, -0.05f, 0.05f, 0.3f, 0.95f) || (u >= 0f && u < 0.5f && Mathf.Abs(v - 0.76f) < (0.5f - u) * 0.4f));
+            // A shopping bag.
+            iconTex[(int)MapIcon.Shop] = Glyph((u, v) =>
+            {
+                float r = Mathf.Sqrt(u * u + (v - 0.28f) * (v - 0.28f));
+                return (v > -0.82f && v < 0.3f && Mathf.Abs(u) < 0.62f - v * 0.1f) || (v >= 0.25f && r > 0.26f && r < 0.42f);
+            });
+            // X marks the spot.
+            iconTex[(int)MapIcon.Treasure] = Glyph((u, v) => Mathf.Abs(u) < 0.75f && Mathf.Abs(v) < 0.75f && (Mathf.Abs(u - v) < 0.3f || Mathf.Abs(u + v) < 0.3f));
         }
 
         public void Release()
         {
             SaveFog();
-            foreach (var t in new[] { painting, arrowTex, starTex, flagTex, fogTex, podTex })
+            foreach (var t in new[] { painting, tipTex, starTex, flagTex, fogTex, podTex, noteTex, pinTex })
                 if (t != null) Object.Destroy(t);
-            painting = arrowTex = starTex = flagTex = fogTex = podTex = null;
+            if (iconTex != null) foreach (var t in iconTex) if (t != null) Object.Destroy(t);
+            painting = tipTex = starTex = flagTex = fogTex = podTex = noteTex = pinTex = null;
+            iconTex = null;
+            job = null;
             seen = null;
         }
 
@@ -677,12 +738,16 @@ namespace Patchwork
             return new Vector2((world.x - (area.center.x - half)) / (half * 2f), (world.z - (area.center.z - half)) / (half * 2f));
         }
 
+        // The map (square) and the sidebar beside it, centred together on the screen.
+        const float Frame = 22f, Gap = 30f;
+        static float SideWidth { get { return Mathf.Clamp(UIKit.Width * 0.25f, 380f, 480f); } }
+
         Rect MapRect()
         {
-            float W = UIKit.Width;
-            float side = Mathf.Clamp(W * 0.3f, 420f, 560f);
-            float s = Mathf.Min(1080f - 150f, W - side - 150f);
-            return new Rect(60f, (1080f - s) * 0.5f + 6f, s, s);
+            float W = UIKit.Width, side = SideWidth;
+            float s = Mathf.Min(1080f - 130f, W - side - Gap - Frame * 2f - 80f);
+            float all = s + Frame * 2f + Gap + side;
+            return new Rect((W - all) * 0.5f + Frame, (1080f - s) * 0.5f, s, s);
         }
 
         Vector2 ToScreen(Rect m, Vector2 uv)
@@ -700,30 +765,33 @@ namespace Patchwork
         }
 
         // ------------------------------------------------------------------ Things on the map
+        // What's drawn is kept short on purpose: Patch, where to go next, the Pod, the checkpoints
+        // you've reached, the Town Band, and the places MapPlaces says are worth a spot. Smaller
+        // places fade in as you zoom, and nothing shows until you've been near it.
+
+        enum Look { Pod, Checkpoint, Place, Band, Goal }
 
         class Target
         {
             public Vector2 UV;
+            public Look Look;
+            public MapIcon Icon;
             public string Name, Note;
-            public bool Travel;
+            public bool Travel, Got, Minor;
+            public bool Covered;             // another marker is right on top: only its name is shown
+            public float Show = 1f;          // 0..1: how far it has faded in
             public Checkpoint Checkpoint;
         }
 
         readonly List<Target> targets = new List<Target>();
 
-        // The numbered places, in reading order (top row of the map first, left to right).
-        List<MapPin> Numbered(LevelInfo level)
+        // How far the smaller places have faded in at this zoom.
+        float MinorShow { get { return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.75f, 2.15f, zoom)); } }
+
+        float ShowOf(MapPin pin)
         {
-            var list = new List<MapPin>();
-            foreach (var pin in level.MapPins)
-                if (pin.Type == MapPin.Kind.Place || pin.Type == MapPin.Kind.Shop) list.Add(pin);
-            float band = half * 2f / 6f;
-            list.Sort((x, y) =>
-            {
-                int rx = Mathf.FloorToInt((area.center.z + half - x.Position.z) / band), ry = Mathf.FloorToInt((area.center.z + half - y.Position.z) / band);
-                return rx != ry ? rx.CompareTo(ry) : x.Position.x.CompareTo(y.Position.x);
-            });
-            return list;
+            var rank = MapPlaces.Rank(pin);
+            return rank == MapRank.Major ? 1f : rank == MapRank.Minor ? MinorShow : 0f;
         }
 
         // The name of the region nearest a spot (the Area pins).
@@ -756,33 +824,72 @@ namespace Patchwork
         {
             targets.Clear();
             bool travel = CanTravel();
-            if (!level.IsHub && level.Spawn != Vector3.zero)
-                targets.Add(new Target { UV = ToUV(level.Spawn), Name = "The Pod", Note = travel ? "Travel back to the Pod" : null, Travel = travel });
-            foreach (var cp in Checkpoints())
+            foreach (var pin in level.MapPins)
             {
-                bool reached = GameState.IsHintSeen(CheckpointKey(cp));
-                Vector2 uv = ToUV(cp.SpawnPoint);
-                if (!reached && !Explored(uv)) continue;
-                string near = PlaceNear(cp.SpawnPoint);
-                targets.Add(new Target
-                {
-                    UV = uv,
-                    Name = near != null ? near : "Checkpoint",
-                    Note = reached ? (travel ? "Travel to this checkpoint" : "Checkpoint") : "Checkpoint (not reached yet)",
-                    Travel = travel && reached,
-                    Checkpoint = cp
-                });
-            }
-            foreach (var pin in Numbered(level))
-            {
+                if (pin.Type != MapPin.Kind.Place && pin.Type != MapPin.Kind.Shop) continue;
+                float show = ShowOf(pin);
+                if (show <= 0.01f) continue;
                 Vector2 uv = ToUV(pin.Position);
-                targets.Add(new Target { UV = uv, Name = Explored(uv) ? pin.Name : "???", Note = Explored(uv) ? null : "Not explored yet" });
+                var icon = MapPlaces.Icon(pin);
+                if (icon != MapIcon.Treasure && !Explored(uv)) continue;
+                targets.Add(new Target { UV = uv, Look = Look.Place, Icon = icon, Name = pin.Name, Show = show, Minor = MapPlaces.Rank(pin) == MapRank.Minor });
             }
             foreach (var pin in level.MapPins)
             {
                 if (pin.Type != MapPin.Kind.Band) continue;
                 bool got = !string.IsNullOrEmpty(pin.Id) && GameState.IsCollected(pin.Id);
-                targets.Add(new Target { UV = ToUV(pin.Position), Name = got ? pin.Name : "???", Note = got ? "Found!" : "Someone's waiting here" });
+                targets.Add(new Target { UV = ToUV(pin.Position), Look = Look.Band, Got = got, Name = got ? pin.Name : "The Town Band", Note = got ? "Found!" : "Something the band needs is here" });
+            }
+            foreach (var cp in Checkpoints())
+            {
+                if (!GameState.IsHintSeen(CheckpointKey(cp))) continue;
+                string near = PlaceNear(cp.SpawnPoint);
+                targets.Add(new Target
+                {
+                    UV = ToUV(cp.SpawnPoint),
+                    Look = Look.Checkpoint,
+                    Name = near != null ? near : "Checkpoint",
+                    Note = travel ? "Travel to this checkpoint" : "Checkpoint",
+                    Travel = travel,
+                    Checkpoint = cp
+                });
+            }
+            if (!level.IsHub && level.Spawn != Vector3.zero)
+                targets.Add(new Target { UV = ToUV(level.Spawn), Look = Look.Pod, Name = "The Pod", Note = travel ? "Travel back to the Pod" : null, Travel = travel });
+            Vector3 at;
+            string goal;
+            if (QuestGuide.Target(out at, out goal))
+                targets.Add(new Target { UV = ToUV(at), Look = Look.Goal, Name = string.IsNullOrEmpty(goal) ? "Next stop" : goal, Note = "Go here next" });
+
+            // Two markers on one spot are one too many: the later kind in the list stays.
+            float px = MapRect().width * zoom;
+            for (int i = 0; i < targets.Count; i++)
+                for (int j = i + 1; j < targets.Count && !targets[i].Covered; j++)
+                {
+                    var o = targets[j];
+                    if (targets[i].Travel || (o.Look == targets[i].Look && o.Show < targets[i].Show)) continue;
+                    float reach = o.Look == Look.Goal ? 14f : (IconSize(targets[i]) + IconSize(o)) * 0.42f;
+                    if ((o.UV - targets[i].UV).magnitude * px < reach) targets[i].Covered = true;
+                }
+        }
+
+        // Where a thing's picture sits on screen (the goal's pin stands up from its spot).
+        Vector2 IconAt(Rect mr, Target t)
+        {
+            Vector2 p = ToScreen(mr, t.UV);
+            return t.Look == Look.Goal ? p + new Vector2(0f, -30f) : p;
+        }
+
+        float IconSize(Target t)
+        {
+            float near = Mathf.InverseLerp(1f, 3f, zoom);
+            switch (t.Look)
+            {
+                case Look.Pod: return 40f;
+                case Look.Goal: return 46f;
+                case Look.Band: return Mathf.Lerp(28f, 34f, near);
+                case Look.Checkpoint: return Mathf.Lerp(18f, 30f, near);
+                default: return t.Minor ? 24f : Mathf.Lerp(28f, 34f, near);
             }
         }
 
@@ -796,7 +903,8 @@ namespace Patchwork
             float bd = 30f * 30f;
             foreach (var t in targets)
             {
-                float d = (ToScreen(m, t.UV) - c).sqrMagnitude;
+                if (t.Show < 0.5f || t.Covered) continue;
+                float d = (IconAt(m, t) - c).sqrMagnitude;
                 // Travel spots win ties (they're the ones you can do something with).
                 if (t.Travel) d *= 0.6f;
                 if (d < bd) { bd = d; best = t; }
@@ -805,6 +913,24 @@ namespace Patchwork
         }
 
         // ------------------------------------------------------------------ Drawing helpers
+
+        static readonly Color Cream = new Color(0.99f, 0.96f, 0.88f), Ink = new Color(0.3f, 0.18f, 0.12f);
+        static readonly Color Rose = new Color(0.85f, 0.35f, 0.4f), Gold = new Color(0.98f, 0.72f, 0.2f);
+        static readonly Color PatchPink = new Color(1f, 0.5f, 0.65f), PodBlue = new Color(0.36f, 0.54f, 0.84f);
+
+        static Color IconColour(MapIcon icon)
+        {
+            switch (icon)
+            {
+                case MapIcon.Nature: return new Color(0.29f, 0.56f, 0.38f);
+                case MapIcon.Fun: return new Color(0.88f, 0.43f, 0.32f);
+                case MapIcon.Shop: return new Color(0.2f, 0.55f, 0.62f);
+                case MapIcon.Treasure: return new Color(0.8f, 0.2f, 0.24f);
+                default: return new Color(0.5f, 0.36f, 0.55f);
+            }
+        }
+
+        static Color A(Color c, float k) { return new Color(c.r, c.g, c.b, c.a * k); }
 
         static void RunningStitch(Rect r, Color c, float dash = 7f, float gap = 5f, float thick = 2f)
         {
@@ -822,22 +948,6 @@ namespace Patchwork
             }
         }
 
-        // A sewing button: a round disc with a rim and four thread holes.
-        static void Button(Vector2 c, float d, Color col, float k)
-        {
-            UIKit.Circle(c + new Vector2(1.5f, 2.5f), d, new Color(0f, 0f, 0f, 0.28f * k));
-            UIKit.Circle(c, d, new Color(col.r, col.g, col.b, k));
-            UIKit.CircleOutline(c, d * 0.78f, new Color(col.r * 0.7f, col.g * 0.7f, col.b * 0.7f, k), Mathf.Max(1.5f, d * 0.05f));
-            float o = d * 0.12f, hd = d * 0.13f;
-            for (int sx = -1; sx <= 1; sx += 2)
-                for (int sy = -1; sy <= 1; sy += 2)
-                    UIKit.Circle(c + new Vector2(sx * o, sy * o), hd, new Color(0.2f, 0.12f, 0.1f, 0.8f * k));
-        }
-
-        static readonly Color Cream = new Color(0.99f, 0.96f, 0.88f), Ink = new Color(0.3f, 0.18f, 0.12f);
-        static readonly Color PlaceRed = new Color(0.86f, 0.24f, 0.24f), ShopBlue = new Color(0.3f, 0.55f, 0.92f);
-        static readonly Color Rose = new Color(0.85f, 0.35f, 0.4f), Gold = new Color(1f, 0.8f, 0.25f);
-
         // A turn about a point, in the menu's own coordinates.
         static Matrix4x4 Turn(float degrees, Vector2 pivot)
         {
@@ -848,20 +958,57 @@ namespace Patchwork
         // A felt tag with a stitched edge.
         static void Tag(Rect r, Color stitch, float k)
         {
-            UIKit.Fill(new Rect(r.x + 2f, r.y + 3f, r.width, r.height), new Color(0f, 0f, 0f, 0.22f * k), 7f);
-            UIKit.Fill(r, new Color(Cream.r, Cream.g, Cream.b, 0.96f * k), 7f);
-            RunningStitch(new Rect(r.x + 3f, r.y + 3f, r.width - 6f, r.height - 6f), new Color(stitch.r, stitch.g, stitch.b, 0.7f * k), 5f, 3f, 1.4f);
+            UIKit.Fill(new Rect(r.x + 2f, r.y + 4f, r.width, r.height), new Color(0f, 0f, 0f, 0.25f * k), 9f);
+            UIKit.Fill(r, new Color(Cream.r, Cream.g, Cream.b, 0.98f * k), 9f);
+            RunningStitch(new Rect(r.x + 4f, r.y + 4f, r.width - 8f, r.height - 8f), new Color(stitch.r, stitch.g, stitch.b, 0.6f * k), 5f, 3f, 1.4f);
         }
 
-        static void Badge(Vector2 c, float d, Color col, string text, float k)
+        // Writing straight on the map, with a soft edge so it reads over anything without a box
+        // behind it: dark letters with a pale edge, or pale letters with a dark one.
+        static void MapText(Rect r, string text, GUIStyle style, Color ink, Color edge, float k)
         {
-            UIKit.Circle(c + new Vector2(1.5f, 2f), d, new Color(0f, 0f, 0f, 0.3f * k));
+            style.normal.textColor = A(edge, k);
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (dx != 0 || dy != 0) UIKit.Label(new Rect(r.x + dx * 1.7f, r.y + dy * 1.7f, r.width, r.height), text, style);
+            style.normal.textColor = A(ink, k);
+            UIKit.Label(r, text, style);
+        }
+
+        // A round marker: a white rim, a colour, and a white picture.
+        static void Marker(Vector2 c, float d, Color col, Texture2D glyph, Color ink, float k)
+        {
+            UIKit.Circle(c + new Vector2(0f, d * 0.07f), d + 1f, new Color(0.1f, 0.05f, 0.1f, 0.3f * k));
             UIKit.Circle(c, d, new Color(1f, 1f, 1f, k));
-            UIKit.Circle(c, d - 5f, new Color(col.r, col.g, col.b, k));
-            UIKit.Label(new Rect(c.x - d, c.y - d * 0.5f, d * 2f, d), text, UIKit.Style(Mathf.RoundToInt(d * 0.52f), true, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, k)));
+            UIKit.Circle(c, d - Mathf.Max(3f, d * 0.13f), A(col, k));
+            float g = d * 0.6f;
+            UIKit.Icon(new Rect(c.x - g * 0.5f, c.y - g * 0.5f, g, g), glyph, A(ink, k));
+        }
+
+        // The goal: a gold pin with its point on the spot (c is the middle of the round part).
+        void GoalPin(Vector2 c, float d, float k)
+        {
+            UIKit.Icon(new Rect(c.x - d * 0.72f, c.y - d * 0.62f + 3f, d * 1.44f, d * 1.44f), pinTex, new Color(0.1f, 0.05f, 0.1f, 0.3f * k));
+            UIKit.Icon(new Rect(c.x - d * 0.72f, c.y - d * 0.62f, d * 1.44f, d * 1.44f), pinTex, new Color(1f, 1f, 1f, k));
+            float e = d * 0.84f;
+            UIKit.Icon(new Rect(c.x - e * 0.72f, c.y - e * 0.62f, e * 1.44f, e * 1.44f), pinTex, A(Gold, k));
+            UIKit.Icon(new Rect(c.x - d * 0.27f, c.y - d * 0.29f, d * 0.54f, d * 0.54f), starTex, new Color(1f, 1f, 1f, k));
+        }
+
+        void DrawIcon(Vector2 c, float d, Target t, float k)
+        {
+            switch (t.Look)
+            {
+                case Look.Pod: Marker(c, d, PodBlue, podTex, Color.white, k); break;
+                case Look.Checkpoint: Marker(c, d, new Color(1f, 0.95f, 0.82f), flagTex, new Color(0.88f, 0.52f, 0.12f), k); break;
+                case Look.Band: Marker(c, d, t.Got ? Gold : new Color(0.52f, 0.47f, 0.62f), noteTex, Color.white, k); break;
+                case Look.Goal: GoalPin(c, d, k); break;
+                default: Marker(c, d, IconColour(t.Icon), iconTex[(int)t.Icon], Color.white, k); break;
+            }
         }
 
         static bool Inside(Rect r, Vector2 p, float pad) { return p.x > r.x - pad && p.x < r.xMax + pad && p.y > r.y - pad && p.y < r.yMax + pad; }
+        static bool Within(Rect r, Rect b, float pad) { return b.x > r.x + pad && b.xMax < r.xMax - pad && b.y > r.y + pad && b.yMax < r.yMax - pad; }
 
         // ------------------------------------------------------------------ Drawing
 
@@ -874,236 +1021,258 @@ namespace Patchwork
             float k = Mathf.Clamp01(openTime / 0.2f);
             float pop = UIKit.EaseOutBack(Mathf.Clamp01(openTime / 0.35f));
             float drop = (1f - pop) * 50f;
-            UIKit.Fill(new Rect(0f, 0f, W, H), new Color(0.1f, 0.07f, 0.13f, 0.72f * k));
+            UIKit.Fill(new Rect(0f, 0f, W, H), new Color(0.1f, 0.07f, 0.13f, 0.78f * k));
             if (UIArt.PatternKnit != null) UIKit.PatternFill(new Rect(0f, 0f, W, H), UIArt.PatternKnit, new Color(1f, 1f, 1f, 0.03f * k), 60f, Vector2.zero);
 
             Rect mr = MapRect();
             mr.y += drop;
 
             // ----- The map, in a quilted frame -----
-            var frame = new Rect(mr.x - 26f, mr.y - 26f, mr.width + 52f, mr.height + 52f);
-            UIKit.Fill(new Rect(frame.x + 8f, frame.y + 12f, frame.width, frame.height), new Color(0f, 0f, 0f, 0.35f * k), 24f);
-            UIKit.Fill(frame, new Color(0.62f, 0.32f, 0.36f, k), 24f);
-            RunningStitch(new Rect(frame.x + 9f, frame.y + 9f, frame.width - 18f, frame.height - 18f), new Color(1f, 0.93f, 0.82f, 0.8f * k), 10f, 7f, 2.5f);
+            var frame = new Rect(mr.x - Frame, mr.y - Frame, mr.width + Frame * 2f, mr.height + Frame * 2f);
+            UIKit.Fill(new Rect(frame.x + 6f, frame.y + 10f, frame.width, frame.height), new Color(0f, 0f, 0f, 0.35f * k), 22f);
+            UIKit.Fill(frame, new Color(0.62f, 0.32f, 0.36f, k), 22f);
+            RunningStitch(new Rect(frame.x + 8f, frame.y + 8f, frame.width - 16f, frame.height - 16f), new Color(1f, 0.93f, 0.82f, 0.7f * k), 10f, 7f, 2f);
             UIKit.Fill(mr, new Color(0.93f, 0.88f, 0.76f, k));
             float span = 0.5f / zoom;
             var tc = new Rect(view.x - span, view.y - span, span * 2f, span * 2f);
             if (painting != null) GUI.DrawTextureWithTexCoords(mr, painting, tc, true);
             else UIKit.Label(mr, "Stitching the map...", UIKit.Style(30, true, TextAnchor.MiddleCenter, new Color(0.36f, 0.22f, 0.16f, 0.6f * k)));
             if (fogTex != null) GUI.DrawTextureWithTexCoords(mr, fogTex, tc, true);
-            // A faint grid, like a surveyor's plan.
-            float gridStep = 1f / 12f;
-            for (float g = Mathf.Ceil((view.x - span) / gridStep) * gridStep; g < view.x + span; g += gridStep)
-                UIKit.Fill(new Rect(ToScreen(mr, new Vector2(g, 0f)).x, mr.y, 1.2f, mr.height), new Color(0.35f, 0.25f, 0.2f, 0.08f * k));
-            for (float g = Mathf.Ceil((view.y - span) / gridStep) * gridStep; g < view.y + span; g += gridStep)
-                UIKit.Fill(new Rect(mr.x, ToScreen(mr, new Vector2(0f, g)).y, mr.width, 1.2f), new Color(0.35f, 0.25f, 0.2f, 0.08f * k));
 
-            DrawRegions(mr, level, k);
-            DrawMarkers(mr, level, k);
+            var hover = Hovered();     // (this also gathers what's to draw)
+            LayOut(mr, level);
+            foreach (var w in words) DrawWords(mr, w, k);
+            foreach (var t in targets)
+            {
+                Vector2 p = IconAt(mr, t);
+                float d = IconSize(t);
+                if (t.Covered || !Inside(mr, p, -d * 0.5f) || t == hover) continue;
+                DrawIcon(p, d, t, k * t.Show);
+            }
             DrawPatch(mr, k);
-            var hover = DrawCursor(mr, k, kb);
+            DrawEdgeArrows(mr, k);
+            DrawCursor(mr, k, kb, hover);
 
-            // Edge of the map (over anything poking out), and the compass.
-            UIKit.Outline(mr, new Color(0.35f, 0.22f, 0.2f, 0.9f * k), 4f, 2f);
-            var nc = new Vector2(mr.xMax - 44f, mr.y + 46f);
-            UIKit.Circle(nc + new Vector2(2f, 3f), 64f, new Color(0f, 0f, 0f, 0.25f * k));
-            UIKit.Circle(nc, 64f, new Color(Cream.r, Cream.g, Cream.b, 0.95f * k));
-            UIKit.CircleOutline(nc, 54f, new Color(Rose.r, Rose.g, Rose.b, 0.7f * k), 2f);
-            UIKit.IconTransformed(new Rect(nc.x - 13f, nc.y - 26f, 26f, 26f), arrowTex, new Color(0.85f, 0.3f, 0.3f, k), 0f, 1f);
-            UIKit.Label(new Rect(nc.x - 20f, nc.y - 2f, 40f, 26f), "N", UIKit.Style(20, true, TextAnchor.MiddleCenter, new Color(Ink.r, Ink.g, Ink.b, k)));
-            // Zoom pips, bottom left of the map.
-            for (int i = 0; i < 5; i++)
-            {
-                float zl = Mathf.Lerp(MinZoom, MaxZoom, i / 4f);
-                bool on = zoomWant >= zl - 0.01f;
-                UIKit.Circle(new Vector2(mr.x + 26f + i * 22f, mr.yMax - 24f), on ? 14f : 10f, on ? new Color(Rose.r, Rose.g, Rose.b, k) : new Color(Ink.r, Ink.g, Ink.b, 0.35f * k));
-            }
+            // Edge of the map, the compass and the zoom.
+            UIKit.Outline(mr, new Color(0.35f, 0.22f, 0.2f, 0.9f * k), 3f, 2f);
+            var nc = new Vector2(mr.xMax - 38f, mr.y + 38f);
+            UIKit.Circle(nc + new Vector2(0f, 3f), 50f, new Color(0f, 0f, 0f, 0.22f * k));
+            UIKit.Circle(nc, 50f, new Color(Cream.r, Cream.g, Cream.b, 0.96f * k));
+            UIKit.Icon(new Rect(nc.x - 7f, nc.y - 21f, 14f, 14f), tipTex, new Color(0.85f, 0.3f, 0.3f, k));
+            UIKit.Label(new Rect(nc.x - 20f, nc.y - 9f, 40f, 26f), "N", UIKit.Style(19, true, TextAnchor.MiddleCenter, A(Ink, k)));
+            var zr = new Rect(mr.x + 16f, mr.yMax - 44f, 168f, 28f);
+            UIKit.Fill(new Rect(zr.x, zr.y + 3f, zr.width, zr.height), new Color(0f, 0f, 0f, 0.2f * k), 14f);
+            UIKit.Fill(zr, new Color(Cream.r, Cream.g, Cream.b, 0.96f * k), 14f);
+            UIKit.Fill(new Rect(zr.x + 11f, zr.center.y - 1.25f, 11f, 2.5f), A(Ink, k), 1f);
+            UIKit.Fill(new Rect(zr.xMax - 22f, zr.center.y - 1.25f, 11f, 2.5f), A(Ink, k), 1f);
+            UIKit.Fill(new Rect(zr.xMax - 17.75f, zr.center.y - 5.5f, 2.5f, 11f), A(Ink, k), 1f);
+            var track = new Rect(zr.x + 32f, zr.center.y - 2f, zr.width - 64f, 4f);
+            float zt = Mathf.Log(Mathf.Max(MinZoom, zoom) / MinZoom) / Mathf.Log(MaxZoom / MinZoom);
+            UIKit.Fill(track, new Color(Ink.r, Ink.g, Ink.b, 0.2f * k), 2f);
+            UIKit.Fill(new Rect(track.x, track.y, track.width * zt, track.height), A(Rose, k), 2f);
+            UIKit.Circle(new Vector2(track.x + track.width * zt, zr.center.y), 14f, A(Rose, k));
 
-            DrawSidebar(new Rect(frame.xMax + 34f, frame.y, W - frame.xMax - 34f - 50f, frame.height), level, k, kb, hover);
+            DrawSidebar(new Rect(frame.xMax + Gap, frame.y, SideWidth, frame.height), level, k, kb);
         }
 
-        // Region names on felt tags (only for regions you've found).
-        void DrawRegions(Rect mr, LevelInfo level, float k)
+        // ----- Names -----
+        // Every name is given a spot that doesn't touch a marker or another name: regions first,
+        // then places, the big ones before the small. A name with no room is left out (it still
+        // shows when you point at the place).
+
+        class Words
         {
-            var style = UIKit.Style(Mathf.RoundToInt(Mathf.Lerp(16f, 22f, Mathf.InverseLerp(1f, 3f, zoom))), true, TextAnchor.MiddleCenter, new Color(Ink.r, Ink.g, Ink.b, k));
-            var stitch = new Color(0.45f, 0.62f, 0.4f);
-            var placed = new List<Rect>();
-            foreach (var pin in level.MapPins)
-            {
-                if (pin.Type != MapPin.Kind.Area) continue;
-                Vector2 uv = ToUV(pin.Position);
-                if (!Explored(uv)) continue;
-                Vector2 p = ToScreen(mr, uv);
-                if (!Inside(mr, p, 60f)) continue;
-                string text = pin.Name.ToUpperInvariant();
-                float w = UIKit.TextWidth(text, style) + 28f, h = style.fontSize + 16f;
-                bool tall = pin.Name.Contains("Ravine") || pin.Name.Contains("Canal");
-                if (tall)
-                {
-                    var box = new Rect(p.x - h * 0.5f, p.y - w * 0.5f, h, w);
-                    Matrix4x4 saved = GUI.matrix;
-                    GUI.matrix = saved * Turn(-90f, box.center);
-                    var lr = new Rect(box.center.x - w * 0.5f, box.center.y - h * 0.5f, w, h);
-                    Tag(lr, stitch, k * 0.92f);
-                    UIKit.Label(lr, text, style);
-                    GUI.matrix = saved;
-                    placed.Add(box);
-                    continue;
-                }
-                var r = new Rect(p.x - w * 0.5f, p.y - h * 0.5f, w, h);
-                foreach (var other in placed) if (r.Overlaps(other)) r.y = other.yMax + 4f;
-                placed.Add(r);
-                Tag(r, stitch, k * 0.92f);
-                UIKit.Label(r, text, style);
-            }
+            public string Text;
+            public Rect Box;
+            public int Size;
+            public bool Upright, Region;
+            public float Show;
         }
 
-        // The Pod, checkpoints, numbered places and the Town Band.
-        void DrawMarkers(Rect mr, LevelInfo level, float k)
+        readonly List<Words> words = new List<Words>();
+        readonly List<Rect> taken = new List<Rect>();
+
+        bool Free(Rect r)
         {
-            // Checkpoint flags.
-            foreach (var cp in Checkpoints())
+            foreach (var o in taken) if (r.Overlaps(o)) return false;
+            return true;
+        }
+
+        static readonly Vector2[] RegionTries =
+        {
+            new Vector2(0f, 0f), new Vector2(0f, -1f), new Vector2(0f, 1f), new Vector2(0f, -1.8f), new Vector2(0f, 1.8f),
+            new Vector2(-0.35f, -1.2f), new Vector2(0.35f, -1.2f), new Vector2(-0.35f, 1.2f), new Vector2(0.35f, 1.2f),
+            new Vector2(-0.6f, 0f), new Vector2(0.6f, 0f), new Vector2(0f, -2.8f), new Vector2(0f, 2.8f),
+        };
+
+        void LayOut(Rect mr, LevelInfo level)
+        {
+            words.Clear();
+            taken.Clear();
+            foreach (var t in targets)
             {
-                Vector2 uv = ToUV(cp.SpawnPoint);
-                bool reached = GameState.IsHintSeen(CheckpointKey(cp));
-                if (!reached && !Explored(uv)) continue;
-                Vector2 p = ToScreen(mr, uv);
-                if (!Inside(mr, p, -8f)) continue;
-                UIKit.Circle(p + new Vector2(1.5f, 2f), 34f, new Color(0f, 0f, 0f, 0.25f * k));
-                UIKit.Circle(p, 34f, new Color(1f, 1f, 1f, k));
-                UIKit.Circle(p, 28f, reached ? new Color(0.98f, 0.92f, 0.78f, k) : new Color(0.8f, 0.78f, 0.82f, k));
-                UIKit.Icon(new Rect(p.x - 12f, p.y - 13f, 24f, 24f), flagTex, reached ? new Color(Gold.r * 0.95f, Gold.g * 0.7f, 0.15f, k) : new Color(0.5f, 0.48f, 0.55f, k));
+                Vector2 p = IconAt(mr, t);
+                float d = IconSize(t) + 4f;
+                taken.Add(new Rect(p.x - d * 0.5f, p.y - d * 0.5f, d, d));
             }
-            // The Pod.
-            if (!level.IsHub && level.Spawn != Vector3.zero)
+            if (game.Player != null)
             {
-                Vector2 p = ToScreen(mr, ToUV(level.Spawn));
-                if (Inside(mr, p, -8f))
+                Vector2 me = ToScreen(mr, ToUV(game.Player.transform.position));
+                taken.Add(new Rect(me.x - 26f, me.y - 26f, 52f, 52f));
+            }
+            for (int pass = 0; pass < 2; pass++)
+            {
+                var rank = pass == 0 ? MapRank.Major : MapRank.Minor;
+                float show = pass == 0 ? 1f : MinorShow;
+                if (show <= 0.01f) continue;
+                foreach (var pin in level.MapPins)
                 {
-                    UIKit.Circle(p + new Vector2(1.5f, 2.5f), 44f, new Color(0f, 0f, 0f, 0.3f * k));
-                    UIKit.Circle(p, 44f, new Color(1f, 1f, 1f, k));
-                    UIKit.Circle(p, 37f, new Color(0.45f, 0.62f, 0.9f, k));
-                    UIKit.Icon(new Rect(p.x - 14f, p.y - 15f, 28f, 28f), podTex, new Color(1f, 1f, 1f, k));
+                    if (pin.Type != MapPin.Kind.Area || MapPlaces.Rank(pin) != rank) continue;
+                    Vector2 uv = ToUV(pin.Position);
+                    if (!Explored(uv)) continue;
+                    Vector2 p = ToScreen(mr, uv);
+                    int size = Mathf.RoundToInt(Mathf.Lerp(17f, 23f, Mathf.InverseLerp(1f, 3f, zoom)) * (pass == 0 ? 1f : 0.82f));
+                    string text = pin.Name.ToUpperInvariant();
+                    float w = UIKit.TextWidth(text, UIKit.Style(size, true, TextAnchor.MiddleCenter, Ink)) + 10f, h = size * 1.3f;
+                    bool upright = pin.Name.Contains("Ravine") || pin.Name.Contains("Canal");
+                    foreach (var off in RegionTries)
+                    {
+                        Rect r = upright ? new Rect(p.x - h * 0.5f, p.y - w * 0.5f + off.y * h * 2f, h, w)
+                                         : new Rect(p.x - w * 0.5f + off.x * w, p.y - h * 0.5f + off.y * h, w, h);
+                        // (Pushed back in from the edge when the whole map is showing.)
+                        if (Inside(mr, p, 0f))
+                        {
+                            r.x = Mathf.Clamp(r.x, mr.x + 8f, mr.xMax - 8f - r.width);
+                            r.y = Mathf.Clamp(r.y, mr.y + 8f, mr.yMax - 8f - r.height);
+                        }
+                        if (!Free(r)) continue;
+                        taken.Add(r);
+                        words.Add(new Words { Text = text, Box = r, Size = size, Upright = upright, Region = true, Show = show });
+                        break;
+                    }
                 }
-            }
-            // Numbered places (a hidden "?" until you've been near).
-            var list = Numbered(level);
-            float d = Mathf.Lerp(26f, 32f, Mathf.InverseLerp(1f, 3f, zoom));
-            for (int i = 0; i < list.Count; i++)
-            {
-                Vector2 uv = ToUV(list[i].Position);
-                Vector2 p = ToScreen(mr, uv);
-                if (!Inside(mr, p, -6f)) continue;
-                bool known = Explored(uv);
-                Badge(p, d, !known ? new Color(0.62f, 0.58f, 0.66f) : list[i].Type == MapPin.Kind.Shop ? ShopBlue : PlaceRed, known ? (i + 1).ToString() : "?", k);
-                // Zoomed in far enough, the names are written beside the badges.
-                if (known && zoom > 2.4f)
+                foreach (var t in targets)
                 {
-                    var st = UIKit.Style(15, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
-                    float tw = UIKit.TextWidth(list[i].Name, st) + 16f;
-                    var r = new Rect(p.x + d * 0.5f + 4f, p.y - 12f, tw, 24f);
-                    UIKit.Fill(r, new Color(Cream.r, Cream.g, Cream.b, 0.9f * k), 6f);
-                    UIKit.Label(new Rect(r.x + 8f, r.y, r.width - 8f, r.height), list[i].Name, st);
+                    if (t.Look != Look.Place || t.Minor != (pass == 1)) continue;
+                    int size = pass == 0 ? Mathf.RoundToInt(Mathf.Lerp(14f, 17f, Mathf.InverseLerp(1f, 3f, zoom))) : 14;
+                    float w = UIKit.TextWidth(t.Name, UIKit.Style(size, true, TextAnchor.MiddleCenter, Ink)) + 6f, h = size * 1.25f;
+                    Vector2 p = IconAt(mr, t);
+                    float d = IconSize(t) * 0.5f + 3f;
+                    for (int side = 0; side < 4; side++)
+                    {
+                        Rect r = side == 0 ? new Rect(p.x - w * 0.5f, p.y + d, w, h)
+                               : side == 1 ? new Rect(p.x + d, p.y - h * 0.5f, w, h)
+                               : side == 2 ? new Rect(p.x - d - w, p.y - h * 0.5f, w, h)
+                               : new Rect(p.x - w * 0.5f, p.y - d - h, w, h);
+                        if (!Free(r) || (Inside(mr, p, 0f) && !Within(mr, r, 4f))) continue;
+                        taken.Add(r);
+                        words.Add(new Words { Text = t.Name, Box = r, Size = size, Show = t.Show });
+                        break;
+                    }
                 }
-            }
-            // The Town Band: gold buttons once found, grey until then.
-            foreach (var pin in level.MapPins)
-            {
-                if (pin.Type != MapPin.Kind.Band) continue;
-                Vector2 p = ToScreen(mr, ToUV(pin.Position));
-                if (!Inside(mr, p, -8f)) continue;
-                bool got = !string.IsNullOrEmpty(pin.Id) && GameState.IsCollected(pin.Id);
-                Button(p, 34f, got ? Gold : new Color(0.62f, 0.58f, 0.7f), k);
-                UIKit.IconTransformed(new Rect(p.x - 11f, p.y - 11f, 22f, 22f), starTex, new Color(1f, 1f, 1f, 0.9f * k), 0f, 1f);
             }
         }
 
-        // Patch: a ball of pink yarn with an arrow showing which way he's facing. When he's off
-        // the edge of the view, a little arrow at the edge points the way.
+        void DrawWords(Rect mr, Words w, float k)
+        {
+            // (Nothing half off the edge, or under the compass and the zoom.)
+            if (!Within(mr, w.Box, 2f) || w.Box.Overlaps(new Rect(mr.xMax - 68f, mr.y, 68f, 68f)) || w.Box.Overlaps(new Rect(mr.x, mr.yMax - 50f, 190f, 50f))) return;
+            var style = UIKit.Style(w.Size, true, TextAnchor.MiddleCenter, Ink);
+            Color ink = w.Region ? new Color(1f, 0.97f, 0.9f) : new Color(0.2f, 0.12f, 0.1f);
+            Color edge = w.Region ? new Color(0.3f, 0.18f, 0.2f, 0.62f) : new Color(1f, 0.98f, 0.92f, 0.75f);
+            if (!w.Upright) { MapText(w.Box, w.Text, style, ink, edge, k * w.Show); return; }
+            Matrix4x4 saved = GUI.matrix;
+            GUI.matrix = saved * Turn(-90f, w.Box.center);
+            MapText(new Rect(w.Box.center.x - w.Box.height * 0.5f, w.Box.center.y - w.Box.width * 0.5f, w.Box.height, w.Box.width), w.Text, style, ink, edge, k * w.Show);
+            GUI.matrix = saved;
+        }
+
+        // Patch: a pink button with a little tip showing which way he's facing.
         void DrawPatch(Rect mr, float k)
         {
             if (game.Player == null) return;
             Vector2 p = ToScreen(mr, ToUV(game.Player.transform.position));
-            float yaw = game.Player.transform.eulerAngles.y;
-            if (!Inside(mr, p, -10f))
+            if (!Inside(mr, p, -14f)) return;
+            float pulse = Mathf.Repeat(Time.unscaledTime * 0.6f, 1f);
+            UIKit.Circle(p, 30f + pulse * 46f, A(PatchPink, 0.35f * (1f - pulse) * k));
+            Matrix4x4 saved = GUI.matrix;
+            GUI.matrix = saved * Turn(game.Player.transform.eulerAngles.y, p);
+            UIKit.Icon(new Rect(p.x - 13f, p.y - 34f, 26f, 26f), tipTex, new Color(1f, 1f, 1f, k));
+            UIKit.Icon(new Rect(p.x - 9f, p.y - 29f, 18f, 18f), tipTex, A(PatchPink, k));
+            GUI.matrix = saved;
+            UIKit.Circle(p + new Vector2(0f, 2f), 33f, new Color(0.1f, 0.05f, 0.1f, 0.3f * k));
+            UIKit.Circle(p, 32f, new Color(1f, 1f, 1f, k));
+            UIKit.Circle(p, 26f, A(PatchPink, k));
+            UIKit.Heart(p + new Vector2(0f, 1f), 14f, new Color(1f, 1f, 1f, k));
+        }
+
+        // When Patch or the goal is off the edge of the view, an arrow at the edge points the way.
+        void DrawEdgeArrows(Rect mr, float k)
+        {
+            if (game.Player != null) EdgeArrow(mr, ToScreen(mr, ToUV(game.Player.transform.position)), PatchPink, k);
+            foreach (var t in targets) if (t.Look == Look.Goal) EdgeArrow(mr, ToScreen(mr, t.UV), Gold, k);
+        }
+
+        void EdgeArrow(Rect mr, Vector2 p, Color col, float k)
+        {
+            if (Inside(mr, p, -14f)) return;
+            Vector2 c = mr.center, dir = (p - c).normalized;
+            float tx = dir.x != 0f ? (mr.width * 0.5f - 26f) / Mathf.Abs(dir.x) : float.MaxValue;
+            float ty = dir.y != 0f ? (mr.height * 0.5f - 26f) / Mathf.Abs(dir.y) : float.MaxValue;
+            Vector2 e = c + dir * Mathf.Min(tx, ty);
+            UIKit.Circle(e + new Vector2(0f, 2f), 35f, new Color(0.1f, 0.05f, 0.1f, 0.3f * k));
+            UIKit.Circle(e, 34f, new Color(1f, 1f, 1f, k));
+            UIKit.Circle(e, 29f, A(col, k));
+            UIKit.IconTransformed(new Rect(e.x - 9f, e.y - 9f, 18f, 18f), tipTex, new Color(1f, 1f, 1f, k), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, 1f);
+        }
+
+        // The cursor: a ring; over something it snaps on, and a tag says what it is.
+        void DrawCursor(Rect mr, float k, bool kb, Target hover)
+        {
+            Vector2 c = ToScreen(mr, cursor);
+            if (hover == null)
             {
-                Vector2 c = mr.center, dir = (p - c).normalized;
-                float tx = dir.x != 0f ? (mr.width * 0.5f - 22f) / Mathf.Abs(dir.x) : float.MaxValue;
-                float ty = dir.y != 0f ? (mr.height * 0.5f - 22f) / Mathf.Abs(dir.y) : float.MaxValue;
-                Vector2 e = c + dir * Mathf.Min(tx, ty);
-                UIKit.Circle(e, 36f, new Color(1f, 0.55f, 0.68f, k));
-                UIKit.IconTransformed(new Rect(e.x - 14f, e.y - 14f, 28f, 28f), arrowTex, new Color(1f, 1f, 1f, k), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, 1f);
+                UIKit.CircleOutline(c, 34f, new Color(0.2f, 0.1f, 0.15f, 0.35f * k), 5f);
+                UIKit.CircleOutline(c, 32f, new Color(1f, 1f, 1f, k), 3f);
+                UIKit.Circle(c, 6f, new Color(1f, 1f, 1f, k));
                 return;
             }
-            float pulse = 1f + Mathf.Sin(Time.unscaledTime * 5f) * 0.1f;
-            UIKit.Circle(p, 70f * pulse, new Color(1f, 0.55f, 0.68f, 0.22f * k));
-            UIKit.CircleOutline(p, 70f * pulse, new Color(1f, 1f, 1f, 0.55f * k), 2f);
-            UIKit.IconTransformed(new Rect(p.x - 28f, p.y - 28f, 56f, 56f), arrowTex, new Color(0.15f, 0.1f, 0.2f, k), yaw, 1.25f);
-            UIKit.Circle(p, 30f, new Color(1f, 1f, 1f, k));
-            UIKit.Circle(p, 25f, new Color(1f, 0.55f, 0.68f, k));
-            for (int i = 0; i < 3; i++)
-            {
-                Matrix4x4 saved = GUI.matrix;
-                GUI.matrix = saved * Turn(i * 60f + 20f, p);
-                UIKit.Fill(new Rect(p.x - 11f, p.y - 1.25f + (i - 1) * 5f, 22f, 2.5f), new Color(0.85f, 0.35f, 0.5f, k), 1.2f);
-                GUI.matrix = saved;
-            }
-        }
-
-        // The cursor: a stitched ring; over something it snaps on and says what it is.
-        Target DrawCursor(Rect mr, float k, bool kb)
-        {
-            var hover = Hovered();
-            Vector2 c = ToScreen(mr, cursor);
-            if (hover != null) c = Vector2.Lerp(c, ToScreen(mr, hover.UV), 0.85f);
-            float ring = hover != null ? 52f : 40f;
-            float spin = Time.unscaledTime * 40f;
-            for (int i = 0; i < 4; i++)
-            {
-                Matrix4x4 saved = GUI.matrix;
-                GUI.matrix = saved * Turn(spin + i * 90f, c);
-                UIKit.Fill(new Rect(c.x + ring * 0.5f - 10f, c.y - 2f, 12f, 4f), new Color(1f, 1f, 1f, k), 2f);
-                UIKit.Fill(new Rect(c.x + ring * 0.5f - 10f, c.y - 1f, 12f, 2f), new Color(Rose.r, Rose.g, Rose.b, k), 1f);
-                GUI.matrix = saved;
-            }
-            UIKit.CircleOutline(c, ring, new Color(1f, 1f, 1f, 0.85f * k), 2.5f);
-            if (hover == null) return null;
-            // The tooltip.
-            var nameStyle = UIKit.Style(22, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
+            c = IconAt(mr, hover);
+            float d = IconSize(hover) * 1.2f;
+            if (hover.Look != Look.Goal) UIKit.CircleOutline(c, d + 12f, A(Rose, k), 3f);
+            DrawIcon(c, d, hover, k);
+            var nameStyle = UIKit.Style(21, true, TextAnchor.MiddleLeft, A(Ink, k));
             var noteStyle = UIKit.Style(16, true, TextAnchor.MiddleLeft, new Color(0.55f, 0.3f, 0.32f, k));
-            float w = Mathf.Max(UIKit.TextWidth(hover.Name, nameStyle), hover.Note != null ? UIKit.TextWidth(hover.Note, noteStyle) + (hover.Travel ? 50f : 0f) : 0f) + 32f;
-            float h = hover.Note != null ? 70f : 44f;
-            var r = new Rect(c.x + 34f, c.y - h - 10f, w, h);
-            if (r.xMax > mr.xMax - 6f) r.x = c.x - 34f - w;
-            if (r.y < mr.y + 6f) r.y = c.y + 30f;
+            float prompt = hover.Travel ? UIKit.PromptWidth(PromptAction.Confirm, 26f, kb) + 8f : 0f;
+            float w = Mathf.Max(UIKit.TextWidth(hover.Name, nameStyle), hover.Note != null ? UIKit.TextWidth(hover.Note, noteStyle) + prompt : 0f) + 36f;
+            float h = hover.Note != null ? 74f : 46f;
+            var r = new Rect(c.x + d * 0.5f + 14f, c.y - h * 0.5f, w, h);
+            if (r.xMax > mr.xMax - 8f) r.x = c.x - d * 0.5f - 14f - w;
+            r.y = Mathf.Clamp(r.y, mr.y + 8f, mr.yMax - 8f - h);
             Tag(r, Rose, k);
-            UIKit.Label(new Rect(r.x + 16f, r.y + 6f, w - 20f, 32f), hover.Name, nameStyle);
-            if (hover.Note != null)
-            {
-                float x = r.x + 16f;
-                if (hover.Travel) x += UIKit.Prompt(x, r.y + 38f, 26f, PromptAction.Confirm, kb, k) + 8f;
-                UIKit.Label(new Rect(x, r.y + 36f, r.xMax - x - 6f, 30f), hover.Note, noteStyle);
-            }
-            return hover;
+            UIKit.Label(new Rect(r.x + 18f, r.y + 8f, w - 20f, 30f), hover.Name, nameStyle);
+            if (hover.Note == null) return;
+            if (hover.Travel) UIKit.Prompt(r.x + 18f, r.y + 39f, 26f, PromptAction.Confirm, kb, k);
+            UIKit.Label(new Rect(r.x + 18f + prompt, r.y + 38f, w - prompt - 20f, 28f), hover.Note, noteStyle);
         }
 
-        // The sidebar: the level's name, where you are, what's left, the key, and the controls.
-        void DrawSidebar(Rect sb, LevelInfo level, float k, bool kb, Target hover)
+        static GUIStyle Head(float k) { return UIKit.Style(15, true, TextAnchor.MiddleLeft, A(Rose, k)); }
+
+        // The sidebar: the level's name, where you are, what to do next, what's left, and the key.
+        void DrawSidebar(Rect sb, LevelInfo level, float k, bool kb)
         {
-            UIKit.Panel(sb, new Color(0.99f, 0.95f, 0.88f, 0.97f * k), new Color(Rose.r, Rose.g, Rose.b, 0.8f * k), 22f);
-            float px = sb.x + 30f, pw = sb.width - 60f, y = sb.y + 26f;
-            var head = UIKit.Style(22, true, TextAnchor.MiddleLeft, new Color(0.85f, 0.3f, 0.3f, k));
-            var body = UIKit.Style(19, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
-            var small = UIKit.Style(16, false, TextAnchor.UpperLeft, new Color(Ink.r, Ink.g, Ink.b, 0.85f * k), true);
+            UIKit.Panel(sb, new Color(0.99f, 0.95f, 0.88f, 0.98f * k), new Color(Rose.r, Rose.g, Rose.b, 0.55f * k), 22f);
+            float px = sb.x + 34f, pw = sb.width - 68f, y = sb.y + 34f;
+            var rule = new Color(Rose.r, Rose.g, Rose.b, 0.25f * k);
 
             // The title, on a ribbon.
-            var titleStyle = UIKit.Style(Mathf.RoundToInt(Mathf.Clamp(pw / Mathf.Max(8, level.MapTitle.Length) * 1.7f, 26f, 40f)), true, TextAnchor.MiddleCenter, new Color(1f, 0.97f, 0.9f, k));
-            var ribbon = new Rect(sb.x - 14f, y, sb.width + 28f, 62f);
-            UIKit.Fill(new Rect(ribbon.x + 3f, ribbon.y + 5f, ribbon.width, ribbon.height), new Color(0f, 0f, 0f, 0.25f * k), 8f);
-            UIKit.Fill(ribbon, new Color(0.86f, 0.26f, 0.3f, k), 8f);
-            RunningStitch(new Rect(ribbon.x + 8f, ribbon.y + 7f, ribbon.width - 16f, ribbon.height - 14f), new Color(1f, 0.95f, 0.85f, 0.9f * k));
-            UIKit.Label(ribbon, level.MapTitle, titleStyle, true);
-            y += 80f;
+            var titleStyle = UIKit.Style(Mathf.RoundToInt(Mathf.Clamp(pw / Mathf.Max(8, level.MapTitle.Length) * 1.55f, 24f, 38f)), true, TextAnchor.MiddleCenter, new Color(1f, 0.97f, 0.9f, k));
+            var ribbon = new Rect(sb.x - 12f, y, sb.width + 24f, 64f);
+            UIKit.Fill(new Rect(ribbon.x + 2f, ribbon.y + 5f, ribbon.width, ribbon.height), new Color(0f, 0f, 0f, 0.22f * k), 8f);
+            UIKit.Fill(ribbon, new Color(0.82f, 0.27f, 0.32f, k), 8f);
+            RunningStitch(new Rect(ribbon.x + 8f, ribbon.y + 7f, ribbon.width - 16f, ribbon.height - 14f), new Color(1f, 0.95f, 0.85f, 0.7f * k));
+            UIKit.Label(ribbon, level.MapTitle, titleStyle);
+            y += 90f;
 
             // You are here.
             if (game.Player != null)
@@ -1112,135 +1281,108 @@ namespace Patchwork
                 string where = RegionNear(game.Player.transform.position, out dist);
                 if (where != null)
                 {
-                    UIKit.Label(new Rect(px, y, pw, 24f), "YOU ARE IN", UIKit.Style(15, true, TextAnchor.MiddleLeft, new Color(0.55f, 0.3f, 0.32f, k)));
-                    UIKit.Label(new Rect(px, y + 22f, pw, 36f), where, UIKit.Style(28, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k)));
-                    y += 66f;
+                    UIKit.Label(new Rect(px, y, pw, 22f), "YOU ARE IN", Head(k));
+                    UIKit.Label(new Rect(px, y + 22f, pw, 38f), where, UIKit.Style(28, true, TextAnchor.MiddleLeft, A(Ink, k)));
+                    y += 76f;
                 }
             }
-            if (!string.IsNullOrEmpty(level.MapNote))
+
+            // What to do next.
+            string next = GameSettings.QuestObjective && QuestGuide.Current != null ? QuestGuide.Current.Objective() : null;
+            if (!string.IsNullOrEmpty(next))
             {
-                float nh = small.CalcHeight(new GUIContent(level.MapNote), pw);
-                UIKit.Label(new Rect(px, y, pw, nh), level.MapNote, small);
-                y += nh + 14f;
+                var ns = UIKit.Style(18, true, TextAnchor.UpperLeft, A(Ink, k), true);
+                float nh = Mathf.Min(120f, ns.CalcHeight(new GUIContent(next), pw - 74f));
+                var card = new Rect(px - 8f, y, pw + 16f, Mathf.Max(76f, nh + 46f));
+                UIKit.Fill(card, new Color(1f, 0.86f, 0.5f, 0.45f * k), 12f);
+                GoalPin(new Vector2(card.x + 32f, card.y + 34f), 36f, k);
+                UIKit.Label(new Rect(card.x + 64f, card.y + 10f, card.width - 74f, 22f), "NEXT", UIKit.Style(15, true, TextAnchor.MiddleLeft, new Color(0.62f, 0.38f, 0.08f, k)));
+                UIKit.Label(new Rect(card.x + 64f, card.y + 34f, card.width - 78f, nh), next, ns);
+                y = card.yMax + 22f;
             }
-            UIKit.Fill(new Rect(px, y, pw, 2f), new Color(Rose.r, Rose.g, Rose.b, 0.4f * k));
-            y += 14f;
+            UIKit.Fill(new Rect(px, y, pw, 2f), rule, 1f);
+            y += 18f;
 
             // What's left to find, with little progress bars.
-            UIKit.Label(new Rect(px, y, pw, 30f), "Found so far", head);
-            y += 34f;
+            UIKit.Label(new Rect(px, y, pw, 22f), "FOUND SO FAR", Head(k));
+            y += 32f;
+            const float row = 42f;
             if (level.HeartstringIds.Count > 0)
             {
-                Progress(px, y, pw, level.HeartstringCount(), level.HeartstringIds.Count, "Heartstrings", new Color(1f, 0.6f, 0.35f), k, 0);
-                y += 40f;
+                Progress(px, y, pw, level.HeartstringCount(), level.HeartstringIds.Count, "Heartstrings", new Color(0.95f, 0.45f, 0.42f), k, 0);
+                y += row;
             }
             if (level.CollectibleIds.Count > 0)
             {
                 Progress(px, y, pw, level.CollectedCount(), level.CollectibleIds.Count, "Golden Buttons", Gold, k, 1);
-                y += 40f;
+                y += row;
             }
             if (level.SecretIds.Count > 0)
             {
-                Progress(px, y, pw, level.SecretCount(), level.SecretIds.Count, CollectibleTheme.Current.SecretPlural, new Color(0.55f, 0.75f, 1f), k, 2);
-                y += 40f;
+                Progress(px, y, pw, level.SecretCount(), level.SecretIds.Count, CollectibleTheme.Current.SecretPlural, new Color(0.45f, 0.67f, 0.95f), k, 2);
+                y += row;
             }
             int bands = 0, bandGot = 0;
             foreach (var pin in level.MapPins)
                 if (pin.Type == MapPin.Kind.Band) { bands++; if (GameState.IsCollected(pin.Id)) bandGot++; }
             if (bands > 0)
             {
-                Progress(px, y, pw, bandGot, bands, "Town Band", new Color(0.75f, 0.6f, 0.95f), k, 3);
-                y += 40f;
+                Progress(px, y, pw, bandGot, bands, "Town Band", new Color(0.62f, 0.5f, 0.82f), k, 3);
+                y += row;
             }
-            float share = ExploredShare();
-            Progress(px, y, pw, Mathf.RoundToInt(share * 100f), 100, "Explored", new Color(0.45f, 0.7f, 0.55f), k, 4);
-            y += 48f;
-            UIKit.Fill(new Rect(px, y, pw, 2f), new Color(Rose.r, Rose.g, Rose.b, 0.4f * k));
-            y += 14f;
-
-            // The places, numbered as on the map (two columns).
-            var places = Numbered(level);
-            float controlsTop = sb.yMax - 150f;
-            if (places.Count > 0 && y < controlsTop - 60f)
-            {
-                UIKit.Label(new Rect(px, y, pw, 30f), "Places", head);
-                y += 34f;
-                int perCol = (places.Count + 1) / 2;
-                float colW = (pw - 12f) * 0.5f;
-                float rowH = Mathf.Clamp((controlsTop - y - 10f) / Mathf.Max(1, perCol), 18f, 30f);
-                var row = UIKit.Style(Mathf.RoundToInt(Mathf.Clamp(rowH * 0.58f, 12f, 17f)), true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
-                var rowDim = UIKit.Style(row.fontSize, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, 0.45f * k));
-                for (int i = 0; i < places.Count; i++)
-                {
-                    int col = i / perCol, r = i % perCol;
-                    var strip = new Rect(px + col * (colW + 12f), y + r * rowH, colW, rowH - 3f);
-                    bool known = Explored(ToUV(places[i].Position));
-                    bool lit = hover != null && hover.Name == places[i].Name;
-                    UIKit.Fill(strip, lit ? new Color(1f, 0.88f, 0.86f, k) : new Color(1f, 0.99f, 0.95f, k), 6f);
-                    float bd = Mathf.Min(22f, rowH - 4f);
-                    Badge(new Vector2(strip.x + bd * 0.5f + 3f, strip.center.y), bd, !known ? new Color(0.62f, 0.58f, 0.66f) : places[i].Type == MapPin.Kind.Shop ? ShopBlue : PlaceRed, known ? (i + 1).ToString() : "?", k);
-                    UIKit.Label(new Rect(strip.x + bd + 10f, strip.y, strip.width - bd - 12f, strip.height), known ? places[i].Name : "???", known ? row : rowDim);
-                }
-            }
+            Progress(px, y, pw, Mathf.RoundToInt(ExploredShare() * 100f), 100, "Explored", new Color(0.4f, 0.66f, 0.5f), k, 4);
 
             // The key and the controls, at the bottom.
-            float cy = sb.yMax - 140f;
-            UIKit.Fill(new Rect(px, cy - 10f, pw, 2f), new Color(Rose.r, Rose.g, Rose.b, 0.4f * k));
-            var keyStyle = UIKit.Style(15, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
-            float kx = px;
-            UIKit.Circle(new Vector2(kx + 10f, cy + 12f), 22f, new Color(0.45f, 0.62f, 0.9f, k));
-            UIKit.Icon(new Rect(kx + 2f, cy + 4f, 16f, 16f), podTex, new Color(1f, 1f, 1f, k));
-            UIKit.Label(new Rect(kx + 26f, cy, 60f, 24f), "Pod", keyStyle);
-            kx += 82f;
-            UIKit.Circle(new Vector2(kx + 10f, cy + 12f), 22f, new Color(0.98f, 0.92f, 0.78f, k));
-            UIKit.Icon(new Rect(kx + 2f, cy + 3f, 17f, 17f), flagTex, new Color(Gold.r * 0.95f, Gold.g * 0.7f, 0.15f, k));
-            UIKit.Label(new Rect(kx + 26f, cy, 110f, 24f), "Checkpoint", keyStyle);
-            kx += 136f;
-            UIKit.Circle(new Vector2(kx + 10f, cy + 12f), 22f, PlaceRed * new Color(1f, 1f, 1f, k));
-            UIKit.Label(new Rect(kx + 26f, cy, 60f, 24f), "Place", keyStyle);
-            kx += 84f;
-            if (kx + 80f < px + pw)
+            float cy = sb.yMax - 116f;
+            float h = 28f, half2 = pw * 0.5f;
+            UIKit.PromptLabel(px, cy, h, PromptAction.Rotate, "Zoom", kb, Ink, k);
+            UIKit.PromptLabel(px + half2, cy, h, PromptAction.Sticker, "Find Patch", kb, Ink, k);
+            UIKit.PromptLabel(px, cy + 40f, h, PromptAction.Confirm, "Travel", kb, Ink, k);
+            UIKit.PromptLabel(px + half2, cy + 40f, h, PromptAction.Map, "Close", kb, Ink, k);
+            UIKit.Fill(new Rect(px, cy - 20f, pw, 2f), rule, 1f);
+            var keyStyle = UIKit.Style(16, true, TextAnchor.MiddleLeft, A(Ink, k));
+            float ky = cy - 172f;
+            UIKit.Fill(new Rect(px, ky - 16f, pw, 2f), rule, 1f);
+            UIKit.Label(new Rect(px, ky, pw, 22f), "KEY", Head(k));
+            ky += 32f;
+            for (int i = 0; i < Key.Length; i++)
             {
-                UIKit.Circle(new Vector2(kx + 10f, cy + 12f), 22f, ShopBlue * new Color(1f, 1f, 1f, k));
-                UIKit.Label(new Rect(kx + 26f, cy, 80f, 24f), "Special", keyStyle);
+                var c = new Vector2(px + 13f + (i % 2) * half2, ky + 13f + (i / 2) * 36f);
+                DrawIcon(c, 26f, Key[i], k);
+                UIKit.Label(new Rect(c.x + 22f, c.y - 13f, half2 - 38f, 26f), Key[i].Name, keyStyle);
             }
-            cy += 36f;
-            float h = 30f;
-            float x0 = px;
-            x0 += UIKit.PromptLabel(x0, cy, h, PromptAction.Rotate, "Zoom", kb, Ink, k) + 22f;
-            x0 += UIKit.PromptLabel(x0, cy, h, PromptAction.Sticker, "Find Patch", kb, Ink, k) + 22f;
-            cy += 40f;
-            x0 = px;
-            x0 += UIKit.PromptLabel(x0, cy, h, PromptAction.Confirm, "Travel", kb, Ink, k) + 22f;
-            UIKit.PromptLabel(x0, cy, h, PromptAction.Map, "Close", kb, Ink, k);
         }
 
-        // One row of the "found so far" list: an icon, the name, a stitched bar and the count.
+        static readonly Target[] Key =
+        {
+            new Target { Look = Look.Pod, Name = "The Pod" },
+            new Target { Look = Look.Checkpoint, Name = "Checkpoint" },
+            new Target { Look = Look.Place, Icon = MapIcon.Sight, Name = "Sight" },
+            new Target { Look = Look.Place, Icon = MapIcon.Nature, Name = "Nature" },
+            new Target { Look = Look.Place, Icon = MapIcon.Fun, Name = "Fun and games" },
+            new Target { Look = Look.Place, Icon = MapIcon.Shop, Name = "Shop or service" },
+        };
+
+        // One row of the "found so far" list: an icon, the name, the count and a bar underneath.
         void Progress(float x, float y, float w, int got, int of, string label, Color col, float k, int icon)
         {
-            var c = new Color(col.r, col.g, col.b, k);
-            Vector2 ic = new Vector2(x + 14f, y + 14f);
+            var c = A(col, k);
+            Vector2 ic = new Vector2(x + 13f, y + 15f);
             switch (icon)
             {
-                case 0: UIKit.Heart(ic, 24f, c); break;
+                case 0: UIKit.Heart(ic, 23f, c); break;
                 case 1: UIKit.Icon(new Rect(ic.x - 13f, ic.y - 13f, 26f, 26f), PatchworkAssets.IconButton, new Color(1f, 1f, 1f, k)); break;
-                case 2: UIKit.Circle(ic, 22f, c); UIKit.Circle(ic + new Vector2(-4f, -4f), 7f, new Color(1f, 1f, 1f, 0.8f * k)); break;
-                case 3: Button(ic, 24f, c, k); break;
-                default: UIKit.IconTransformed(new Rect(ic.x - 11f, ic.y - 11f, 22f, 22f), starTex, c, 0f, 1f); break;
+                case 2: UIKit.Circle(ic, 21f, c); UIKit.Circle(ic + new Vector2(-4f, -4f), 6f, new Color(1f, 1f, 1f, 0.8f * k)); break;
+                case 3: UIKit.Icon(new Rect(ic.x - 12f, ic.y - 12f, 24f, 24f), noteTex, c); break;
+                default: UIKit.Icon(new Rect(ic.x - 12f, ic.y - 12f, 24f, 24f), starTex, c); break;
             }
-            var style = UIKit.Style(17, true, TextAnchor.MiddleLeft, new Color(Ink.r, Ink.g, Ink.b, k));
-            UIKit.Label(new Rect(x + 34f, y, w * 0.45f, 28f), label, style);
-            string count = icon == 4 ? got + "%" : got + " / " + of;
-            var cs = UIKit.Style(17, true, TextAnchor.MiddleRight, new Color(Ink.r, Ink.g, Ink.b, k));
-            UIKit.Label(new Rect(x + w - 80f, y, 80f, 28f), count, cs);
-            var bar = new Rect(x + 34f + w * 0.45f, y + 9f, w - 34f - w * 0.45f - 90f, 11f);
-            if (bar.width > 20f)
-            {
-                UIKit.Fill(bar, new Color(0.3f, 0.2f, 0.2f, 0.12f * k), 5f);
-                float f = of > 0 ? Mathf.Clamp01(got / (float)of) : 0f;
-                if (f > 0f) UIKit.Fill(new Rect(bar.x, bar.y, Mathf.Max(10f, bar.width * f), bar.height), c, 5f);
-                if (f >= 1f) UIKit.IconTransformed(new Rect(bar.xMax - 9f, bar.y - 5f, 20f, 20f), starTex, new Color(1f, 1f, 1f, k), 0f, 1f);
-            }
+            UIKit.Label(new Rect(x + 38f, y, w * 0.6f, 22f), label, UIKit.Style(17, true, TextAnchor.MiddleLeft, A(Ink, k)));
+            bool all = of > 0 && got >= of;
+            UIKit.Label(new Rect(x + w - 90f, y, 90f, 22f), icon == 4 ? got + "%" : got + " / " + of, UIKit.Style(17, true, TextAnchor.MiddleRight, all ? c : A(Ink, k)));
+            var bar = new Rect(x + 38f, y + 25f, w - 38f, 7f);
+            UIKit.Fill(bar, new Color(0.3f, 0.2f, 0.2f, 0.12f * k), 3.5f);
+            float f = of > 0 ? Mathf.Clamp01(got / (float)of) : 0f;
+            if (f > 0f) UIKit.Fill(new Rect(bar.x, bar.y, Mathf.Max(8f, bar.width * f), bar.height), c, 3.5f);
         }
     }
 }

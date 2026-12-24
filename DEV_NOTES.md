@@ -282,9 +282,7 @@ Stuff I need to remember about how Patchwork is put together.
   3 + flower colours must stay <= 16), grows nearly everywhere, scales density by
   `GameSettings.Graphics`, builds 16 m chunks and puts them on `RenderOptimizer.GrassLayer` (10),
   culled at 70 m x CullScale.
-- Map: places and shops are numbered in reading order (`MapScreen.Numbered`) and named in the
-  key; region (Area) names sit on felt tags on the map. Add a new place with a plain `MapPin`
-  and it gets a number and a key row by itself.
+- Map: see "The map" below. MapPlaces.cs decides which places get a marker.
 - Thin ground decals (biome tints) have no collider: keep them off the ravine and the canal.
 - `StitchTrail` (on the player, ticked from `PatchworkPlayer.Tick`): a pool of 72 flat cubes.
   It won't sew onto anything with a `Carrier`, a rigidbody, or a collider named "Tape".
@@ -1100,14 +1098,25 @@ Stuff I need to remember about how Patchwork is put together.
 - Backdrop: the ranges behind the gaps overlap the front ones by 20 m, and the front foothills stop 8 m short of the front hills at each gap, so no slit shows from the side. The ranges behind have their own random numbers (backRng).
 - RoomBegin ignores anything within 5 m of the box's edge (the painted hills and their props).
 - A place adds its map pin once, inside its own builder, after it knows it has room.
+- ShopSign (TownKit.cs): pictures are built from flat pieces with `piece(shape, along, up, wide, tall, material)`.
+- HelterSkelter: the slide you see is HelterRibbon and HelterLip; what you stand on is the hidden HelterSlide boxes under it.
 
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark
   picture and keeps the real colours.
+- **Which places show:** MapPlaces.cs. Major is always drawn, Minor fades in from about 1.8x zoom,
+  and anything not listed is never drawn (it still names checkpoints and "You are in"). Keep
+  Major to about ten a level. Icons: Sight, Nature, Fun, Shop, Treasure.
+- Names: `LayOut` finds each one a spot clear of every marker and other name, big places first. One
+  with no room is left out (it still shows when pointed at).
+- The gold pin is `QuestGuide.Target`, so it follows the tracked quest, and it goes when the quest
+  marker is switched off in the quest menu. The "Next" card goes with the quest objective setting.
+- The picture is 1536 px, worked out in a Task off the main thread. `Stylize` and `Lamplit` must not
+  touch Unity objects (textures, materials), only the pixel arrays.
 - Exploring: a 96x96 grid over the map, uncovered within ~16 m of Patch (checked every
   0.3 s in `Tick`), saved in PlayerPrefs as `pw_map_<level id>` and wiped by
-  `GameState.DeleteSave`. Region names and place numbers only show once explored.
+  `GameState.DeleteSave`. Names and markers only show once explored.
 - Checkpoints you've stood at are remembered as hint ids `map_cp_<level>_<x>_<z>`; you can
   fast-travel to them (and to the Pod) from the map.
 - Controls: stick / WASD / mouse moves the cursor, L1 / R1 (Z / X, mouse wheel) zooms,

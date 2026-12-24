@@ -579,12 +579,42 @@ namespace Patchwork
                 float rm = (R0 + R1) * 0.5f;
                 Vector3 p0 = c + new Vector3(Mathf.Cos(a0) * rm, y0, Mathf.Sin(a0) * rm), p1 = c + new Vector3(Mathf.Cos(a1) * rm, y1, Mathf.Sin(a1) * rm);
                 Vector3 mid = (p0 + p1) * 0.5f, d = p1 - p0;
-                var board = kit.Block(mid + Vector3.down * 0.1f, new Vector3(R1 - R0, 0.2f, d.magnitude + 0.25f), new Color(0.95f, 0.78f, 0.35f), "HelterSlide", slideMat);
-                board.rotation = Quaternion.LookRotation(d.normalized, Vector3.up);
-                Vector3 outward = new Vector3(mid.x - c.x, 0f, mid.z - c.z).normalized;
-                if (i % 2 == 0)
-                    kit.Deco(PrimitiveType.Cube, mid + outward * ((R1 - R0) * 0.5f) + Vector3.up * 0.2f, new Vector3(0.12f, 0.4f, d.magnitude * 2f + 0.2f), red, board.eulerAngles);
+                var board = new GameObject("HelterSlide");
+                board.transform.SetParent(kit.Root, false);
+                board.transform.position = mid + Vector3.down * 0.1f;
+                board.transform.rotation = Quaternion.LookRotation(d.normalized, Vector3.up);
+                board.AddComponent<BoxCollider>().size = new Vector3(R1 - R0, 0.2f, d.magnitude + 0.25f);
             }
+            // What you see is one smooth ribbon over those boards, with a red lip all the way down.
+            var ribbon = new FacedMesh();
+            var lip = new FacedMesh();
+            const int Steps = 112;
+            for (int i = 0; i < Steps; i++)
+            {
+                System.Func<float, float, float, Vector3> at = (u, r, up) =>
+                {
+                    float a = u * turns * Mathf.PI * 2f;
+                    return new Vector3(Mathf.Cos(a) * r, H - u * H + up, Mathf.Sin(a) * r);
+                };
+                float u0 = i / (float)Steps, u1 = (i + 1) / (float)Steps;
+                float am = (u0 + u1) * turns * Mathf.PI;
+                Vector3 outward = new Vector3(Mathf.Cos(am), 0f, Mathf.Sin(am));
+                const float In = R0 - 0.05f, Rim = R1 + 0.06f, Edge = R1 - 0.06f;
+                ribbon.Quad(at(u0, In, 0.02f), at(u0, R1, 0.02f), at(u1, R1, 0.02f), at(u1, In, 0.02f), Vector3.up, 1f);
+                ribbon.Quad(at(u0, In, -0.2f), at(u0, R1, -0.2f), at(u1, R1, -0.2f), at(u1, In, -0.2f), Vector3.down, 1f);
+                lip.Quad(at(u0, Rim, -0.24f), at(u0, Rim, 0.42f), at(u1, Rim, 0.42f), at(u1, Rim, -0.24f), outward, 1f);
+                lip.Quad(at(u0, Edge, -0.24f), at(u0, Edge, 0.42f), at(u1, Edge, 0.42f), at(u1, Edge, -0.24f), -outward, 1f);
+                lip.Quad(at(u0, Edge, 0.42f), at(u0, Rim, 0.42f), at(u1, Rim, 0.42f), at(u1, Edge, 0.42f), Vector3.up, 1f);
+                lip.Quad(at(u0, Edge, -0.24f), at(u0, Rim, -0.24f), at(u1, Rim, -0.24f), at(u1, Edge, -0.24f), Vector3.down, 1f);
+                if (i > 0 && i < Steps - 1) continue;
+                // (The two ends closed off.)
+                float ue = i == 0 ? u0 : u1, ae = ue * turns * Mathf.PI * 2f;
+                Vector3 along = new Vector3(-Mathf.Sin(ae), 0f, Mathf.Cos(ae)) * (i == 0 ? -1f : 1f);
+                ribbon.Quad(at(ue, In, 0.02f), at(ue, R1, 0.02f), at(ue, R1, -0.2f), at(ue, In, -0.2f), along, 1f);
+                lip.Quad(at(ue, Edge, -0.24f), at(ue, Rim, -0.24f), at(ue, Rim, 0.42f), at(ue, Edge, 0.42f), along, 1f);
+            }
+            ribbon.Build(g, "HelterRibbon", slideMat, true);
+            lip.Build(g, "HelterLip", red, true);
             // A drum at the foot, to bounce up onto the slide's first turn.
             kit.AddDrumPad(c + new Vector3(R1 + 1.6f, 0f, -1.2f), 13f, new Color(0.3f, 0.45f, 0.72f));
             for (int i = 0; i < 10; i++)
