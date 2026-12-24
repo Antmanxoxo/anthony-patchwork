@@ -105,13 +105,8 @@ namespace Patchwork
             var rng = new System.Random(66);
             var wood = kit.Group("WhisperingWood", Vector3.zero);
 
-            // The darker, mossy forest floor.
-            GroundPatch(wood, "DeepWoodFloor", -114.5f, -114.5f, -70.5f, -70.5f, 0.0235f, PatchworkAssets.Felt(new Color(0.24f, 0.33f, 0.28f)), false);
-            for (int i = 0; i < 9; i++)
-            {
-                Vector3 m = new Vector3(-110f + (float)rng.NextDouble() * 34f, 0.026f, -110f + (float)rng.NextDouble() * 34f);
-                kit.Deco(PrimitiveType.Cylinder, m, new Vector3(5f + i % 3 * 2f, 0.01f, 4f + i % 2 * 2f), PatchworkAssets.Felt(new Color(0.2f, 0.29f, 0.3f)), new Vector3(0f, i * 40f, 0f), wood);
-            }
+            // (The dark ground is in Level1Ground. These draws keep the rest of the wood where it was.)
+            for (int i = 0; i < 18; i++) rng.NextDouble();
 
             // The path in: dark flagstones winding from the gate to the hollow tree.
             Vector3[] path = { WoodGate, new Vector3(-79f, 0f, -82f), new Vector3(-85f, 0f, -87f), new Vector3(-92f, 0f, -91f), new Vector3(-95f, 0f, -96f) };
@@ -239,12 +234,17 @@ namespace Patchwork
             Cobweb(kit, new Vector3(-90f, 2.2f, -103.5f), 1.4f, 120f);
             LostTeddy(kit, new Vector3(-88.6f, 0f, -98.5f), 210f);
             SprungJack(kit, new Vector3(-104.5f, 0f, -92f), 60f);
-            var fog = PatchworkAssets.Bubble(new Color(0.85f, 0.9f, 1f, 0.12f));
+            var fog = PatchworkAssets.Bubble(new Color(0.85f, 0.9f, 1f, 0.05f));
             for (int i = 0; i < 7; i++)
             {
                 Vector3 p = new Vector3(-108f + i % 3 * 12f + (float)rng.NextDouble() * 4f, 0.35f, -108f + i / 3 * 13f + (float)rng.NextDouble() * 4f);
-                var f = kit.Deco(PrimitiveType.Sphere, p, new Vector3(11f, 0.7f, 9f), fog, new Vector3(0f, i * 30f, 0f), wood);
-                f.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                // (Four thin layers, each smaller than the last, so it fades out instead of having an edge.)
+                for (int k = 0; k < 4; k++)
+                {
+                    float w = 1.15f - k * 0.24f;
+                    var f = kit.Deco(PrimitiveType.Sphere, p + Vector3.up * k * 0.05f, new Vector3(11f * w, 0.5f + k * 0.16f, 9f * w), fog, new Vector3(0f, i * 30f + k * 17f, 0f), wood);
+                    f.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
             }
 
             // (Its sounds come from the level's area sounds: see AreaSounds.)
@@ -1176,15 +1176,7 @@ namespace Patchwork
 
         static void Biomes(LevelKit kit)
         {
-            var tint = kit.Group("BiomeGround", Vector3.zero);
-            // Ground colours (just above the grass, under everything else).
-            // Each is a patch sewn onto the green, clear of the river and the town wall.
-            GroundPatch(tint, "OrchardGround", -36.5f, -114.8f, 27f, -87f, 0.02f, PatchworkAssets.Grass(new Color(0.62f, 0.72f, 0.4f)), true, false, true);
-            GroundPatch(tint, "HamletGround", 41f, -115.5f, 116f, -84.5f, 0.02f, PatchworkAssets.Grass(new Color(0.58f, 0.78f, 0.44f)), true, false, true, true);
-            GroundPatch(tint, "MeadowGround", 87f, 7f, 116f, 59f, 0.02f, PatchworkAssets.Grass(new Color(0.68f, 0.8f, 0.48f)), true, false, false, true);
-            // (stops at the ravine's edge: past it there's no ground under it to stand on)
-            GroundPatch(tint, "DellGround", -89f, 88.8f, -51.4f, 116f, 0.02f, PatchworkAssets.Grass(new Color(0.38f, 0.6f, 0.4f)), true, true);
-            GroundPatch(tint, "FarmGround", 82.8f, 80.8f, 116f, 116f, 0.02f, PatchworkAssets.Grass(new Color(0.62f, 0.74f, 0.4f)), true, false, false, true);
+            Grounds(kit);
 
             // The orchard's hedge along its north side, with a flower arch where the lane comes in.
             var hedge = PatchworkAssets.Knit(new Color(0.34f, 0.55f, 0.34f));

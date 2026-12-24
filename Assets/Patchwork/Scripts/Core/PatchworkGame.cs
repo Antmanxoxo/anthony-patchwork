@@ -337,7 +337,8 @@ namespace Patchwork
             switch (Mode)
             {
                 case UIMode.Gameplay:
-                    if (PodLaunch.Busy || ScriptedHop.Busy) { if (Input.Pause.WasPressedThisFrame()) OpenPause(); break; }
+                    if (JoustGame.OffersLeave) break;
+                    if (PodLaunch.Busy || ScriptedHop.Busy || JoustGame.Busy) { if (Input.Pause.WasPressedThisFrame()) OpenPause(); break; }
                     if (Input.Pause.WasPressedThisFrame()) OpenPause();
                     else if (Input.FormWheel.WasPressedThisFrame()) OpenWheel();
                     else if (Input.Satchel.WasPressedThisFrame()) OpenSatchel();
@@ -433,7 +434,7 @@ namespace Patchwork
             if (Mode == UIMode.Gameplay || Mode == UIMode.FormWheel || Mode == UIMode.Dance || Mode == UIMode.Intro || Mode == UIMode.LevelSelect || Mode == UIMode.Talk || Mode == UIMode.Cutscene || Mode == UIMode.Ask || Mode == UIMode.Sticker)
             {
                 PlayerInputFrame frame;
-                if (Mode == UIMode.Gameplay && !modeChangedThisFrame && !PodLaunch.Busy && !ScriptedHop.Busy && !Unravelling)
+                if (Mode == UIMode.Gameplay && !modeChangedThisFrame && !PodLaunch.Busy && !ScriptedHop.Busy && !JoustGame.Busy && !Unravelling)
                 {
                     frame = ReadFrame();
                 }
@@ -935,7 +936,7 @@ namespace Patchwork
 
         public void Hurt(Vector3 from)
         {
-            if (Level == null || Level.IsHub || HurtTimer > 0f || Unravelling || Mode != UIMode.Gameplay || PodLaunch.Busy) return;
+            if (Level == null || Level.IsHub || HurtTimer > 0f || Unravelling || Mode != UIMode.Gameplay || PodLaunch.Busy || JoustGame.Busy) return;
             if (GameState.DevMode) { SnarlKnot.Bump(Player, from); return; }   // (dev mode: bumped, never hurt)
             Hearts = Mathf.Max(0, Hearts - 1);
             HurtTimer = 1.6f;

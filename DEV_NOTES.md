@@ -1110,6 +1110,12 @@ Stuff I need to remember about how Patchwork is put together.
 - `Koi.cs` puts fish in water: `InPond`, `InCanal`, `InRiver`. They use the museum's `FishSwim`.
 - Contact shadows (SSAO) are in `Settings/PC_Renderer.asset`: intensity 0.5, radius 0.4 (were 0.4, 0.3).
 
+- `Level1Ground.cs` colours all the ground outside the walls. Each area has a depth function (how far
+  inside it a spot is) and a list of colours by depth. To change an area's reach or colour, change those.
+- `JoustGame.cs` is the joust (rules, camera, screen); `Level1Joust.cs` builds its horses, lances and
+  crowd. Difficulty is the `Rivals` table: Reach and Pace are how far and fast the target moves, Aim is
+  how well they hit. While `JoustGame.Busy` the player's own controls are off.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

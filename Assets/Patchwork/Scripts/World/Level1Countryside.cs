@@ -163,6 +163,8 @@ namespace Patchwork
 
         // ---------------------------------------------------------------- The Lists
 
+        static ToyNpc sirThimble;
+
         static void Lists(LevelKit kit, Vector3 c)
         {
             var root = kit.Group("TheLists", c);
@@ -171,9 +173,8 @@ namespace Patchwork
             var darkWood = PatchworkAssets.Wood(TownKit.DarkWood);
             const float halfL = 26f, halfW = 7f;
             // The ground: a raked sand lane down the middle, grass either side.
-            var sand = kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.03f, 0f), new Vector3(halfL * 2f - 6f, 0.04f, 7f), PatchworkAssets.Felt(new Color(0.9f, 0.82f, 0.62f)), default(Vector3), root);
-            sand.name = "TiltLane";
-            ClearGrass(c, halfL);
+            // (It's in Level1Ground, with the rest of the ground.)
+            ClearGrassUnder(c, halfL * 2f + 2f, halfW * 2f);
             // The tilt barrier: a striped fence down the middle of the lane.
             for (int i = 0; i < 18; i++)
             {
@@ -240,15 +241,18 @@ namespace Patchwork
             var spin = arm.gameObject.AddComponent<Spinner>();
             spin.Speed = 40f;
             for (int k = 0; k < 9; k++)
-                ScoreBubbles.Place(kit, c + new Vector3(-halfL + 8f + k * 4.2f, 1.2f, -2.2f), 10);
+                ScoreBubbles.Place(kit, c + new Vector3(-halfL + 8f + k * 4.2f, 1.2f, -1.3f), 10);   // (right where the joust rides)
             // The herald and a knight between bouts.
             var herald = Toy(kit, c + new Vector3(-2f, 1.52f, halfW + 3.8f), 180f, ToyNpc.Kind.Bird, "Herald Fanfaronne", new Color(0.95f, 0.78f, 0.3f), KnightRed, ToyNpc.Instrument.Trumpet, 1.3f, new Color(0.85f, 0.65f, 0.25f));
             herald.Lines = () => new[] { "Hear ye, hear ye! Welcome to the Lists, where the bravest toys in the box ride at the tilt!",
                                          "Sir Thimble of the Red rides against Dame Bobbin of the Blue, at noon. Or whenever the Fray stops blowing their tents about.",
-                                         "No horse? No matter! Run the lane to the quintain and catch every bubble. That's how the squires practise." };
+                                         "There's a pale horse saddled at the west end, and nobody to ride it. Hint, hint. Three passes, and mind the hoofbeats!",
+                                         "Too much? Then run the lane to the quintain and catch every bubble. That's how the squires practise." };
             var knight = Toy(kit, c + new Vector3(-halfL - 0.6f, 0.05f, 0.6f), 90f, ToyNpc.Kind.TinSoldier, "Sir Thimble", KnightRed, new Color(0.85f, 0.86f, 0.9f), ToyNpc.Instrument.None, 0.72f, new Color(0.7f, 0.25f, 0.25f));
             knight.Lines = () => new[] { "Sir Thimble of the Red, champion of the Lists three years running! Well, two. Dame Bobbin had a very good year.",
-                                         "A knight's lance is just a very long knitting needle, if you think about it. Which I try not to." };
+                                         "A knight's lance is just a very long knitting needle, if you think about it. Which I try not to.",
+                                         "Fancy your chances? Beat young Bodkin and Dame Bobbin on that pale horse, and I might just have a gap in my diary." };
+            sirThimble = knight;
             kit.Info.MapPins.Add(new MapPin("The Lists", c, MapPin.Kind.Area));
             Take(c, halfL + 6f);
         }

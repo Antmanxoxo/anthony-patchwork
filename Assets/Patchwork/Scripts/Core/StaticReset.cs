@@ -53,6 +53,7 @@ namespace Patchwork
             PatchModel.CurrentFace = PatchModel.Face.Happy;
             PatchModel.Riding = false;
             YarnHorse.ResetStatics();
+            JoustGame.ResetStatics();
         }
     }
 }

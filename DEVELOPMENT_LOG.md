@@ -65,6 +65,19 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 - Faint shafts of light in the Whispering Wood and the birches, petal shaped petals on the breeze,
   and slightly deeper contact shadows.
 
+### Ground that fills its space, and a joust
+
+- When the toybox got bigger the coloured ground under each area stayed the old size, so the dark
+  wood, the orchard and the rest stopped short in the grass. Every area's ground now runs right up to
+  the walls, the river and the ravine, and fades gradually into the next one with no edges.
+- The Lists have a sand lane that fills the rails end to end, worn into the turf round it.
+- The dark straight band beside the Lists was the toybox wall's own shadow. The walls and the
+  scenery behind them no longer throw one.
+- Grass tufts get mossier under the wood, and the wood's low fog fades out instead of having an edge.
+- New mini game: the joust. Three passes against Squire Bodkin, Dame Bobbin and then Sir Thimble. Press
+  Jump on the hoofbeats for speed and keep the lance on the moving target. There's a crowd in the
+  stand, a Shield sticker and a new Merit Patch (Knight of the Lists).
+
 ## December 14, 2026
 
 ### Less reading in the museum

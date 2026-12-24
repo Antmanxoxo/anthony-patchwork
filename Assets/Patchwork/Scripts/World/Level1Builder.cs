@@ -183,6 +183,7 @@ namespace Patchwork
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");
             ScoreBubbles.Settle(kit);
             GroundCover(kit);
+            NoWallShadows(kit);
             Katamari(kit);
             BigTop(kit);
             Creatures(kit);

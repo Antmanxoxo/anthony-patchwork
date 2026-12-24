@@ -52,7 +52,7 @@ namespace Patchwork
             public MeshBatch Get(float x, float z, int kind)
             {
                 long cx = Mathf.FloorToInt(x / Chunk) + 1000, cz = Mathf.FloorToInt(z / Chunk) + 1000;
-                long key = (cx * 4000L + cz) * 16L + kind;
+                long key = (cx * 4000L + cz) * 32L + kind;
                 MeshBatch b;
                 if (!map.TryGetValue(key, out b)) { b = new MeshBatch(); map[key] = b; }
                 return b;
@@ -63,8 +63,10 @@ namespace Patchwork
         // Yarn tassels over all the open grass in [min, max] (x, z): little tufts of thin strands
         // fanning out from a knot, in the meadow's own greens (the first "greens" colours in the
         // list), with drifts where small pompom blossoms (the rest of the list) sit on top. density is tufts per m² (scaled down on the lower graphics settings).
+        // `shady` greens take over where `shade` (0 to 1) says so: under the trees of a wood, say.
         // Built in 16 m squares on its own layer, so it stops being drawn ~70 m away.
-        public static void Scatter(LevelKit kit, Vector2 min, Vector2 max, float groundY, float density, Color[] colours, int greens, Color[] flowers, int seed)
+        public static void Scatter(LevelKit kit, Vector2 min, Vector2 max, float groundY, float density, Color[] colours, int greens, Color[] flowers, int seed,
+            Color[] shady = null, System.Func<float, float, float> shade = null)
         {
             Physics.SyncTransforms();
             // Nothing grows up through flat things lying on the ground (felt stepping patches,
@@ -86,6 +88,7 @@ namespace Patchwork
             int flowerKind = colours.Length;
             int pebbleKind = flowerKind + 1;
             int cloverKind = flowerKind + 2;
+            int shadyKind = 24;
             int blossoms = Mathf.Max(1, colours.Length - greens);
             for (float x = min.x; x < max.x; x += step)
                 for (float z = min.y; z < max.y; z += step)
@@ -99,7 +102,8 @@ namespace Patchwork
                     // Which green here (slow drifts), and whether this is a blossom drift.
                     int green = Mathf.Clamp(Mathf.FloorToInt(Mathf.PerlinNoise(px * 0.05f + 11f + ox, pz * 0.05f + 5f + oz) * 1.2f * greens), 0, greens - 1);
                     float bloom = Mathf.PerlinNoise(px * 0.03f + 41f + oz, pz * 0.03f + 17f + ox);
-                    bool drift = bloom > 0.62f && colours.Length > greens;
+                    float dim = shade != null && shady != null ? shade(px, pz) : 0f;
+                    bool drift = bloom > 0.62f && colours.Length > greens && dim < 0.5f;
                     int blossom = greens + Mathf.Clamp(Mathf.FloorToInt(Mathf.PerlinNoise(px * 0.011f + 3f + ox, pz * 0.011f + 29f + oz) * 1.3f * blossoms), 0, blossoms - 1);
                     float mix = drift ? Mathf.Clamp01((bloom - 0.62f) * 6f) * 0.6f : 0f;
                     // A tassel: thin strands fanning out from one knot, the outer ones leaning further.
@@ -109,6 +113,8 @@ namespace Patchwork
                     for (int i = 0; i < strands; i++)
                     {
                         int c = R() < 0.75f ? green : (green + 1) % greens;
+                        // (Every strand has its own chance, so the greens mingle at the edge.)
+                        if (dim > 0f && Mathf.Repeat(turn * 7.3f + i * 0.618f, 1f) < dim) c = shadyKind + (dim > 0.9f ? Mathf.Min(1, shady.Length - 1) : 0);
                         float a = turn + i * 2.4f;                 // golden-angle fan
                         float spread = i == 0 ? 0f : 0.35f + R() * 0.5f;
                         Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
@@ -136,9 +142,10 @@ namespace Patchwork
             var clover = PatchworkAssets.Felt(new Color(0.38f, 0.6f, 0.35f));
             foreach (var kv in bins.All)
             {
-                int kind = (int)(kv.Key % 16L);
+                int kind = (int)(kv.Key % 32L);
                 Material m;
                 if (kind < colours.Length) m = PatchworkAssets.Felt(colours[kind]);
+                else if (kind >= shadyKind) m = PatchworkAssets.Felt(shady[(kind - shadyKind) % shady.Length]);
                 else if (kind == pebbleKind) m = pebble;
                 else if (kind == cloverKind) m = clover;
                 else m = PatchworkAssets.Felt(flowers[(kind - flowerKind - 3) % flowers.Length]);
@@ -148,8 +155,8 @@ namespace Patchwork
         }
 
         // Felt and fabric patches sewn onto the grass with cream running stitches, like a quilt
-        // laid over the ground. Each patch is a few mm higher than the last so overlaps never flicker.
-        public static void Patches(LevelKit kit, Vector2 min, Vector2 max, float groundY, int count, Color[] colors, int seed)
+        // laid over the ground (except where `skip` says not). Each patch is a few mm higher than the last so overlaps never flicker.
+        public static void Patches(LevelKit kit, Vector2 min, Vector2 max, float groundY, int count, Color[] colors, int seed, System.Func<float, float, bool> skip = null)
         {
             Physics.SyncTransforms();
             var rng = new System.Random(seed);
@@ -161,6 +168,7 @@ namespace Patchwork
                 Vector3 c = new Vector3(Mathf.Lerp(min.x, max.x, R()), 0f, Mathf.Lerp(min.y, max.y, R()));
                 float size = 1.4f + R() * 2.2f;
                 float y;
+                if (skip != null && skip(c.x, c.z)) continue;
                 if (!OnGrass(c, groundY, out y)) continue;
                 bool ok = true;
                 for (int i = 0; i < 4 && ok; i++)

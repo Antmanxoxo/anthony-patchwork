@@ -309,7 +309,17 @@ namespace Patchwork
             else if (Game.Mode == UIMode.Gameplay) Narrator.Draw(null, 1f, false);
             // (Not under the Level Complete card either: the hint card, score and toasts all
             // showed through it and piled up on top of each other.)
-            if (Game.Mode != UIMode.Loading && Game.Mode != UIMode.Dance && Game.Mode != UIMode.LevelSelect && Game.Mode != UIMode.Talk && Game.Mode != UIMode.Cutscene && Game.Mode != UIMode.Complete)
+            if (JoustGame.Busy)
+            {
+                // The joust has the screen to itself.
+                if (Game.Mode == UIMode.Gameplay)
+                {
+                    JoustGame.Draw(kb);
+                    DrawPopups();
+                    DrawPrizeCard();
+                }
+            }
+            else if (Game.Mode != UIMode.Loading && Game.Mode != UIMode.Dance && Game.Mode != UIMode.LevelSelect && Game.Mode != UIMode.Talk && Game.Mode != UIMode.Cutscene && Game.Mode != UIMode.Complete)
             {
                 DrawHelmPrompt(kb);
                 DrawTalkPrompt(kb);

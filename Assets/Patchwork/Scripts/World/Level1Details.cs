@@ -59,10 +59,12 @@ namespace Patchwork
             };
             Color[] patchCols = { new Color(0.6f, 0.78f, 0.46f), new Color(0.46f, 0.66f, 0.42f), new Color(0.7f, 0.8f, 0.5f), new Color(0.55f, 0.72f, 0.6f), new Color(0.78f, 0.82f, 0.55f) };
             var area = new Vector2(Half - 0.5f, Half - 0.5f);
-            YarnGrass.Patches(kit, -area, area, 0f, 70, patchCols, 5);
+            YarnGrass.Patches(kit, -area, area, 0f, 70, patchCols, 5, OwnGround);
             YarnGrass.Patches(kit, new Vector2(-80f, 26f), new Vector2(-66f, 40f), HillTop, 6, patchCols, 9);   // the top of Spindle Hill
             // (A touch thinner than it was, now the box is bigger, so there's no more of it in all.)
-            YarnGrass.Scatter(kit, -area, area, 0f, 1.4f, greens, 3, FlowerColors, 3);
+            // (Mossy, darker tufts under the wood and in the dell.)
+            Color[] shady = { new Color(0.47f, 0.65f, 0.42f), new Color(0.37f, 0.53f, 0.39f) };
+            YarnGrass.Scatter(kit, -area, area, 0f, 1.4f, greens, 3, FlowerColors, 3, shady, GroundShade);
             YarnGrass.Scatter(kit, new Vector2(-80f, 26f), new Vector2(-66f, 40f), HillTop, 1.7f, greens, 3, FlowerColors, 4);
         }
 

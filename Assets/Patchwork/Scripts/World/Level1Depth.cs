@@ -36,6 +36,7 @@ namespace Patchwork
             HobsBurrow(kit);
             BrambleMaze(kit);
             SquiresTrial(kit, ListsAt);
+            Joust(kit, ListsAt, squireBodkin, sirThimble);
             MillGallery(kit, WindmillAt);
             WoodcuttersCamp(kit);
             RiverTrail(kit);
@@ -663,6 +664,8 @@ namespace Patchwork
         // At the Lists: step on the stopwatch at the west end, then up the north side of the
         // tilt barrier, round the quintain and back down the south side, vaulting the hay bales
         // and catching every bubble before the time's up.
+        static ToyNpc squireBodkin;
+
         static void SquiresTrial(LevelKit kit, Vector3 c)
         {
             Vector3 btn = c + new Vector3(-23f, 0f, 3.4f);
@@ -705,6 +708,7 @@ namespace Patchwork
                 "Over the hay bales, mind. Dame Bobbin did it in nineteen seconds. On a hobby horse.",
                 "Beat the clock and there's a jewel in it for you. That's what Sir Thimble says, anyway.",
             };
+            squireBodkin = squire;
         }
 
         // ---------------------------------------------------------------- The windmill's gallery

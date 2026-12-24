@@ -26,6 +26,7 @@ namespace Patchwork
         float wait, phase, yaw, groundY, rideT, clop, idleT, nickerCool;
         int mask;
         static bool toldHowToHopOff;
+        bool puppet;                    // moved about by something else (the joust), not wild
 
         public void Setup(UseSpot useSpot)
         {
@@ -91,6 +92,7 @@ namespace Patchwork
 
         void Update()
         {
+            if (puppet) return;
             var game = PatchworkGame.Instance;
             if (game == null || game.Player == null) return;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
@@ -191,6 +193,9 @@ namespace Patchwork
             Animate(speed, true, dt);
         }
 
+        // For the joust: just the legs, head and tail, at this speed.
+        public void Gallop(float speed, float dt) { Animate(speed, true, dt); }
+
         void Animate(float speed, bool grounded, float dt)
         {
             idleT += dt;
@@ -213,7 +218,7 @@ namespace Patchwork
             if (Neck != null)
             {
                 // Head nods with the stride; grazes now and then when standing.
-                float graze = speed < 0.2f && rider == null ? Mathf.Clamp01(Mathf.Sin(idleT * 0.35f) * 2f - 0.6f) * 55f : 0f;
+                float graze = speed < 0.2f && rider == null && !puppet ? Mathf.Clamp01(Mathf.Sin(idleT * 0.35f) * 2f - 0.6f) * 55f : 0f;
                 float nod = speed > 0.2f ? Mathf.Sin(phase * 2f) * 6f : 0f;
                 Neck.localRotation = Quaternion.Euler(graze + nod, 0f, 0f);
             }
@@ -227,7 +232,7 @@ namespace Patchwork
 
         // ------------------------------------------------------------------ Builder
 
-        public static YarnHorse Build(LevelKit kit, Vector3 feet, Color coat, Color mane, float yawDeg)
+        public static YarnHorse Build(LevelKit kit, Vector3 feet, Color coat, Color mane, float yawDeg, bool puppet = false)
         {
             var g = kit.Group("YarnHorse", feet);
             g.rotation = Quaternion.Euler(0f, yawDeg, 0f);
@@ -308,6 +313,8 @@ namespace Patchwork
             }
             kit.Deco(PrimitiveType.Sphere, Vector3.zero, Vector3.one * 0.16f, yarn, default(Vector3), tail);
 
+            horse.puppet = puppet;
+            if (puppet) return horse;
             var use = kit.Volume<UseSpot>(feet + Vector3.up * 1.1f, new Vector3(2.4f, 2.4f, 2.8f), "HorseRide");
             horse.Setup(use);
             return horse;

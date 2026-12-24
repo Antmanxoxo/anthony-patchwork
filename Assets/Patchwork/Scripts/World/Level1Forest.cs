@@ -95,18 +95,9 @@ namespace Patchwork
             for (int i = 0; i < toys.Length; i++) Take(toys[i], toyR[i]);
 
             var wood = kit.Group("ForestFloor", Vector3.zero);
-            // Floors: lighter at the edge, darker the deeper you go (the deep corner has its own).
-            // One big patch with the darker ones laid over it, each with its own wavy edge.
-            GroundPatch(wood, "WoodFloor", -116.5f, -116f, -51.2f, -6.8f, 0.014f, PatchworkAssets.Felt(new Color(0.42f, 0.56f, 0.4f)), true, true);
-            GroundPatch(wood, "WoodFloorMid", -115.5f, -115f, -51.2f, -37f, 0.0175f, PatchworkAssets.Felt(new Color(0.31f, 0.43f, 0.35f)), false, true);
-            GroundPatch(wood, "WoodFloorDeep", -115f, -114.8f, -51.2f, -69.5f, 0.0205f, PatchworkAssets.Felt(new Color(0.28f, 0.39f, 0.32f)), false, true);
-            // Mossy patches and fallen leaves to break the floor up.
-            Color[] moss = { new Color(0.36f, 0.5f, 0.36f), new Color(0.26f, 0.36f, 0.3f), new Color(0.55f, 0.48f, 0.3f) };
-            for (int i = 0; i < 26; i++)
-            {
-                Vector3 m = new Vector3(-113f + (float)rng.NextDouble() * 60f, 0.024f, -110f + (float)rng.NextDouble() * 100f);
-                kit.Deco(PrimitiveType.Cylinder, m, new Vector3(3f + i % 4, 0.01f, 2.5f + i % 3), PatchworkAssets.Felt(moss[i % moss.Length]), new Vector3(0f, i * 53f, 0f), wood);
-            }
+            // (The ground itself is in Level1Ground. These draws keep everything after them where it
+            // was before the old moss patches went.)
+            for (int i = 0; i < 26; i++) { rng.NextDouble(); rng.NextDouble(); }
             var leafCols = new[] { new Color(0.9f, 0.55f, 0.25f), new Color(0.85f, 0.35f, 0.3f), new Color(0.95f, 0.78f, 0.35f) };
             var fallen = new[] { new CraftTree.Litter(), new CraftTree.Litter(), new CraftTree.Litter() };
             for (int i = 0; i < 60; i++)
@@ -130,7 +121,7 @@ namespace Patchwork
                         n++;
                         if (Taken(p, 0.3f)) continue;
                         kit.Deco(PrimitiveType.Cylinder, p, new Vector3(1.25f, 0.03f, 1f), mossStone[n % 2], new Vector3(0f, n * 43f, 0f), wood);
-                        if (n % 5 == 0) kit.Deco(PrimitiveType.Sphere, p + new Vector3(0.55f, 0.02f, 0.2f), new Vector3(0.5f, 0.06f, 0.4f), PatchworkAssets.Felt(moss[0]), default(Vector3), wood);
+                        if (n % 5 == 0) kit.Deco(PrimitiveType.Sphere, p + new Vector3(0.55f, 0.02f, 0.2f), new Vector3(0.5f, 0.06f, 0.4f), PatchworkAssets.Felt(new Color(0.36f, 0.5f, 0.36f)), default(Vector3), wood);
                     }
                 }
 
