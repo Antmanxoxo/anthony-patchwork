@@ -226,6 +226,7 @@ namespace Patchwork
             kit.Block(new Vector3(CanalWest + 0.1f, -2.5f, zc), new Vector3(0.2f, 5f, zl), TownKit.Stone, "CanalWall", stone);
             kit.Block(new Vector3(CanalEast - 0.1f, -2.5f, zc), new Vector3(0.2f, 5f, zl), TownKit.Stone, "CanalWall", stone);
             DeepWater(kit, CanalWest + 0.2f, CanalEast - 0.2f, CanalSurface, -5f, 0.08f, zs, zn);
+            Koi.InCanal(kit, (CanalWest + CanalEast) * 0.5f, CanalSurface, -58f, 96f);
             RiverGround(kit);
             // Steps back up out of the ravine (east side).
             TownKit.Stairs(kit, new Vector3(RavineEast - 1.5f, -5f, 6f), 0f, 5, 1f, 1.4f, 2.6f, stone);
@@ -244,7 +245,7 @@ namespace Patchwork
             go.transform.SetParent(kit.Root, false);
             go.transform.position = new Vector3(cx, surface - 0.03f, cz);
             go.transform.localScale = new Vector3(w, 0.06f, len);
-            var mat = PatchworkAssets.CraftWater(0.86f, new Vector2(Mathf.Max(1f, w / 5f), len / 5f));
+            var mat = PatchworkAssets.CraftWater(0.79f, new Vector2(Mathf.Max(1f, w / 5f), len / 5f));
             go.GetComponent<Renderer>().sharedMaterial = mat;
             go.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var drift = go.AddComponent<PaintLake>();

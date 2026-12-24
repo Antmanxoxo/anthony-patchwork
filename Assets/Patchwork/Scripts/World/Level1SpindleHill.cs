@@ -506,8 +506,8 @@ namespace Patchwork
             kit.YarnBall(new Vector3(-62f, 0f, 53f), 1.1f, AutumnLeaves[2]);
 
             // Fallen felt leaves, lying flat on the slopes, and tufts of grass.
-            var leafBatches = new MeshBatch[AutumnLeaves.Length];
-            for (int i = 0; i < leafBatches.Length; i++) leafBatches[i] = new MeshBatch();
+            var leafBatches = new CraftTree.Litter[AutumnLeaves.Length];
+            for (int i = 0; i < leafBatches.Length; i++) leafBatches[i] = new CraftTree.Litter();
             var tufts = new MeshBatch();
             for (int i = 0; i < 1400; i++)
             {
@@ -522,10 +522,9 @@ namespace Patchwork
                     tufts.Blade(p + Vector3.down * 0.05f, 0.3f + rnd() * 0.25f, 0.06f, new Vector3(rnd() - 0.5f, 0f, rnd() - 0.5f) * 0.25f, rnd() * 360f);
                     continue;
                 }
-                var rot = Quaternion.FromToRotation(Vector3.up, nrm) * Quaternion.Euler(0f, rnd() * 360f, 0f);
-                leafBatches[i % leafBatches.Length].Box(p + nrm * 0.025f, new Vector3(0.34f, 0.02f, 0.22f), rot);
+                leafBatches[i % leafBatches.Length].Add(p, nrm, rnd() * 360f, 0.36f);
             }
-            for (int i = 0; i < leafBatches.Length; i++) leafBatches[i].Build(root, "FallenLeaves", PatchworkAssets.Felt(AutumnLeaves[i]));
+            for (int i = 0; i < leafBatches.Length; i++) leafBatches[i].Build(root, "FallenLeaves", AutumnLeaves[i]);
             tufts.Build(root, "HillGrass", PatchworkAssets.Felt(new Color(0.48f, 0.62f, 0.34f)));
         }
 

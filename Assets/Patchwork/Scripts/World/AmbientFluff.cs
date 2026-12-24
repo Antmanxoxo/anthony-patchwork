@@ -51,10 +51,10 @@ namespace Patchwork
                 go.name = fluff ? "Fluff" : "Petal";
                 Object.Destroy(go.GetComponent<Collider>());
                 go.transform.SetParent(transform, false);
-                go.transform.localScale = fluff ? Vector3.one * Random.Range(0.07f, 0.11f)
-                    : new Vector3(Random.Range(0.12f, 0.18f), 0.015f, Random.Range(0.08f, 0.12f));
+                if (!fluff) go.GetComponent<MeshFilter>().sharedMesh = CraftTree.Petal();
+                go.transform.localScale = Vector3.one * (fluff ? Random.Range(0.07f, 0.11f) : Random.Range(0.13f, 0.2f));
                 var r = go.GetComponent<Renderer>();
-                r.sharedMaterial = fluff ? fluffMat : PatchworkAssets.Felt(petal[i % petal.Length]);
+                r.sharedMaterial = fluff ? fluffMat : PatchworkAssets.Leaf(petal[i % petal.Length]);
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.receiveShadows = false;
                 bits[i] = new Bit

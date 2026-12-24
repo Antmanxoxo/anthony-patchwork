@@ -284,7 +284,15 @@ namespace Patchwork
             }
             kit.Block(feet + new Vector3(0.6f, 4.75f, 0.4f), new Vector3(1.6f, 0.2f, 1.6f), new Color(0.66f, 0.5f, 0.34f), "PearPerch", planks);
             var leaf = PatchworkAssets.Felt(new Color(0.45f, 0.66f, 0.36f));
-            kit.Deco(PrimitiveType.Sphere, feet + Vector3.up * 7.6f, new Vector3(5.6f, 3.2f, 5.6f), leaf);
+            Vector3[] puffs = { new Vector3(0f, 7.9f, 0f), new Vector3(1.7f, 7.1f, 0.9f), new Vector3(-1.6f, 7.2f, 1.1f), new Vector3(0.3f, 7f, -1.8f) };
+            var coat = new List<CraftTree.Puff>();
+            for (int k = 0; k < puffs.Length; k++)
+            {
+                var size = k == 0 ? new Vector3(4.2f, 3f, 4.2f) : new Vector3(3f, 2.2f, 3f);
+                kit.Deco(PrimitiveType.Sphere, feet + puffs[k], size, leaf);
+                coat.Add(new CraftTree.Puff(feet + puffs[k], size));
+            }
+            CraftTree.Coat(kit.Root, coat, 420, 0.42f, new Color(0.5f, 0.72f, 0.38f), 11);
             for (int k = 0; k < 6; k++)
                 kit.Deco(PrimitiveType.Sphere, feet + Quaternion.Euler(0f, k * 60f, 0f) * new Vector3(0f, 6.4f, 2.4f), new Vector3(0.35f, 0.45f, 0.35f), PatchworkAssets.Felt(new Color(0.85f, 0.85f, 0.4f)));
         }

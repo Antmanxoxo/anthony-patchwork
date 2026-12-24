@@ -108,11 +108,14 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, m, new Vector3(3f + i % 4, 0.01f, 2.5f + i % 3), PatchworkAssets.Felt(moss[i % moss.Length]), new Vector3(0f, i * 53f, 0f), wood);
             }
             var leafCols = new[] { new Color(0.9f, 0.55f, 0.25f), new Color(0.85f, 0.35f, 0.3f), new Color(0.95f, 0.78f, 0.35f) };
+            var fallen = new[] { new CraftTree.Litter(), new CraftTree.Litter(), new CraftTree.Litter() };
             for (int i = 0; i < 60; i++)
             {
                 Vector3 p = new Vector3(-113f + (float)rng.NextDouble() * 60f, 0.035f, -40f + (float)rng.NextDouble() * 31f);
-                kit.Deco(PrimitiveType.Sphere, p, new Vector3(0.3f, 0.01f, 0.18f), PatchworkAssets.Felt(leafCols[i % 3]), new Vector3(0f, i * 37f, 0f), wood);
+                fallen[i % 3].Add(p, Vector3.up, i * 37f, 0.32f);
+                fallen[(i + 1) % 3].Add(p + new Vector3(Mathf.Sin(i * 2.1f) * 0.7f, 0f, Mathf.Cos(i * 1.7f) * 0.7f), Vector3.up, i * 83f, 0.28f);
             }
+            for (int i = 0; i < 3; i++) fallen[i].Build(wood, "FallenLeaves", leafCols[i]);
 
             // Mossy stepping stones along the paths inside the wood.
             var mossStone = new[] { PatchworkAssets.Cobble(new Color(0.55f, 0.6f, 0.55f)), PatchworkAssets.Cobble(new Color(0.48f, 0.52f, 0.5f)) };
@@ -229,9 +232,9 @@ namespace Patchwork
                 Vector3 from = new Vector3(0f, h * (0.55f + k * 0.06f), 0f);
                 Vector3 to = from + Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 0.6f, 1.1f);
                 Rod(kit, from, to, bark, 0.08f, g);
-                kit.Deco(PrimitiveType.Sphere, to + Vector3.up * 0.2f, new Vector3(1.6f, 1.1f, 1.5f), PatchworkAssets.Felt(leaf[(k + (int)(h * 3f)) % leaf.Length]), new Vector3(0f, a, 0f), g);
+                CraftTree.Clump(g, to + Vector3.up * 0.2f, new Vector3(1.6f, 1.15f, 1.6f), leaf[(k + (int)(h * 3f)) % leaf.Length], k);
             }
-            kit.Deco(PrimitiveType.Sphere, new Vector3(0f, h * 0.9f, 0f), new Vector3(1.8f, 1.5f, 1.8f), PatchworkAssets.Felt(leaf[0]), default(Vector3), g);
+            CraftTree.Clump(g, new Vector3(0f, h * 0.9f, 0f), new Vector3(1.8f, 1.5f, 1.8f), leaf[0], 5);
             Trunk(g, 0.25f, h);
         }
 
@@ -555,6 +558,7 @@ namespace Patchwork
             }
             kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 7f, 0f), new Vector3(7.5f, 2.6f, 7.5f), PatchworkAssets.Felt(new Color(0.3f, 0.5f, 0.38f)), default(Vector3), g);
             kit.Deco(PrimitiveType.Sphere, new Vector3(0.8f, 7.8f, -0.5f), new Vector3(4.5f, 2f, 4.5f), PatchworkAssets.Felt(new Color(0.36f, 0.56f, 0.42f)), default(Vector3), g);
+            CraftTree.Coat(g, new[] { new CraftTree.Puff(new Vector3(0f, 7f, 0f), new Vector3(7.5f, 2.6f, 7.5f)), new CraftTree.Puff(new Vector3(0.8f, 7.8f, -0.5f), new Vector3(4.5f, 2f, 4.5f)) }, 420, 0.5f, new Color(0.38f, 0.6f, 0.44f), 21);
             // The weeping curtain of glowing strands.
             var strand = PatchworkAssets.Glow(new Color(0.55f, 0.95f, 0.7f), 0.55f);
             var leaf = PatchworkAssets.Felt(new Color(0.42f, 0.66f, 0.45f));

@@ -168,10 +168,23 @@ namespace Patchwork
             ripple.Setup(water.GetComponent<Renderer>().sharedMaterial);
         }
 
-        // A lollipop tree: a striped felt trunk and a big round knitted pompom.
-        static void PomTree(LevelKit kit, Vector3 feet, float height, Color leaves)
+        // A tree by the roadside: branches, knitted puffs and felt leaves (see CraftTree). The
+        // Pom-Pom Grove keeps the old lollipop kind: a striped trunk and one big pompom.
+        static void PomTree(LevelKit kit, Vector3 feet, float height, Color leaves, bool pompom = false)
         {
             var g = kit.Group("PomTree", feet);
+            if (pompom) Pompom(kit, g, feet, height, leaves);
+            else CraftTree.Grow(g, height, leaves, new Color(0.5f, 0.35f, 0.26f), Mathf.RoundToInt(feet.x * 7f + feet.z * 13f), Mathf.Abs(feet.y) < 0.01f);
+            var col = g.gameObject.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0f, height * 0.4f, 0f);
+            col.radius = 0.3f;
+            col.height = height * 0.8f;
+            AddJiggle(kit, g, feet + Vector3.up * 0.8f, new Vector3(1.7f, 1.8f, 1.7f), SfxId.Rustle, 0.25f);
+            ClearGrass(feet, 0.6f);
+        }
+
+        static void Pompom(LevelKit kit, Transform g, Vector3 feet, float height, Color leaves)
+        {
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, height * 0.3f, 0f), new Vector3(0.32f, height * 0.3f, 0.32f), PatchworkAssets.Wood(new Color(0.55f, 0.38f, 0.26f)), default(Vector3), g);
             for (int i = 0; i < 3; i++)
                 kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, height * (0.12f + i * 0.17f), 0f), new Vector3(0.34f, 0.05f, 0.34f), PatchworkAssets.Felt(LevelKit.Palette.Cream), default(Vector3), g);
@@ -183,12 +196,6 @@ namespace Patchwork
                 float a = i * 1.7f + feet.z;
                 kit.Deco(PrimitiveType.Sphere, new Vector3(Mathf.Cos(a) * r * 0.95f, height * 0.72f + Mathf.Sin(i * 2.1f) * r * 0.5f, Mathf.Sin(a) * r * 0.95f), Vector3.one * 0.22f, PatchworkAssets.Felt(FlowerColors[i % FlowerColors.Length]), default(Vector3), g);
             }
-            var col = g.gameObject.AddComponent<CapsuleCollider>();
-            col.center = new Vector3(0f, height * 0.4f, 0f);
-            col.radius = 0.3f;
-            col.height = height * 0.8f;
-            AddJiggle(kit, g, feet + Vector3.up * 0.8f, new Vector3(1.7f, 1.8f, 1.7f), SfxId.Rustle, 0.25f);
-            ClearGrass(feet, 0.6f);
         }
 
         // A clipped knitted hedge along a line, with the odd pompom flower in it.
@@ -1005,6 +1012,7 @@ namespace Patchwork
             // A pond with stones round it, a little jetty and two ducklings.
             Vector3 pond = new Vector3(14f, 0f, 74f);
             PondWater(kit, pond, 10f, 8f);
+            Koi.InPond(kit, pond, 0.05f, 3.9f, 3f, 3);
             // The stones round the edge keep everyone out of the pond (it's for the ducklings).
             for (int i = 0; i < 16; i++)
             {

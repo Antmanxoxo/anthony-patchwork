@@ -973,15 +973,18 @@ namespace Patchwork
             Color[] leaf = { new Color(0.45f, 0.68f, 0.4f), new Color(0.52f, 0.74f, 0.42f), new Color(0.4f, 0.62f, 0.38f) };
             Vector3[] puffs = { new Vector3(0f, 14.6f, 0f), new Vector3(-2.6f, 12.3f, -1.6f), new Vector3(-1.6f, 12.8f, 2.2f), new Vector3(1f, 13.4f, -3f), new Vector3(1.6f, 14f, 2.6f) };
             float[] size = { 7.5f, 4.6f, 4.2f, 4f, 4.2f };
+            var coat = new List<CraftTree.Puff>();
             for (int i = 0; i < puffs.Length; i++)
             {
                 kit.Deco(PrimitiveType.Sphere, t + puffs[i], new Vector3(size[i], size[i] * 0.7f, size[i]), PatchworkAssets.Knit(leaf[i % leaf.Length]), new Vector3(0f, i * 40f, 0f), g);
+                coat.Add(new CraftTree.Puff(t + puffs[i], new Vector3(size[i], size[i] * 0.7f, size[i])));
                 for (int b = 0; b < 4; b++)
                 {
                     Vector3 o = Quaternion.Euler(0f, b * 90f + i * 25f, 0f) * new Vector3(size[i] * 0.48f, size[i] * 0.12f, 0f);
                     kit.Deco(PrimitiveType.Sphere, t + puffs[i] + o, Vector3.one * 0.35f, PatchworkAssets.Felt(FlowerColors[(i + b) % FlowerColors.Length]), default(Vector3), g);
                 }
             }
+            CraftTree.Coat(g, coat, 900, 0.55f, leaf[1], 5);
             // A tyre swing hung from the deck's east edge.
             var swing = kit.Group("TyreSwing", deck + new Vector3(2.2f, deckY - 0.25f, 0f));
             swing.SetParent(g, true);

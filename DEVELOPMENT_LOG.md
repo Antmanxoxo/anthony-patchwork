@@ -52,6 +52,19 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 - Shop signs show a proper painted picture on a wooden board: a loaf, a teacup, a spool, a top hat, dye, a clock or a ball. The gold trim used to cover the whole board, and some pictures stuck out through it sideways.
 - The helter-skelter's slide is one smooth ribbon with an unbroken red lip, not separate boards with gaps.
 
+### Real trees, tiled roofs and koi
+
+- Trees are grown now instead of being balls on sticks: branches that fork and bend, a trunk that
+  spreads into roots, knitted puffs covered in cut-out felt leaves. Pale trees are in blossom with a
+  few petals on the grass underneath. The Pom-Pom Grove keeps its pompoms.
+- The Lookout Oak, the giant oaks, the hollow oak, the willow, the pear tree and the birches all have
+  leaves too, and the fallen leaves on the hill are leaf shaped instead of little rectangles.
+- Every shingled roof has real overlapping round tiles, ridge caps and wooden boards on the ends.
+- Ivy on houses is climbing stems with leaves instead of loose green ovals.
+- Felt koi swim in the ponds, the canal and the south river. The canal and rivers are a bit clearer.
+- Faint shafts of light in the Whispering Wood and the birches, petal shaped petals on the breeze,
+  and slightly deeper contact shadows.
+
 ## December 14, 2026
 
 ### Less reading in the museum

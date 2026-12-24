@@ -37,6 +37,8 @@ namespace Patchwork
             PodTheme.ResetStatics();
             CollectibleTheme.ResetStatics();
             TownKit.ResetStatics();
+            CraftTree.ResetStatics();
+            Koi.ResetStatics();
             PodLaunch.ResetStatics();
             PodDecor.ResetStatics();
             TapeBall.ResetStatics();

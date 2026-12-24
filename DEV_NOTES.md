@@ -1101,6 +1101,15 @@ Stuff I need to remember about how Patchwork is put together.
 - ShopSign (TownKit.cs): pictures are built from flat pieces with `piece(shape, along, up, wide, tall, material)`.
 - HelterSkelter: the slide you see is HelterRibbon and HelterLip; what you stand on is the hidden HelterSlide boxes under it.
 
+- `CraftTree.cs` grows the trees (space colonization) once, 6 leafy + 6 blossom shapes, and shares them;
+  `Grow` = a whole tree, `Coat` = leaves over hand-built crowns, `Clump` = one small ball of leaves,
+  `Ivy` = climbing stems, `Litter` = leaves on the ground. Leaves share the crown's rounded normals so
+  the ink outline doesn't scribble over them; keep that if the leaf shape ever changes.
+- `TownKit.GableRoof` lays real tiles (`RoofTiles`) when the roof material is a Shingle. The collider is
+  still the plain wedge underneath.
+- `Koi.cs` puts fish in water: `InPond`, `InCanal`, `InRiver`. They use the museum's `FishSwim`.
+- Contact shadows (SSAO) are in `Settings/PC_Renderer.asset`: intensity 0.5, radius 0.4 (were 0.4, 0.3).
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

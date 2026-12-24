@@ -113,6 +113,7 @@ namespace Patchwork
         static void PaperBoatPond(LevelKit kit, Vector3 c)
         {
             PondWater(kit, c, 15f, 13f);
+            Koi.InPond(kit, c, 0.05f, 6.4f, 5.4f, 5);
             kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.012f, new Vector3(16f, 0.02f, 14f), PatchworkAssets.Felt(new Color(0.85f, 0.78f, 0.6f)));
             for (int k = 0; k < 32; k++)
             {
@@ -286,7 +287,7 @@ namespace Patchwork
                 float a = i * Mathf.PI * 2f / trees.Length + 0.3f;
                 float r = i % 2 == 0 ? 7.5f : 5f;
                 trees[i] = c + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
-                PomTree(kit, trees[i], 5.5f + (i % 3), pastel[i % pastel.Length]);
+                PomTree(kit, trees[i], 5.5f + (i % 3), pastel[i % pastel.Length], true);
             }
             // A rope swing hanging from a branch between two trees.
             Vector3 sw = c + new Vector3(0f, 0f, 2.5f);

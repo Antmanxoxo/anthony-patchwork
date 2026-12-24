@@ -81,6 +81,16 @@ namespace Patchwork
             return Get("felt", color, t.Albedo, 0.02f, Color.black, t.Normal, 0.9f);
         }
 
+        // Cut-out felt seen from both sides (leaves, petals).
+        public static Material Leaf(Color color)
+        {
+            EnsureInit();
+            var t = PatchworkTextures.Felt;
+            var m = Get("leaf", color, t.Albedo, 0.02f, Color.black, t.Normal, 0.5f);
+            m.SetFloat("_Cull", 0f);
+            return m;
+        }
+
         // Wound yarn (balls of yarn, strings, ropes).
         public static Material Yarn(Color color)
         {

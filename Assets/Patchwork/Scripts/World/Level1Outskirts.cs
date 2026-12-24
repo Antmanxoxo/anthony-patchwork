@@ -131,6 +131,18 @@ namespace Patchwork
             }
             Take(HollowTree, 8f);
             ClearGrass(HollowTree, 5f);
+            // Soft shafts of light slanting down through the branches, here and among the
+            // birches. (They come from where the sun is. Faint and nearly still: for mood, not dazzle.)
+            Vector3[] shafts =
+            {
+                new Vector3(-82f, 0f, -85f), new Vector3(-90f, 0f, -88f), new Vector3(-94f, 0f, -95f), new Vector3(-104f, 0f, -90f), new Vector3(-86f, 0f, -100f),
+                new Vector3(-92f, 0f, -29f), new Vector3(-101f, 0f, -35f), new Vector3(-83f, 0f, -24f), new Vector3(-106f, 0f, -24f)
+            };
+            for (int i = 0; i < shafts.Length; i++)
+            {
+                Vector3 foot = shafts[i];
+                LightBeam.Make(wood, foot + new Vector3(6.3f, 14f, -9f), foot, 2.4f + i % 3 * 0.8f, new Color(1f, 0.9f, 0.66f), 0.28f).Shimmer = 0.04f;
+            }
 
             // The gate: two crooked posts, a sagging crossbar, a hanging lantern and a sign with
             // painted eyes. Pumpkins with glowing faces either side.
@@ -388,13 +400,17 @@ namespace Patchwork
                 Rod(kit, new Vector3(0f, h * 0.62f, 0f), Quaternion.Euler(0f, ang + 20f, 0f) * new Vector3(0f, h * 0.8f, 3.2f), bark, 0.4f, g);
             }
             Color[] crown = { new Color(0.12f, 0.2f, 0.22f), new Color(0.15f, 0.22f, 0.28f), new Color(0.1f, 0.17f, 0.2f) };
+            var coat = new List<CraftTree.Puff>();
             for (int k = 0; k < 4; k++)
             {
                 float ang = k * 90f + 45f;
                 Vector3 p = new Vector3(0f, h * 0.86f + (k % 2) * 0.8f, 0f) + Quaternion.Euler(0f, ang, 0f) * new Vector3(0f, 0f, 2.6f);
                 kit.Deco(PrimitiveType.Sphere, p, new Vector3(6f, 3.2f, 5.4f), PatchworkAssets.Felt(crown[k % crown.Length]), new Vector3(0f, ang, 0f), g);
+                coat.Add(new CraftTree.Puff(p, new Vector3(5.6f, 3.2f, 5.6f)));
             }
             kit.Deco(PrimitiveType.Sphere, new Vector3(0f, h * 0.95f, 0f), new Vector3(7f, 3.6f, 7f), PatchworkAssets.Felt(crown[0]), default(Vector3), g);
+            coat.Add(new CraftTree.Puff(new Vector3(0f, h * 0.95f, 0f), new Vector3(7f, 3.6f, 7f)));
+            CraftTree.Coat(g, coat, 520, 0.72f, new Color(0.19f, 0.31f, 0.31f), Mathf.RoundToInt(feet.x * 3f + feet.z));
             Trunk(g, 0.85f, h);
         }
 
@@ -595,12 +611,15 @@ namespace Patchwork
             turn.Amount = 30f;
             turn.Speed = 0.5f;
             // Branches and a dark crown, and a little lantern hung by the door.
+            var coat = new List<CraftTree.Puff>();
             for (int k = 0; k < 5; k++)
             {
                 float a = k * 72f + 20f;
                 Rod(kit, new Vector3(0f, 8.6f, 0f), Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 11.5f, 4.5f), bark, 0.6f, g);
                 kit.Deco(PrimitiveType.Sphere, Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 12f, 4.8f), new Vector3(6f, 3f, 5f), PatchworkAssets.Felt(new Color(0.12f, 0.2f, 0.22f)), new Vector3(0f, a, 0f), g);
+                coat.Add(new CraftTree.Puff(Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 12f, 4.8f), new Vector3(5.4f, 3f, 5.4f)));
             }
+            CraftTree.Coat(g, coat, 620, 0.68f, new Color(0.17f, 0.29f, 0.31f), 31);
             kit.Deco(PrimitiveType.Sphere, new Vector3(1.9f, 3f, 2.3f), new Vector3(0.36f, 0.48f, 0.36f), PatchworkAssets.Glow(new Color(0.55f, 1f, 0.85f), 1.6f), default(Vector3), g);
             TownKit.Solid(kit, c + Vector3.up * 5f, new Vector3(4.6f, 10f, 4.6f), yaw);
 
@@ -693,13 +712,7 @@ namespace Patchwork
         {
             var g = kit.Group("ButtonTree", feet);
             g.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, 0f);
-            kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, h * 0.28f, 0f), new Vector3(0.45f, h * 0.28f, 0.45f), PatchworkAssets.Wood(new Color(0.55f, 0.38f, 0.26f)), default(Vector3), g);
-            for (int s = -1; s <= 1; s += 2)
-                Rod(kit, new Vector3(0f, h * 0.45f, 0f), new Vector3(s * 0.8f, h * 0.62f, 0.1f), PatchworkAssets.Wood(new Color(0.55f, 0.38f, 0.26f)), 0.2f, g);
-            var knit = PatchworkAssets.Knit(leaf);
-            kit.Deco(PrimitiveType.Sphere, new Vector3(0f, h * 0.72f, 0f), new Vector3(h * 0.62f, h * 0.5f, h * 0.62f), knit, default(Vector3), g);
-            kit.Deco(PrimitiveType.Sphere, new Vector3(h * 0.22f, h * 0.82f, 0.2f), Vector3.one * h * 0.32f, PatchworkAssets.Knit(Color.Lerp(leaf, Color.white, 0.15f)), default(Vector3), g);
-            kit.Deco(PrimitiveType.Sphere, new Vector3(-h * 0.2f, h * 0.78f, -0.3f), Vector3.one * h * 0.3f, knit, default(Vector3), g);
+            CraftTree.Grow(g, h, leaf, new Color(0.55f, 0.38f, 0.26f), Mathf.RoundToInt(feet.x * 7f + feet.z * 13f));
             // Buttons hanging on little threads round the bottom of the crown.
             var thread = PatchworkAssets.Yarn(new Color(0.95f, 0.92f, 0.85f));
             for (int k = 0; k < 7; k++)
@@ -1006,6 +1019,7 @@ namespace Patchwork
             var rng = new System.Random(77);
             // The pond: satin water in a ring of pebbles.
             PondWater(kit, pond, 14f, 11f);
+            Koi.InPond(kit, pond, 0.05f, 5.8f, 4.4f, 4);
             kit.Deco(PrimitiveType.Cylinder, pond + Vector3.up * 0.012f, new Vector3(15f, 0.02f, 12f), PatchworkAssets.Felt(new Color(0.55f, 0.48f, 0.4f)));
             for (int k = 0; k < 30; k++)
             {

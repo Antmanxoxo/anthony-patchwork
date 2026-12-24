@@ -261,7 +261,7 @@ namespace Patchwork
                     drift.Setup(mat);
                 }
             };
-            strip("WaterSurface", surface - 0.02f, 0.7f, PatchworkAssets.CraftWater(0.86f, Vector2.one), true);
+            strip("WaterSurface", surface - 0.02f, 0.7f, PatchworkAssets.CraftWater(0.79f, Vector2.one), true);
             strip("WaterDepth", surface - 0.9f, 0.1f, PatchworkAssets.Bubble(new Color(0.12f, 0.3f, 0.6f, 0.5f)), false);
 
             // Lace foam scallops along both shores.
@@ -331,6 +331,7 @@ namespace Patchwork
                 bed.Build(kit.Group("RiverBed", Vector3.zero), "DeepBed", deepBed);
             }
             RibbonWater(kit, "RiverWeftSouth", RiverSouth, RiverHalfWidth, CanalSurface, RiverBed - 0.2f, new Vector2(0.01f, -0.06f));
+            Koi.InRiver(kit, RiverSouth, CanalSurface);
             RibbonWater(kit, "RiverWeftNorth", RiverNorth, RiverHalfWidth, CanalSurface, RiverBed - 0.2f, new Vector2(0.01f, 0.06f));
             // Stone headwalls where the canal's quays end and the soft banks begin, under the water gates.
             var stone = PatchworkAssets.Cobble(TownKit.Stone);

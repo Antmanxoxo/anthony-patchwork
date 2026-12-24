@@ -108,7 +108,110 @@ namespace Patchwork
             mb.Tri(1, a1, b1, r1, Vector3.right, new Vector2(-W / uvs, 0f), new Vector2(W / uvs, 0f), new Vector2(0f, rise / uvs));
             mb.Tri(1, a0, a1, b1, Vector3.down, Vector2.zero, Vector2.right, Vector2.one);
             mb.Tri(1, a0, b1, b0, Vector3.down, Vector2.zero, Vector2.one, Vector2.up);
-            return MeshObject(kit, "Roof", eaveCenter, yaw, mb.Make("GableRoof"), new[] { roof, gable }, true);
+            bool tiled = roof.name.StartsWith("PW_shingle");
+            Color c = tiled ? roof.GetColor("_BaseColor") : Color.white;
+            // (Under real tiles the slope itself is only seen in the cracks between them.)
+            var under = tiled ? PatchworkAssets.Felt(Color.Lerp(c, new Color(0.1f, 0.07f, 0.1f), 0.6f)) : roof;
+            var made = MeshObject(kit, "Roof", eaveCenter, yaw, mb.Make("GableRoof"), new[] { under, gable }, true);
+            if (tiled) RoofTiles(made, L, W, rise, c);
+            return made;
+        }
+
+        // Felt tiles in overlapping rows, each cut round at the bottom and lifted a little there,
+        // with a row of round caps along the ridge and a wooden board up each end.
+        static void RoofTiles(Transform roof, float L, float W, float rise, Color colour)
+        {
+            float slope = Mathf.Sqrt(W * W + rise * rise);
+            float size = Mathf.Clamp(slope / 8f, 0.28f, 0.6f);
+            int rows = Mathf.Max(2, Mathf.RoundToInt(slope / (size * 0.95f)));
+            int cols = Mathf.Max(2, Mathf.RoundToInt(L * 2f / size));
+            float rowH = slope / rows, tileW = L * 2f / cols, thick = size * 0.1f;
+            var tiles = new MeshBuild(2);
+            var rng = new System.Random(Mathf.RoundToInt(roof.position.x * 17f + roof.position.z * 5f));
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector3 eave = new Vector3(0f, 0f, side * W), up = new Vector3(0f, rise, -side * W) / slope, face = new Vector3(0f, W, side * rise) / slope;
+                System.Func<float, float, float, Vector3> at = (x, s, lift) => eave + Vector3.right * Mathf.Clamp(x, -L, L) + up * s + face * lift;
+                for (int k = 0; k < rows; k++)
+                    for (int c = 0; c <= cols; c++)
+                    {
+                        float x = -L + (c + (k % 2 == 0 ? 0.5f : 0f)) * tileW;
+                        if (x - tileW * 0.5f > L - 0.02f) continue;
+                        float s0 = k * rowH - 0.08f, s1 = Mathf.Min(slope, (k + 1) * rowH + rowH * 0.45f);
+                        int shade = rng.Next(5) == 0 ? 1 : 0;
+                        float jog = (float)(rng.NextDouble() - 0.5) * 0.03f;
+                        const int Cuts = 6;
+                        var low = new Vector3[Cuts + 1];
+                        var dir = new Vector3[Cuts + 1];
+                        for (int i = 0; i <= Cuts; i++)
+                        {
+                            float q = -Mathf.Cos(i / (float)Cuts * Mathf.PI), drop = Mathf.Sqrt(Mathf.Max(0f, 1f - q * q));
+                            low[i] = at(x + q * tileW * 0.485f, s0 + jog + (1f - drop) * rowH * 0.62f, thick * 1.3f);
+                            dir[i] = (-up * (0.35f + drop) + Vector3.right * q).normalized;
+                        }
+                        Vector3 topL = at(x - tileW * 0.485f, s1, thick * 0.35f), topR = at(x + tileW * 0.485f, s1, thick * 0.35f);
+                        System.Func<Vector3, Vector2> uv = p => new Vector2(p.x, Vector3.Dot(p - eave, up)) * 0.6f;
+                        for (int i = 0; i < Cuts; i++)
+                        {
+                            Vector3 a = low[i], b = low[i + 1];
+                            tiles.Tri(shade, a, b, i < Cuts / 2 ? topL : topR, face, uv(a), uv(b), uv(i < Cuts / 2 ? topL : topR));
+                            Vector3 rim = (dir[i] + dir[i + 1]).normalized, down = -face * thick * 1.25f;
+                            tiles.Tri(shade, a, b, b + down, rim, uv(a), uv(b), uv(b));
+                            tiles.Tri(shade, a, b + down, a + down, rim, uv(a), uv(b), uv(a));
+                        }
+                        tiles.Tri(shade, low[Cuts / 2], topL, topR, face, uv(low[Cuts / 2]), uv(topL), uv(topR));
+                    }
+            }
+            // The ridge.
+            int caps = Mathf.Max(2, Mathf.RoundToInt(L * 2f / (size * 1.3f)));
+            float capL = L * 2f / caps, capR = size * 0.24f;
+            for (int k = 0; k < caps; k++)
+            {
+                float x0 = -L + k * capL, x1 = x0 + capL * 1.06f;
+                for (int i = 0; i < 6; i++)
+                {
+                    System.Func<float, float, float, Vector3> p = (x, a, r) => new Vector3(Mathf.Min(x, L + 0.03f), rise - capR * 0.35f + Mathf.Sin(a) * r, Mathf.Cos(a) * r);
+                    float a0 = Mathf.Lerp(-0.35f, Mathf.PI + 0.35f, i / 6f), a1 = Mathf.Lerp(-0.35f, Mathf.PI + 0.35f, (i + 1) / 6f), am = (a0 + a1) * 0.5f;
+                    Vector3 n = new Vector3(0f, Mathf.Sin(am), Mathf.Cos(am));
+                    Vector3 a = p(x0, a0, capR * 0.9f), b = p(x1, a0, capR * 1.12f), d = p(x0, a1, capR * 0.9f), e = p(x1, a1, capR * 1.12f), mid = new Vector3(e.x, rise - capR * 0.35f, 0f);
+                    tiles.Tri(k % 2, a, b, e, n, a * 0.6f, b * 0.6f, e * 0.6f);
+                    tiles.Tri(k % 2, a, e, d, n, a * 0.6f, e * 0.6f, d * 0.6f);
+                    tiles.Tri(k % 2, b, e, mid, Vector3.right, b * 0.6f, e * 0.6f, mid * 0.6f);
+                }
+            }
+            RoofPart(roof, "RoofTiles", tiles.Make("RoofTiles"), PatchworkAssets.Felt(colour), PatchworkAssets.Felt(Color.Lerp(colour, new Color(1f, 0.92f, 0.82f), 0.14f)));
+            if (L < 1.5f) return;
+            // The boards up each end.
+            var boards = new MeshBuild(1);
+            for (int end = -1; end <= 1; end += 2)
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector3 lo = new Vector3(end * L, -0.1f, side * (W + 0.06f)), hi = new Vector3(end * L, rise + 0.02f, 0f), up = new Vector3(0f, W, side * rise) / slope;
+                    float x0 = end * 0.01f, x1 = end * 0.1f;
+                    Vector3 a = lo + up * 0.1f, b = hi + up * 0.1f, c = hi - up * 0.2f, d = lo - up * 0.2f;
+                    Vector3 o0 = Vector3.right * x0, o1 = Vector3.right * x1;
+                    System.Action<Vector3, Vector3, Vector3, Vector3, Vector3> quad = (p, q, r, s, n) =>
+                    {
+                        Vector2 u0 = Vector2.zero, u1 = new Vector2(0f, slope * 0.5f), u2 = new Vector2(0.3f, slope * 0.5f), u3 = new Vector2(0.3f, 0f);
+                        boards.Tri(0, p, q, r, n, u0, u1, u2);
+                        boards.Tri(0, p, r, s, n, u0, u2, u3);
+                    };
+                    quad(a + o1, b + o1, c + o1, d + o1, Vector3.right * end);
+                    quad(a + o0, b + o0, c + o0, d + o0, Vector3.left * end);
+                    quad(a + o0, b + o0, b + o1, a + o1, up);
+                    quad(d + o0, c + o0, c + o1, d + o1, -up);
+                    quad(a + o0, a + o1, d + o1, d + o0, new Vector3(0f, -0.4f, side).normalized);
+                }
+            RoofPart(roof, "RoofBoards", boards.Make("RoofBoards"), PatchworkAssets.Wood(DarkWood));
+        }
+
+        static void RoofPart(Transform roof, string name, Mesh mesh, params Material[] mats)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(roof, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterials = mats;
+            go.AddComponent<OwnedMesh>().Mesh = mesh;
         }
 
         // ------------------------------------------------------------------ Houses
@@ -210,14 +313,8 @@ namespace Patchwork
             if (seed % 3 == 0)
             {
                 Color[] greens = { new Color(0.4f, 0.62f, 0.38f), new Color(0.5f, 0.7f, 0.42f), new Color(0.34f, 0.55f, 0.36f) };
-                float ex = (seed % 2 == 0 ? -1f : 1f) * (w * 0.5f + 0.1f);
-                for (int i = 0; i < 26; i++)
-                {
-                    float t = i / 26f;
-                    float iz = Mathf.Sin(seed * 1.7f + i * 0.9f) * d * 0.32f * (0.4f + t);
-                    float iy = 0.5f + t * (h - 1.2f) + Mathf.Sin(i * 2.3f) * 0.2f;
-                    kit.Deco(PrimitiveType.Sphere, W(ex, iy, iz), new Vector3(0.14f, 0.5f, 0.6f), PatchworkAssets.Felt(greens[i % 3]), new Vector3(Mathf.Sin(i * 1.3f) * 30f, yaw, 0f));
-                }
+                float ex = seed % 2 == 0 ? -1f : 1f;
+                CraftTree.Ivy(kit.Root, W(ex * w * 0.5f, 0f, 0f), r * Vector3.forward, r * new Vector3(ex, 0f, 0f), d - 0.4f, h - 0.4f, seed, greens[seed % 3 == 0 ? (seed / 3) % 3 : 0]);
             }
             if (chimney != 0)
             {

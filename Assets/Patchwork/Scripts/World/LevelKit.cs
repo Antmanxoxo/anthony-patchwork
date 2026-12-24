@@ -253,11 +253,7 @@ namespace Patchwork
         public void YarnTree(Vector3 basePos, float height, Color leaves)
         {
             var g = Group("YarnTree", basePos);
-            Deco(PrimitiveType.Cylinder, new Vector3(0f, height * 0.3f, 0f), new Vector3(0.35f, height * 0.3f, 0.35f), PatchworkAssets.Yarn(Palette.Walnut), default(Vector3), g);
-            var leaf = PatchworkAssets.Yarn(leaves);
-            Deco(PrimitiveType.Sphere, new Vector3(0f, height * 0.75f, 0f), Vector3.one * height * 0.55f, leaf, default(Vector3), g);
-            Deco(PrimitiveType.Sphere, new Vector3(height * 0.22f, height * 0.62f, 0.1f), Vector3.one * height * 0.38f, leaf, default(Vector3), g);
-            Deco(PrimitiveType.Sphere, new Vector3(-height * 0.2f, height * 0.66f, -0.1f), Vector3.one * height * 0.36f, leaf, default(Vector3), g);
+            CraftTree.Grow(g, height, leaves, Palette.Walnut, Mathf.RoundToInt(basePos.x * 7f + basePos.z * 13f), Mathf.Abs(basePos.y) < 0.01f);
             var col = g.gameObject.AddComponent<CapsuleCollider>();
             col.center = new Vector3(0f, height * 0.5f, 0f);
             col.radius = 0.25f;
