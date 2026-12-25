@@ -234,18 +234,6 @@ namespace Patchwork
             Cobweb(kit, new Vector3(-90f, 2.2f, -103.5f), 1.4f, 120f);
             LostTeddy(kit, new Vector3(-88.6f, 0f, -98.5f), 210f);
             SprungJack(kit, new Vector3(-104.5f, 0f, -92f), 60f);
-            var fog = PatchworkAssets.Bubble(new Color(0.85f, 0.9f, 1f, 0.05f));
-            for (int i = 0; i < 7; i++)
-            {
-                Vector3 p = new Vector3(-108f + i % 3 * 12f + (float)rng.NextDouble() * 4f, 0.35f, -108f + i / 3 * 13f + (float)rng.NextDouble() * 4f);
-                // (Four thin layers, each smaller than the last, so it fades out instead of having an edge.)
-                for (int k = 0; k < 4; k++)
-                {
-                    float w = 1.15f - k * 0.24f;
-                    var f = kit.Deco(PrimitiveType.Sphere, p + Vector3.up * k * 0.05f, new Vector3(11f * w, 0.5f + k * 0.16f, 9f * w), fog, new Vector3(0f, i * 30f + k * 17f, 0f), wood);
-                    f.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                }
-            }
 
             // (Its sounds come from the level's area sounds: see AreaSounds.)
         }

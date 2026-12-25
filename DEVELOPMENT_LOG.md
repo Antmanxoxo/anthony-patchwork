@@ -11,6 +11,7 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
   middle of one puts the horses and knights back where they belong.
 - The horse says why when it can't be ridden (a race is running), a draw has its own words, and hits
   only score points until that rival has been beaten.
+- Took the low fog out of the Whispering Wood: it showed up as pale rings on the ground.
 
 ## December 23, 2026
 
