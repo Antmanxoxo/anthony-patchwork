@@ -52,6 +52,8 @@ namespace Patchwork
             XyloKey.AnyStruck = null;
             PatchModel.CurrentFace = PatchModel.Face.Happy;
             PatchModel.Riding = false;
+            PatchModel.RideSpeed = 0f;
+            PatchModel.RideGrip = null;
             YarnHorse.ResetStatics();
             JoustGame.ResetStatics();
         }

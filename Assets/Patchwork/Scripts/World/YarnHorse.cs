@@ -11,7 +11,7 @@ namespace Patchwork
         public static YarnHorse Ridden { get; private set; }
         public static void ResetStatics() { Ridden = null; }
 
-        public const float BackHeight = 1.02f;
+        public const float BackHeight = 1.5f;   // the top of the blanket
         const float RideBoost = 0.9f;   // +90% speed
 
         public Vector3 Home;
@@ -143,6 +143,14 @@ namespace Patchwork
                 }
             }
             Animate(speed, m.Grounded, dt);
+            Carry(rider, speed);
+        }
+
+        // Patch goes up and down with the horse's back, and leans into a gallop.
+        public void Carry(PatchworkPlayer p, float speed)
+        {
+            p.Visuals.RideBob = Body != null ? Body.localPosition.y : 0f;
+            PatchModel.RideSpeed = Mathf.MoveTowards(PatchModel.RideSpeed, Mathf.Clamp01((speed - 2f) / 10f), Time.deltaTime * 3f);
         }
 
         void Roam(PatchworkGame game, float dt)
@@ -200,7 +208,7 @@ namespace Patchwork
         {
             idleT += dt;
             float gait = Mathf.Clamp01(speed / 10f);
-            phase += dt * (speed > 0.2f ? Mathf.Lerp(6f, 14f, gait) : 0f);
+            phase += dt * (speed > 0.2f ? Mathf.Lerp(6f, 14f, gait) + Mathf.Clamp(speed - 10f, 0f, 8f) * 0.7f : 0f);
             float swing = speed > 0.2f ? Mathf.Lerp(22f, 40f, gait) : 0f;
             if (Legs != null)
             {

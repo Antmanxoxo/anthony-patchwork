@@ -4,7 +4,8 @@ using UnityEngine;
 namespace Patchwork
 {
     // The joust at the Lists. Hop on the waiting horse and ride three passes against a rival:
-    //   - spur on in time with the hoofbeats (Jump) to build up speed;
+    //   - spur on in time with the hoofbeats (Jump): four stamps on the spot to get up steam,
+    //     then both horses fly at each other flat out;
     //   - steer the lance (stick, WASD or mouse) onto the target on their shield, which won't
     //     keep still, and keep it there until you meet.
     // Dead centre at full gallop knocks them clean off their horse (3 points), a good hit breaks
@@ -49,6 +50,7 @@ namespace Patchwork
         enum State { Idle, Brief, Ready, Charge, Hit, Final }
         State state;
         const float MyStart = -23.5f, TheirStart = 22f, MyMeet = -1.6f, TheirMeet = 1f, LaneZ = 1.3f, Beat = 0.6f;
+        const float WindUp = Beat * 4f;   // stamping on the spot, getting up steam, before they're off
         const float Bull = 0.17f, Good = 0.4f, Scrape = 0.72f;
 
         float t, myX, theirX, ride, power, speed, slow = 1f, couch, cheer, fanT;
@@ -58,7 +60,7 @@ namespace Patchwork
         string tapWord = "", shout = "", subShout = "";
         Color tapCol, shoutCol;
         float shoutAge = 99f;
-        bool wanted, won, feinted, unhorsed, landed, revealed;
+        bool away, wanted, won, feinted, unhorsed, landed, revealed;
         Vector3 knightHome, thrownFrom;
         readonly List<Vector3> fanHomes = new List<Vector3>();
 
@@ -118,6 +120,7 @@ namespace Patchwork
             p.Motor.Velocity = Vector3.zero;
             p.Visuals.RideHeight = YarnHorse.BackHeight;
             PatchModel.Riding = true;
+            PatchModel.RideGrip = Lance;
             Sfx.PlayPitched(SfxId.Neigh, 0.3f, Mine.Pitch);
             FxBurst.Spawn(FxBurst.Kind.Puff, Mine.transform.position + Vector3.up * 0.6f, Color.white);
             NewBout(NextRival());
@@ -142,7 +145,7 @@ namespace Patchwork
         {
             ride = 0f; power = 0.15f; speed = 0f; slow = 1f; couch = 0f; wobble = 0f;
             myX = MyStart; theirX = TheirStart;
-            unhorsed = false; landed = false; revealed = false; feinted = false; feint = 0f;
+            away = false; unhorsed = false; landed = false; revealed = false; feinted = false; feint = 0f;
             beatClock = 0f; beatNow = 0; tappedBeat = -1; counted = -1;
             tapWord = "";
             aim = new Vector2(Random.Range(-0.7f, 0.7f), Random.value < 0.5f ? -0.75f : 0.75f);
@@ -173,6 +176,8 @@ namespace Patchwork
             if (current == this) current = null;
             state = State.Idle;
             PatchModel.Riding = false;
+            PatchModel.RideSpeed = 0f;
+            PatchModel.RideGrip = null;
             foreach (var n in Standing) if (n != null) n.gameObject.SetActive(true);
             var game = PatchworkGame.Instance;
             if (game != null && game.Player != null)
@@ -184,6 +189,7 @@ namespace Patchwork
             if (game != null && game.CameraRig != null)
             {
                 game.CameraRig.Rumble = 0f;
+                Widen(game, 0f);
                 game.CameraRig.Showcase = false;
                 if (tidy) { game.CameraRig.SnapShowcase(); game.CameraRig.SnapBehind(60f); }
             }
@@ -242,8 +248,10 @@ namespace Patchwork
             }
 
             bool moving = state == State.Charge || state == State.Hit;
-            Mine.Gallop(moving ? speed * slow + 0.3f : 0f, dt);
-            Theirs.Gallop(moving ? speed * slow + 0.3f : 0f, dt);
+            float legs = !moving ? 0f : state == State.Charge && t < WindUp ? 2.5f + power * 6f : speed * slow + 0.3f;
+            Mine.Gallop(legs, dt);
+            Theirs.Gallop(legs, dt);
+            Mine.Carry(game.Player, moving ? speed * slow : 0f);
             Place(false);
             game.Player.Motor.ExternalControl = true;
             game.Player.Motor.Teleport(MySpot(), 90f);
@@ -265,7 +273,7 @@ namespace Patchwork
             }
             if (n >= 3)
             {
-                Shout("RIDE!", "", new Color(1f, 0.82f, 0.3f));
+                Shout("SPUR ON!", "", new Color(1f, 0.82f, 0.3f));
                 Sfx.PlayPitched(SfxId.Neigh, 0.3f, Mine.Pitch);
                 Sfx.Play(SfxId.PrizeFanfare, 0.25f);
                 cheer = Mathf.Max(cheer, 1f);
@@ -284,6 +292,7 @@ namespace Patchwork
             {
                 beatNow = Mathf.FloorToInt(beatClock / Beat);
                 Sfx.PlayPitched(SfxId.Clop, 0.34f, 0.85f + power * 0.35f);
+                FxBurst.Spawn(FxBurst.Kind.Puff, MySpot() + new Vector3(-0.7f, 0.15f, 0f), Dust);
                 if (tappedBeat < beatNow - 1 && beatNow > 1) power = Mathf.Max(0.1f, power - 0.03f);
             }
             if (tap && near > 0)
@@ -294,14 +303,28 @@ namespace Patchwork
                 tappedBeat = near;
             }
             power = Mathf.Clamp01(power + dt * 0.02f);
-            speed = Mathf.Lerp(3f, 6.4f, power) * Mathf.SmoothStep(0.25f, 1f, Mathf.Clamp01(t / 0.9f));
+            float run = t - WindUp;
+            if (run >= 0f && !away)
+            {
+                away = true;
+                Shout("CHARGE!", "", new Color(1f, 0.82f, 0.3f));
+                Sfx.PlayPitched(SfxId.Neigh, 0.35f, Mine.Pitch * 1.1f);
+                Sfx.Play(SfxId.Whoosh, 0.6f);
+                game.CameraRig.Kick(0.5f);
+                Haptics.Pulse(0.5f, 0.6f, 0.2f);
+                cheer = Mathf.Max(cheer, 2.5f);
+                FxBurst.Spawn(FxBurst.Kind.Puff, MySpot() + new Vector3(-1f, 0.3f, 0f), Dust);
+                FxBurst.Spawn(FxBurst.Kind.Puff, TheirSpot() + new Vector3(1f, 0.3f, 0f), Dust);
+            }
+            // Each of them: so they close at twice this.
+            speed = run < 0f ? 0f : Mathf.Lerp(9f, 16f, power) * Mathf.SmoothStep(0.25f, 1f, Mathf.Clamp01(run / 0.45f));
             ride = Mathf.Min(1f, ride + speed * dt / (MyMeet - MyStart));
             myX = Mathf.Lerp(MyStart, MyMeet, ride);
             theirX = Mathf.Lerp(TheirStart, TheirMeet, ride);
-            couch = Mathf.MoveTowards(couch, 1f, dt * 1.6f);
+            couch = Mathf.MoveTowards(couch, run > -0.6f ? 1f : 0f, dt * 1.8f);
 
             // Their shield never quite keeps still (and Sir Thimble's jumps at the last moment).
-            if (r.Feints && !feinted && ride > 0.58f)
+            if (r.Feints && !feinted && ride > 0.3f)
             {
                 feinted = true;
                 starFrom = starHome;
@@ -335,6 +358,8 @@ namespace Patchwork
             tapFlash = 1f;
             power = Mathf.Clamp01(power + gain);
         }
+
+        static readonly Color Dust = new Color(0.93f, 0.86f, 0.68f);
 
         // Where the point of the lance really is, jogging and all.
         Vector2 Point()
@@ -403,7 +428,7 @@ namespace Patchwork
             slow = Mathf.MoveTowards(slow, 1f, dt * (t < 0.7f ? 0.15f : 1.6f));
             // On down the lane, pulling up before the end.
             float left = 14.5f - myX;
-            speed = Mathf.Min(speed, 0.4f + Mathf.Max(0f, left) * 1.1f);
+            speed = Mathf.Min(speed, 0.4f + Mathf.Max(0f, left) * 1.4f);
             myX = Mathf.Min(14.5f, myX + speed * slow * dt);
             theirX = Mathf.Max(-14.5f, theirX - speed * slow * dt);
             couch = Mathf.MoveTowards(couch, 0f, dt * (t > 0.6f ? 1.5f : 0f));
@@ -479,7 +504,7 @@ namespace Patchwork
             // Both are held on the side nearest the barrier: pointing at the sky until the charge.
             float k = Mathf.SmoothStep(0f, 1f, couch);
             Vector2 p = Point();
-            Vector3 grip = Mine.Body.TransformPoint(new Vector3(-0.5f, 1.72f, 0.2f));
+            Vector3 grip = Mine.Body.TransformPoint(new Vector3(-0.44f, 1.82f, 0.2f));
             Vector3 to = Shield.position + new Vector3(0f, p.y * 0.4f, -p.x * 0.35f) - grip;
             Vector3 up = Mine.transform.TransformDirection(new Vector3(-0.08f, 1f, 0.22f));
             Point(Lance, grip, Vector3.Slerp(up.normalized, to.normalized, k));
@@ -499,7 +524,9 @@ namespace Patchwork
             var cam = game.CameraRig;
             cam.Showcase = true;   // (Photo Mode lets go of it)
             Vector3 me = MySpot(), them = TheirSpot();
-            cam.Rumble = state == State.Charge ? 0.05f + power * 0.12f : 0f;
+            float fast = state == State.Charge ? Mathf.Clamp01(speed / 13f) : 0f;
+            cam.Rumble = state == State.Charge ? 0.03f + power * 0.05f + fast * 0.12f : 0f;
+            Widen(game, fast);
             if (state == State.Brief)
             {
                 // A look down the lane at who's waiting at the far end.
@@ -521,9 +548,24 @@ namespace Patchwork
             }
             else
             {
-                cam.ShowcasePosition = me + new Vector3(-4.6f, 3.3f, -1.7f);
-                cam.ShowcaseLookAt = me + new Vector3(8f, 1.3f, 1.5f);
+                // Behind the shoulder, dropping in low and close as they pick up speed.
+                close = Mathf.MoveTowards(close, fast, Time.deltaTime * 2.2f);
+                cam.ShowcasePosition = me + Vector3.Lerp(new Vector3(-4.8f, 3.5f, -1.8f), new Vector3(-3.7f, 2.9f, -1.5f), close);
+                cam.ShowcaseLookAt = me + new Vector3(8f, 1.5f, 1.4f);
             }
+        }
+
+        // The view opens out with speed: it's most of what makes it feel fast.
+        float close, plainView, wide;
+
+        void Widen(PatchworkGame game, float fast)
+        {
+            var c = game.CameraRig.GetComponentInChildren<Camera>();
+            if (c == null) c = Camera.main;
+            if (c == null) return;
+            if (plainView <= 0f) plainView = c.fieldOfView;
+            wide = Busy ? Mathf.MoveTowards(wide, fast, Time.deltaTime * (fast > wide ? 2.5f : 6f)) : 0f;
+            c.fieldOfView = plainView + 20f * Mathf.SmoothStep(0f, 1f, wide);
         }
 
         void Cheering(float dt)
@@ -550,6 +592,7 @@ namespace Patchwork
             float W = UIKit.Width, H = UIKit.Height;
             var r = Rivals[rival];
             var ink = UIKit.Ink;
+            if (state == State.Charge && wide > 0.05f) DrawRush(W, H);
             if (state != State.Brief) DrawScores(W, r, ink);
             if (state == State.Charge) { DrawTarget(new Vector2(W * 0.5f + 470f, H * 0.56f), r); DrawBeat(new Vector2(W * 0.5f, H - 190f), kb, ink); }
             if (shoutAge < 2.8f && state != State.Final && state != State.Brief)
@@ -563,6 +606,18 @@ namespace Patchwork
                 UIKit.Label(new Rect(0f, H * 0.2f + 104f, W, 44f), subShout, UIKit.Style(30, true, TextAnchor.MiddleCenter, Color.white), true);
             if (state == State.Brief) DrawCard(W, H, kb, r, ink);
             if (state == State.Final) DrawResult(W, H, kb, r, ink);
+        }
+
+        // Threads of wind streaming past the edges of the screen.
+        void DrawRush(float W, float H)
+        {
+            for (int i = 0; i < 18; i++)
+            {
+                float seed = Mathf.Repeat(i * 0.618f, 1f), run = Mathf.Repeat(t * (1.6f + seed) + seed * 7f, 1f);
+                float side = i % 2 == 0 ? 1f : -1f, y = H * (0.08f + 0.84f * Mathf.Repeat(i * 0.377f, 1f));
+                float len = (90f + 190f * run) * wide, x = W * 0.5f + side * Mathf.Lerp(W * 0.3f, W * 0.56f, run);
+                UIKit.Fill(new Rect(side > 0f ? x : x - len, y, len, 3f + 2f * run), new Color(1f, 0.98f, 0.92f, 0.4f * wide * Mathf.Sin(run * Mathf.PI)), 2f);
+            }
         }
 
         void DrawScores(float W, Rival r, Color ink)
@@ -629,7 +684,7 @@ namespace Patchwork
             UIKit.Fill(new Rect(p.x + 34f, p.y + 26f, 12f, 76f), r.Col, 6f);
             UIKit.Label(new Rect(p.x + 62f, p.y + 18f, 780f, 48f), "You ride against " + r.Name, UIKit.Style(36, true, TextAnchor.MiddleLeft, ink));
             UIKit.Label(new Rect(p.x + 62f, p.y + 64f, 800f, 40f), "\"" + r.Boast + "\"", UIKit.Style(22, false, TextAnchor.MiddleLeft, new Color(ink.r, ink.g, ink.b, 0.8f)));
-            UIKit.RichText(new Rect(p.x + 44f, p.y + 122f, 812f, 40f), "Press {Jump} on every hoofbeat to go faster.", 25, true, ink, kb);
+            UIKit.RichText(new Rect(p.x + 44f, p.y + 122f, 812f, 40f), "Press {Jump} on every hoofbeat, from the first stamp, to go faster.", 25, true, ink, kb);
             UIKit.RichText(new Rect(p.x + 44f, p.y + 164f, 812f, 40f), (kb ? "Use the mouse or WASD" : "Use either stick") + " to keep your lance on the gold spot.", 25, true, ink, kb);
             UIKit.RichText(new Rect(p.x + 44f, p.y + 206f, 812f, 40f), "Three passes. Fast and dead centre knocks them off!", 25, true, ink, kb);
             Choices(p, kb, "Ride!", ink);

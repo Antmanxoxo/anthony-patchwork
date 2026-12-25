@@ -305,7 +305,8 @@ namespace Patchwork
         public void Wave() { if (patchModel != null) patchModel.Wave(); }
 
         // How high Patch sits above his feet (riding a yarn horse); eased.
-        public float RideHeight;
+        // RideBob is the horse's own bounce, so he goes up and down with its back.
+        public float RideHeight, RideBob;
         float rideY;
 
         // Put on a different hat with a springy little pop.
@@ -954,8 +955,10 @@ namespace Patchwork
             if (danceWeight > 0.001f) ApplyDance(DanceBeat, danceWeight);
             else root.localPosition = Vector3.zero;
             // Sitting up on a yarn horse.
-            rideY = Mathf.MoveTowards(rideY, RideHeight, dt * 5f);
-            if (rideY > 0f) root.localPosition += Vector3.up * rideY;
+            // (Patch himself sits with his legs hanging down; the drop and the cloud just perch.)
+            float seat = RideHeight > 0f ? RideHeight - (form == FormType.Yarn && patchModel != null ? PatchModel.SeatHeight : 0.05f) : 0f;
+            rideY = Mathf.MoveTowards(rideY, seat, dt * 5f);
+            if (rideY > 0f) root.localPosition += Vector3.up * (rideY + (RideHeight > 0f ? RideBob : 0f));
 
             sprintW = transitioning || danceWeight > 0.01f ? 0f : motor.Sprint;
             AnimateYarn(motor, speed, localVel, dt);

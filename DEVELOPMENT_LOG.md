@@ -4,6 +4,14 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## December 25, 2026
 
+### Riding, and a faster joust
+
+- Patch was stood inside the horse up to his middle. Now he sits on the blanket with his legs astride
+  and his hands on the reins, goes up and down with its back and leans into a gallop. In the joust he
+  holds the lance.
+- The joust is much faster. Four stamps on the spot get up steam, then both horses charge at 9 to 16
+  metres a second each (it was 3 to 6), with the view opening out, dust, wind and the camera dropping in close.
+
 ### Joust fixes
 
 - Knocking a rival off made a puff and a thud every frame instead of once.

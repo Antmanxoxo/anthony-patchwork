@@ -1116,6 +1116,9 @@ Stuff I need to remember about how Patchwork is put together.
   crowd. Difficulty is the `Rivals` table: Reach and Pace are how far and fast the target moves, Aim is
   how well they hit. While `JoustGame.Busy` the player's own controls are off.
 
+- Riding: `YarnHorse.BackHeight` is the top of the blanket, `PatchModel.SeatHeight` how far his feet hang
+  below it, and `PatchModel.SitPose` the pose. `YarnHorse.Carry` keeps him moving with the horse.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark

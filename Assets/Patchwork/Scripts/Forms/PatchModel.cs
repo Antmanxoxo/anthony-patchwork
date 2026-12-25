@@ -27,8 +27,14 @@ namespace Patchwork
 
         // Remembered between scenes so the face you picked sticks.
         public static Face CurrentFace = Face.Happy;
-        // Sitting on a yarn horse: he stays in his idle pose while it does the running.
+        // Sitting on a yarn horse: astride, legs out over the blanket and hands on the reins,
+        // while it does the running. RideSpeed (0 to 1) leans him forward into a gallop, and
+        // RideGrip is something to hold in the hand on that side instead (the joust's lance).
         public static bool Riding;
+        public static float RideSpeed;
+        public static Transform RideGrip;
+        // From the bottom of his feet up to what he sits on.
+        public const float SeatHeight = 0.23f;
         // Dance easter egg: plays the Celebrate animation on loop.
         [System.NonSerialized] public bool Dancing;
 
@@ -36,7 +42,8 @@ namespace Patchwork
         public Transform HandR { get; private set; }
 
         readonly Renderer[] faces = new Renderer[3];
-        Transform modelRoot, head, armR, armL, spine;
+        Transform modelRoot, head, armR, armL, spine, legR, legL, footR, footL;
+        float sit;   // eased 0 to 1: how far into the saddle he is
         // World units per Blender metre once the model is sized.
         float worldPerBlenderMetre = 1f;
 
@@ -224,6 +231,10 @@ namespace Patchwork
             HandR = FindDeep(modelRoot, "hand.R");
             armR = FindDeep(modelRoot, "arm.R");
             armL = FindDeep(modelRoot, "arm.L");
+            legR = FindDeep(modelRoot, "leg.R");
+            legL = FindDeep(modelRoot, "leg.L");
+            footR = FindDeep(modelRoot, "foot.R");
+            footL = FindDeep(modelRoot, "foot.L");
             spine = FindDeep(modelRoot, "spine");
             head = FindDeep(modelRoot, "head");
 
@@ -501,6 +512,8 @@ namespace Patchwork
                 AimArm(armLeft, handLeft, gripTarget - side);
             }
 
+            sit = Mathf.MoveTowards(sit, Riding ? 1f : 0f, Time.deltaTime * 5f);
+            if (sit > 0f) SitPose();
             if (strikeMove >= 0 && !tethered) StrikePose();
             else if (sprint > 0.01f && !tethered && !gripping) SprintPose();
             if (strikeMove < 0 && !tethered && !gripping && !Dancing && !Riding) KeepArmsClear();
@@ -522,6 +535,26 @@ namespace Patchwork
             float rs = RightArmSide();
             SwingArm(armR, HandR, Out(rs * (126f + flutter), -40f), s * 0.9f);
             SwingArm(armLeft, handLeft, Out(-rs * (126f + flutter), -40f), s * 0.9f);
+        }
+
+        // In the saddle: legs astride, hands forward on the reins, leaning in as it speeds up.
+        void SitPose()
+        {
+            float k = Mathf.SmoothStep(0f, 1f, sit);
+            if (spine != null) spine.rotation = Quaternion.AngleAxis((4f + 16f * RideSpeed) * k, transform.right) * spine.rotation;
+            float rs = RightArmSide(), jog = Mathf.Sin(Time.time * 14f) * 4f * RideSpeed;
+            SwingArm(legR, footR, Out(rs * 62f, -24f + jog), k);
+            SwingArm(legL, footL, Out(-rs * 62f, -24f + jog), k);
+            if (strikeMove >= 0 || tethered || gripping) return;
+            HoldRein(armR, HandR, rs, k, jog);
+            HoldRein(armLeft, handLeft, -rs, k, jog);
+        }
+
+        void HoldRein(Transform arm, Transform hand, float side, float k, float jog)
+        {
+            if (arm == null || hand == null) return;
+            bool lance = RideGrip != null && Vector3.Dot(RideGrip.position - transform.position, transform.right) * side > 0f;
+            SwingArm(arm, hand, lance ? RideGrip.position - arm.position : Out(side * 24f, -26f + jog), k);
         }
 
         // Which way (+1 his right, -1 his left) the "arm.R" bone is. Importing the model
