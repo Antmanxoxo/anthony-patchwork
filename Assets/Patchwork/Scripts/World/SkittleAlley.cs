@@ -52,6 +52,11 @@ namespace Patchwork
 
         void Start() { NewGame(); Show(0f); }
 
+        // The first couple of games each visit pay in full; after that it's a few points, so it's
+        // for fun and not the quickest way to fill a purse.
+        int games;
+        int Worth(int points) { return games < 2 ? points : Mathf.Max(1, points / 5); }
+
         public void NewGame()
         {
             Rack = 0;
@@ -278,7 +283,7 @@ namespace Patchwork
             if (!Playing) return;
             Vector3 p = Lane.TransformPoint(new Vector3(at[i].x, 0.7f, at[i].y));
             Sfx.PlayPitched(i == King ? SfxId.Xylo : SfxId.Clack, 0.5f, i == King ? 1.5f : 0.85f + Down * 0.07f);
-            if (counted[i]) ScoreKeeper.Bonus(i == King ? 30 : 10, p + Vector3.up * 0.6f);
+            if (counted[i]) ScoreKeeper.Bonus(Worth(i == King ? 30 : 10), p + Vector3.up * 0.6f);
             if (i == King) FxBurst.Spawn(FxBurst.Kind.Sparkle, p, new Color(1f, 0.85f, 0.4f));
         }
 
@@ -289,8 +294,8 @@ namespace Patchwork
             if (all)
             {
                 PatchStrike.Pop(over, Throw == 1 ? "ALL NINE!" : "CLEARED!", new Color(1f, 0.8f, 0.3f));
-                ScoreKeeper.Bonus(Throw == 1 ? 120 : 50, over);
-                ScoreBubbles.BurstAt(over, Throw == 1 ? 8 : 4, 10);
+                ScoreKeeper.Bonus(Worth(Throw == 1 ? 120 : 50), over);
+                if (games < 2) ScoreBubbles.BurstAt(over, Throw == 1 ? 8 : 4, 10);
                 Sfx.Play(SfxId.PrizeFanfare, Throw == 1 ? 0.5f : 0.3f);
                 FxBurst.Spawn(FxBurst.Kind.Scraps, over, new Color(1f, 0.8f, 0.35f));
                 if (PatchworkGame.Instance.CameraRig != null) PatchworkGame.Instance.CameraRig.Kick(0.3f);
@@ -309,13 +314,14 @@ namespace Patchwork
             {
                 bool first = !GameState.IsHintSeen(key);
                 if (first) GameState.SetHintSeen(key);
-                ScoreKeeper.Bonus(first ? 400 : 100, over);
-                ScoreBubbles.BurstAt(over, first ? 16 : 6, 10);
+                ScoreKeeper.Bonus(first ? 400 : Worth(100), over);
+                if (first || games < 2) ScoreBubbles.BurstAt(over, first ? 16 : 6, 10);
                 Sfx.Play(SfxId.Complete, 0.55f);
                 Sfx.Voice(SfxId.VoiceYay, game.Player.Forms.Current, 0.5f);
                 game.ShowToast("Ninepins: " + Total + " out of 27. Champion bowling!");
             }
             else game.ShowToast("Ninepins: " + Total + " out of 27. Another go?");
+            games++;
         }
 
         void Update()

@@ -187,7 +187,7 @@ namespace Patchwork
             Haptics.Pulse(0.4f, 0.4f, 0.15f);
             FxBurst.Spawn(FxBurst.Kind.Sparkle, Bell.position, new Color(1f, 0.85f, 0.4f));
             PatchStrike.Pop(Bell.position + Vector3.down * 1.2f, "DING!", new Color(1f, 0.8f, 0.3f));
-            ScoreKeeper.Bonus(first ? 300 : 40, Bell.position);
+            ScoreKeeper.Bonus(first ? 300 : rung ? 5 : 40, Bell.position);
             if (first || !rung) ScoreBubbles.BurstAt(Bell.position + Vector3.down, first ? 14 : 5, 10);
             if (first) Sfx.Play(SfxId.PrizeFanfare, 0.45f);
             rung = true;
