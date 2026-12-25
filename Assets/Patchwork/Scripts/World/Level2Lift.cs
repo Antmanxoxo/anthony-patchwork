@@ -172,7 +172,7 @@ namespace Patchwork
             kit.Hint(new Vector3(TowerX1 + 4f, 1.5f, 11f), new Vector3(6f, 4f, 8f), "The Observatory Express",
                 "Needs three Heartstrings. Then press {Ability}.");
             Plaque(kit, new Vector3(TowerX1 + 2.2f, 0f, 15.6f), 120f, "The Lift",
-                "Elisha Otis showed off his safety lift in New York in 1854. He rode the platform up high, then had the only rope cut in front of the crowd. The brakes caught, and he raised his hat.",
+                "In 1854 Elisha Otis had his own lift rope cut to prove his brakes worked. Then he raised his hat.",
                 "Without lifts nobody would build tall buildings. This one is made of cardboard, which Mr. Otis never tried.");
         }
 

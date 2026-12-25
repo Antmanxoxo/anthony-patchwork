@@ -282,7 +282,7 @@ namespace Patchwork
             spot.PromptPoint = foot + Vector3.up * 3f;
             egg.Spot = spot;
             Plaque(kit, foot + Rot(225f) * new Vector3(1.5f, 0f, 0.6f), 225f, "The Clock Tower",
-                "The very first clocks in church towers had no faces at all. They simply rang a bell on the hour, and the word clock comes from an old word for bell.",
+                "\"Clock\" comes from an old word for bell. The first ones had no faces at all.",
                 "Clock faces with hands came later, so that people could tell the time between the bells.");
 
             // ----- The moon's face (hidden till it's needed) -----

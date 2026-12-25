@@ -19,20 +19,20 @@ namespace Patchwork
             passport.Stations = new HandsOnExhibit[MuseumPassport.Stamps];
 
             Station(kit, passport, 0, new Vector3(6f, 0f, -70f), "The Whale-Song Gramophone", "Crank the gramophone",
-                "Male humpback whales sing songs that can last for half an hour, and they sing them over and over, sometimes all day.",
-                "Every male in the same stretch of ocean sings the same song, and the song slowly changes as the season goes on: they all change it together.");
+                "Humpback whales can sing one song for half an hour.",
+                "Every male nearby sings the same one, and they all change it together.");
             Station(kit, passport, 1, new Vector3(-60f, 0f, -40f), "The Archimedes Screw", "Turn the handle",
-                "Wind a spiral round a pole, tilt it with its foot in the water, and turn it: the water climbs the spiral, a scoop at a time, all the way to the top.",
-                "It is named after Archimedes, who lived in Syracuse over two thousand years ago. Screws just like it still pump water today.");
+                "Turn a tilted spiral and the water climbs it.",
+                "Archimedes' screw is over two thousand years old, and still pumps today.");
             Station(kit, passport, 2, new Vector3(-70f, 0f, 68f), "The Lighthouse Lens", "Wind the lens",
-                "In 1822 a French engineer, Augustin Fresnel, built a lens out of rings of glass prisms instead of one great lump of glass.",
-                "It was far thinner and lighter, and it gathered the lamp's light into a beam that could be seen for over twenty miles out at sea.");
+                "In 1822 Fresnel built a lens from rings of glass instead of one great lump.",
+                "Its beam could be seen over twenty miles out at sea.");
             Station(kit, passport, 3, new Vector3(80f, 0f, 22f), "The Ship's Bell", "Ring the bell",
-                "On a sailing ship the bell was struck every half hour, one more stroke each time, to keep count of the watch.",
-                "A watch lasted four hours. Eight bells meant it was over, and time for the next lot of sailors to go on deck.");
+                "A ship's bell rang every half hour, one more stroke each time.",
+                "Eight bells meant your watch was over.");
             Station(kit, passport, 4, new Vector3(-66f, 0f, 88f), "The Message Tube", "Post a message",
-                "In 1853 a pneumatic tube was laid under the streets of London: a pipe that blew small cases of messages along it with air.",
-                "Soon cities all over the world had them. A letter could cross Paris in less than an hour without ever seeing daylight.");
+                "In 1853 London had a pipe that blew messages along with air.",
+                "A letter could cross Paris in under an hour, underground.");
         }
 
         static void Station(LevelKit kit, MuseumPassport passport, int which, Vector3 want, string title, string verb, string factA, string factB)

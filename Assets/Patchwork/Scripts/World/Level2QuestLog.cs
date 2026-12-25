@@ -20,7 +20,7 @@ namespace Patchwork
             var main = new QuestEntry
             {
                 Id = "main", Type = QuestEntry.Kind.Main, Title = "The Night Glass", Giver = "Wick and Stella",
-                Summary = "The Great Whale passes over the museum at midnight, and the Night Glass is the only telescope that can see her. The Fray have taken it apart. Put it back together before the clock strikes twelve.",
+                Summary = "Three lenses, one telescope, one whale at midnight. Put the Night Glass back together!",
                 Done = done,
             };
             main.Step("Find Wick, the night watchman, in the Atrium", Met)
@@ -48,20 +48,20 @@ namespace Patchwork
                 };
                 if (i == 0)
                 {
-                    e.Summary = "The Hollow Guard have shut themselves in the Hall of Arms with the Object Glass. Go in through the Sunken Ruins and beat all three waves.";
+                    e.Summary = "The Hollow Guard have the Object Glass. Beat all three waves in the Hall of Arms.";
                     e.Step("Get into the Hall of Arms (through the Sunken Ruins)", ArmsWon || Fight != null && Fight.Busy || HasLens(0))
                      .Step("Beat the Hollow Guard: three waves", ArmsWon)
                      .Step("Pick up the Object Glass", HasLens(0));
                 }
                 else if (i == 1)
                 {
-                    e.Summary = "Grey clots have grown in four of the keepers' tanks. Cut each clot's three anchor knots, then break it. The Field Lens is in the last one.";
+                    e.Summary = "Four tanks, four grey clots. Cut each clot's three anchor knots, then break it.";
                     for (int c = 0; c < 4; c++) e.Step("Break the clot in " + TankNames[c], GameState.IsHintSeen(ClotKey(c)));
                     e.Step("Pick up the Field Lens", HasLens(1));
                 }
                 else
                 {
-                    e.Summary = "The Helmet Crab has the Eye Lens stuck in its shell and runs off through the seams. Chase it from the Atrium to the Kelp Galleries to the Sunken Ruins.";
+                    e.Summary = "The Helmet Crab has the Eye Lens stuck in its shell. Chase it: Atrium, Kelp Galleries, Sunken Ruins.";
                     e.Step("Catch the Helmet Crab  (last seen in " + CrabPlaces[Mathf.Clamp(CrabStage, 0, CrabPlaces.Length - 1)] + ")", CrabBeaten || HasLens(2))
                      .Step("Pick up the Eye Lens", HasLens(2));
                 }
@@ -76,7 +76,7 @@ namespace Patchwork
                 log.Add(new QuestEntry
                 {
                     Id = "audit", Type = QuestEntry.Kind.Side, Title = "The Curator's Audit", Giver = "Professor Plume", Done = HasSecret("audit"),
-                    Summary = "Five of the twelve small exhibits on plinths are the Fray, sitting very still with cards they wrote themselves. Read each card: if it's nonsense, hit the thing once to rattle it and again to be sure.",
+                    Summary = "Five small exhibits are fakes. If the card's nonsense, hit it twice.",
                     Target = () => QuestGuide.NpcAt("Professor Plume"), TargetLabel = "Professor Plume",
                 }.Step("Find the five fakes  (" + found + "/" + ExhibitAudit.Fakes + ")", found >= ExhibitAudit.Fakes)
                  .Step("Tell Professor Plume", HasSecret("audit")));
@@ -85,14 +85,14 @@ namespace Patchwork
                 log.Add(new QuestEntry
                 {
                     Id = "dusties", Type = QuestEntry.Kind.Side, Title = "The Dust Sheet Five", Giver = "Mrs. Sudsbury", Done = HasSecret("dusties"),
-                    Summary = "Something keeps giggling under five dust sheets in the History hall. Lift them with a puff of wind, and catch what comes out.",
+                    Summary = "Something's giggling under five dust sheets in the History hall. Try a puff of wind.",
                     Target = () => new Vector3(-60f, 0f, -57f), TargetLabel = "The History hall",
                 }.Step("Find whatever's under the dust sheets and bring it to Mrs. Sudsbury", HasSecret("dusties")));
             if (Seen("talk_barnacle") || HasSecret("jar"))
                 log.Add(new QuestEntry
                 {
                     Id = "jar", Type = QuestEntry.Kind.Side, Title = "A Jar of Red", Giver = "Old Barnacle", Done = HasSecret("jar"),
-                    Summary = "Somebody snipped the red clean out of Old Barnacle's ensign. He reckons it's been put somewhere cold: colour keeps better in the cold.",
+                    Summary = "Barnacle's ensign has lost its red. Colour keeps better in the cold.",
                     Target = () => QuestGuide.NpcAt("Old Barnacle"), TargetLabel = "Old Barnacle",
                 }.Step("Find the missing red, somewhere cold", HasSecret("jar"))
                  .Step("Give it back to Old Barnacle", HasSecret("jar")));
@@ -102,7 +102,7 @@ namespace Patchwork
                 var e = new QuestEntry
                 {
                     Id = "passport", Type = QuestEntry.Kind.Side, Title = "The Museum Passport", Giver = "Ticket-master Tock", Done = HasSecret("passport"),
-                    Summary = "Five hands-on exhibits, and a stamp for every one you try. They're for touching: turn things, ring things, post things.",
+                    Summary = "Five hands-on exhibits, a stamp for each.",
                     Target = () => NearestStation(), TargetLabel = "A hands-on exhibit",
                 };
                 for (int i = 0; i < MuseumPassport.Stamps; i++) e.Step(StampNames[i], passport != null && passport.Has(i));
@@ -113,14 +113,14 @@ namespace Patchwork
                 log.Add(new QuestEntry
                 {
                     Id = "torch", Type = QuestEntry.Kind.Side, Title = "June's Torch", Giver = "Keeper June", Done = HasSecret("torch"),
-                    Summary = "Keeper June dropped her torch in the Lantern Deep. It's waterproof, so it'll still be on: look for a light on the ledge halfway down.",
+                    Summary = "June's torch is on a ledge halfway down the Lantern Deep, still shining.",
                     Target = () => QuestGuide.NpcAt("Keeper June"), TargetLabel = "Keeper June",
                 }.Step("Find June's torch in the Lantern Deep and bring it back", HasSecret("torch")));
             if (Seen("talk_button") || HasSecret("king"))
                 log.Add(new QuestEntry
                 {
                     Id = "king", Type = QuestEntry.Kind.Side, Title = "A Very Small King", Giver = "Button", Done = HasSecret("king"),
-                    Summary = "Button has lost a very small king from the chess set. He might not have been taken at all. Where would a small king hide?",
+                    Summary = "Button has lost a very small king. Where would a small king hide?",
                     Target = () => QuestGuide.NpcAt("Button"), TargetLabel = "Button",
                 }.Step("Find the little chess king", HasSecret("king")));
             if (Met || SeamsShut > 0)
@@ -128,7 +128,7 @@ namespace Patchwork
                 var e = new QuestEntry
                 {
                     Id = "seams", Type = QuestEntry.Kind.Side, Title = "The Five Seams", Giver = "Wick", Done = SeamsShut >= Seams,
-                    Summary = "The Fray are picking their way through from the Underside at five seams round the museum. Three good thumps shuts one, and fewer things climb out after.",
+                    Summary = "Five seams in the floor. Three good thumps shuts one.",
                     Target = () => NearestSpot(SeamSpots, "seam"), TargetLabel = "A seam",
                 };
                 for (int i = 0; i < Seams; i++) e.Step("The seam in " + SeamPlaces[i], Seen("seam" + i));
@@ -140,28 +140,28 @@ namespace Patchwork
                 log.Add(new QuestEntry
                 {
                     Id = "hearts", Type = QuestEntry.Kind.Collection, Title = "Heartstrings", Giver = "The museum's big halls",
-                    Summary = "Golden threads that hold the museum together. The old lift won't move without three of them.",
+                    Summary = "The old lift won't move without three of them.",
                     Done = level.HeartstringCount() >= level.HeartstringIds.Count,
                 }.Step(level.HeartstringCount() + " of " + level.HeartstringIds.Count + " found", level.HeartstringCount() >= level.HeartstringIds.Count));
             if (PagesFound > 0 || Met)
                 log.Add(new QuestEntry
                 {
                     Id = "pages", Type = QuestEntry.Kind.Collection, Title = "The Night-Book", Giver = "Pages blown about the museum",
-                    Summary = "Torn-out pages of the night keepers' book, each one a little more of the story.",
+                    Summary = "Torn from the night keepers' book.",
                     Done = PagesFound >= Pages,
                     Target = () => NearestSpot(PageSpots, "page"), TargetLabel = "A night-book page",
                 }.Step(PagesFound + " of " + Pages + " pages found", PagesFound >= Pages));
             log.Add(new QuestEntry
             {
                 Id = "secrets", Type = QuestEntry.Kind.Collection, Title = "Secrets of the Night Glass", Giver = "All over the museum",
-                Summary = "Little things that happen if you look, listen, or do something nobody expected. They go on the lost property shelf by Wick's post.",
+                Summary = "Look, listen, or do something nobody expected.",
                 Done = SecretsFound >= Secrets,
             }.Step(SecretsFound + " of " + Secrets + " secrets", SecretsFound >= Secrets));
             if (PlaquesTotal > 0)
                 log.Add(new QuestEntry
                 {
                     Id = "facts", Type = QuestEntry.Kind.Collection, Title = "Facts", Giver = "The museum's plaques",
-                    Summary = "Every plaque read for the first time is worth a few points. Professor Plume swears every word is true.",
+                    Summary = "Every plaque is worth a few points the first time.",
                     Done = PlaquesRead >= PlaquesTotal,
                 }.Step(PlaquesRead + " of " + PlaquesTotal + " plaques read", PlaquesRead >= PlaquesTotal));
         }

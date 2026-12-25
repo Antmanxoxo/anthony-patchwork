@@ -155,7 +155,7 @@ namespace Patchwork
             PointLight(kit, new Vector3(43.5f, Y + 5f, -38f), LampGold, 12f, 1.2f);
             HangingLantern(kit, new Vector3(43.5f, Y + 4.6f, -38f), Y + CorH, 0f, 0f, false);
             Plaque(kit, new Vector3(42.6f, Y, -35.9f), 180f, "Harrison's Sea Clock",
-                "Sailors could tell how far north they were from the stars, but not how far east or west, and ships were lost because of it. You can work it out if you know the time back home, but no clock would keep time at sea.",
+                "A clock that kept time at sea told sailors how far east or west they were.",
                 "John Harrison, a carpenter, spent most of his life making one that would. In 1761 his little H4 went all the way to Jamaica and lost only about five seconds.");
         }
 
@@ -213,16 +213,15 @@ namespace Patchwork
             foreach (float z in new[] { -35f, -25.5f, -15f })
                 PointLight(kit, new Vector3(36f, Y + 5f, z), new Color(0.8f, 0.8f, 1f), 12f, 1.1f);
             riddlePlaques[2] = Plaque(kit, new Vector3(33.9f, Y, -33f), 90f, "The First Star Catalogue",
-                "More than two thousand years ago a Greek astronomer called Hipparchus wrote down the places of about eight hundred and fifty stars, and how bright each one looked.",
-                "Comparing his notes with much older ones, he found the stars had all shifted a little: the whole sky slowly wobbles, once round every twenty-six thousand years.");
+                "Two thousand years ago Hipparchus listed about eight hundred and fifty stars: that's 8 hundreds, and a bit.");
             Plaque(kit, new Vector3(33.9f, Y, -14.2f), 90f, "A New Planet",
-                "In 1781 William Herschel, a music teacher in Bath who built his own telescopes, found a new planet: the first anyone had found since ancient times. We call it Uranus.",
+                "A music teacher in Bath found Uranus in 1781, with a telescope he built himself.",
                 "His sister Caroline swept the sky beside him, and found eight comets of her own.");
             Person(kit, new Vector3(34.4f, Y, -20.5f), 120f, ToyNpc.Kind.Bird, "Professor Hoot", new Color(0.55f, 0.42f, 0.3f), new Color(0.95f, 0.85f, 0.55f), 0.9f, () => new[]
             {
-                "Hoo! A visitor, this late? Splendid. Nobody else ever comes the long way round.",
-                "Every star you see out of those windows is a sun. Some of them have planets. Some of those planets might have owls.",
-                "The Observatory's at the end, past the comet. Do say hello to the whale for me."
+                "Hoo! A visitor! Nobody ever comes the long way round.",
+                "Every star out there is a sun. Some have planets. Some might have owls.",
+                "The Observatory's past the comet. Say hello to the whale for me."
             });
         }
 
@@ -318,7 +317,7 @@ namespace Patchwork
             }
             PointLight(kit, new Vector3(50f, Y + 5f, -13f), new Color(0.8f, 0.8f, 1f), 11f, 1f);
             Plaque(kit, new Vector3(52.6f, Y, -10.8f), 180f, "The Planet Found by Sums",
-                "Uranus never moved quite where it should, as if something unseen were tugging at it. In 1846 Urbain Le Verrier worked out with pen and paper where that something must be.",
+                "In 1846 Le Verrier found a planet with pen and paper. It was tugging at Uranus.",
                 "He posted his answer to Johann Galle in Berlin, who looked that very night, and found Neptune almost exactly on the spot.");
         }
 
@@ -368,7 +367,7 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cylinder, new Vector3(0.5f, 0.45f, 0.3f), new Vector3(0.02f, 0.45f, 0.02f), PatchworkAssets.Felt(CreamCol), default(Vector3), g);
             NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(0.65f, 0.78f, 0.3f), new Vector3(0.28f, 0.18f, 0.01f), PatchworkAssets.Print(PatchworkAssets.PrintKind.Stripes, new Color(0.85f, 0.25f, 0.25f), CreamCol), default(Vector3), g));
             Plaque(kit, new Vector3(48.9f, Y, -8.6f), 90f, "Footprints on the Moon",
-                "On the twentieth of July 1969, Neil Armstrong and Buzz Aldrin landed on the Moon in a lander called Eagle, while Michael Collins circled overhead.",
+                "On 20 July 1969, Armstrong and Aldrin landed on the Moon. Collins circled overhead.",
                 "There's no wind or rain up there, so their footprints are probably still there today, exactly as they left them.");
         }
 
@@ -400,8 +399,7 @@ namespace Patchwork
             Painting(kit, new Vector3(43f, Y + 3.4f, -2.95f), 0f, 2.4f, 1.9f, 47);
             PointLight(kit, new Vector3(38f, Y + 5f, 0f), LampGold, 11f, 1.1f);
             riddlePlaques[1] = Plaque(kit, new Vector3(44.5f, Y, 2.2f), 180f, "Halley's Comet",
-                "Edmond Halley noticed that the comets seen in 1531, 1607 and 1682 followed the same path, and guessed they were one comet, coming back every seventy-six years or so.",
-                "He said it would return in 1758. He didn't live to see it, but on Christmas night 1758 it came back, right on time. It's due again in 2061.");
+                "Halley said this comet would come back in 1758. It did, on Christmas night!");
             // The way out, with a lamp each side.
             foreach (float x in new[] { 33.4f, 38.6f })
                 Sconce(kit, new Vector3(x, Y + 3.6f, 2.96f), 180f, false);

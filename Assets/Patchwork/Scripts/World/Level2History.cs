@@ -54,8 +54,8 @@ namespace Patchwork
             Person(kit, new Vector3(-51f, 0f, -80f), 100f, ToyNpc.Kind.TinSoldier, "Sergeant Stanchion", new Color(0.7f, 0.2f, 0.25f), new Color(1f, 0.82f, 0.4f), 0.8f, () => new[]
             {
                 "Halt! Who goes... oh. It's a doll. Carry on.",
-                "No touching the exhibits. No climbing the exhibits. No swinging from the exhibits.",
-                "...Between you and me, the scaffold by the longship isn't an exhibit. And I shall be looking the other way."
+                "No touching, climbing or swinging from the exhibits.",
+                "...The scaffold isn't an exhibit. I'll be looking the other way."
             });
         }
 
@@ -86,7 +86,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cube, mc + Vector3.up * 0.05f, new Vector3(1.5f, 0.04f, 2.3f), PatchworkAssets.Felt(new Color(0.9f, 0.82f, 0.62f))));
             NoShadow(kit.Deco(PrimitiveType.Cube, mc + new Vector3(0.1f, 0.08f, 0.2f), new Vector3(0.7f, 0.03f, 1f), PatchworkAssets.Felt(new Color(0.55f, 0.75f, 0.8f)), new Vector3(0f, 20f, 0f)));
             Plaque(kit, new Vector3(-36f, 8f, -46f), 270f, "The Oldest Map of the Stars",
-                "A star chart copied from one drawn in China well over a thousand years ago: more than 1,300 stars, every one inked by hand.",
+                "More than 1,300 stars, copied from a Chinese chart over a thousand years old. Every one inked by hand.",
                 "People mapped the sky long before they finished mapping the Earth. The sky, after all, could be seen from anywhere.");
             kit.ThreadLine(new Vector3(-35f, 9.3f, -60f), new Vector3(-35f, 9.3f, -74f), 5);
             Trail(kit, 10, new Vector3(-35f, 9.2f, -24f), new Vector3(-35f, 9.2f, -20f), new Vector3(-35f, 9.2f, -16f), new Vector3(-35f, 9.2f, -12f));
@@ -146,7 +146,7 @@ namespace Patchwork
             kit.GoldenButton("L2_b_obelisk", new Vector3(-76f, y + 3.2f, -95f));
             kit.Hint(new Vector3(-71f, 1.5f, -93f), new Vector3(6f, 4f, 6f), "A Warm Draught", "Ride the vent up as Wind.", HintTheme.Wind);
             Plaque(kit, new Vector3(-76f, 0f, -91.8f), 0f, "Obelisk",
-                "Cut from a single piece of red granite and stood on end without a single crane, more than three thousand years ago.",
+                "One piece of red granite, stood on end without a crane over three thousand years ago.",
                 "Nobody is completely sure how the Egyptians raised them. The best guess involves a great deal of sand, a great deal of rope, and a great many people pulling.");
 
             // The mummy case.
@@ -158,7 +158,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Sphere, mc + new Vector3(1.95f, 0.72f, -0.14f), Vector3.one * 0.13f, PatchworkAssets.Plain(new Color(0.1f, 0.1f, 0.2f), 0.8f)));
             NoShadow(kit.Deco(PrimitiveType.Cube, mc + new Vector3(0.3f, 0.85f, 0f), new Vector3(0.5f, 0.06f, 0.9f), Brass, new Vector3(0f, 45f, 0f)));
             Plaque(kit, new Vector3(-60f, 0f, -94.6f), 0f, "A Painted Coffin",
-                "The Egyptians wrapped their dead in linen: hundreds of metres of it, in strips, wound round and round. The very first patchwork people, you might say.",
+                "Egyptians wrapped their dead in hundreds of metres of linen. The first patchwork people!",
                 "The paint on this lid is over three thousand years old and has never been touched up.");
             SecretMarble.Place(kit, new Vector3(-87.3f, 1.1f, -101.6f), "L2_marble_sarcophagus", new Color(0.4f, 0.85f, 1f));
 
@@ -179,7 +179,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.95f, 0.15f), new Vector3(0.95f, 0.07f, 0.95f), Brass, default(Vector3), g));
             kit.Deco(PrimitiveType.Capsule, new Vector3(0.75f, 0.3f, -0.4f), new Vector3(0.22f, 0.8f, 0.22f), basalt, new Vector3(90f, 30f, 0f), g);
             Plaque(kit, new Vector3(-46f, 0f, -93.8f), 0f, "The Patient Cat",
-                "In ancient Egypt cats were treasured: they kept the mice out of the grain. Families shaved their eyebrows in mourning when the household cat died.",
+                "When the household cat died, Egyptians shaved off their eyebrows.",
                 "This one has sat exactly like this for twenty-six centuries, and would like you to know it is still waiting for its dinner.");
 
             // Shelves of jars along the south wall.
@@ -206,7 +206,7 @@ namespace Patchwork
             for (int i = 0; i < 12; i++)
                 NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.42f - i * 0.075f, 0.52f), new Vector3(i < 4 ? 0.8f : i < 8 ? 0.72f : 0.84f, 0.025f, 0.02f), chalk, default(Vector3), slab));
             Plaque(kit, new Vector3(-52f, 0f, -86.2f), 0f, "The Rosetta Stone (a copy)",
-                "One message, carved three times in three different kinds of writing. Because scholars could read the Greek at the bottom, they could at last work out the Egyptian picture-writing at the top.",
+                "One message in three kinds of writing. That's how scholars cracked the Egyptian one.",
                 "It was found in 1799. Cracking the code took another twenty-three years.");
             Rug(kit, new Vector3(-62f, 0f, -90f), new Vector2(30f, 5f), PlumStars);
         }
@@ -258,7 +258,7 @@ namespace Patchwork
                 }
             }
             Plaque(kit, new Vector3(-55.6f, 0f, -58f), 90f, "Tyrannosaurus rex",
-                "The \"tyrant lizard king\". Twelve metres long, with teeth the size of bananas and arms too short to scratch its own nose.",
+                "The \"tyrant lizard king\": twelve metres long, and couldn't scratch its own nose.",
                 "It lived about sixty-seven million years ago. To put that another way: Tyrannosaurus lived closer in time to you than it did to Stegosaurus.",
                 "The first one was dug out of the hills of Montana in 1902.");
 
@@ -280,7 +280,7 @@ namespace Patchwork
             }
             Beam(kit, ph, new Vector3(ph.x, HistTop, ph.z), 0.06f, IronMat);
             Plaque(kit, new Vector3(-66f, 0f, -46f), 180f, "Plesiosaurus",
-                "A sea reptile with four paddles and a neck like a snake threaded through a turtle. Not a dinosaur, though it swam while they walked.",
+                "Four paddles and a neck like a snake. Not a dinosaur!",
                 "The first whole skeleton was found in 1823 by Mary Anning, who had been digging fossils out of the cliffs at Lyme Regis since she was a girl. She found it; for years, grander people took the credit.");
 
             // The pendulum.
@@ -300,7 +300,7 @@ namespace Patchwork
             swing.Angle = 11f;
             swing.Period = 7.6f;
             Plaque(kit, new Vector3(-73.6f, 0f, -66f), 90f, "Foucault's Pendulum",
-                "A weight on a long wire, swinging. Watch it for a while and its line creeps slowly round the circle. But the pendulum isn't turning: the floor is. You are watching the Earth spin.",
+                "The pendulum isn't turning: the floor is. You're watching the Earth spin.",
                 "Léon Foucault first showed this in Paris in 1851. (Ours has been hurried up a little, so you needn't wait all night.)");
 
             // Fossils in cases along the west wall.
@@ -311,11 +311,11 @@ namespace Patchwork
                 NoShadow(kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0f, -0.6f + i * 0.16f), new Vector3(1f - Mathf.Abs(i - 3.5f) * 0.12f, 0.24f, 0.2f), shell, default(Vector3), tri));
             NoShadow(kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.02f, 0.78f), new Vector3(1f, 0.3f, 0.6f), shell, default(Vector3), tri));
             Plaque(kit, new Vector3(-82.6f, 0f, -84f), 90f, "Trilobite",
-                "One of the first animals on Earth to have proper eyes, half a billion years ago. The lenses were made of crystal: it looked out at the world through stone.");
+                "One of the first animals with proper eyes. The lenses were made of crystal.");
             Vector3 f2 = DisplayCase(kit, new Vector3(-85f, 0f, -52f), new Vector3(2.2f, 2.4f, 3f));
             Swimming(kit, f2 + Vector3.up * 0.7f, Swimmer.Fish, 1.5f, new Color(0.3f, 0.4f, 0.62f), new Color(0.75f, 0.8f, 0.9f), 0f);
             Plaque(kit, new Vector3(-82.6f, 0f, -52f), 90f, "Coelacanth",
-                "Everybody knew this fish had died out with the dinosaurs. Then, in 1938, a museum curator called Marjorie Courtenay-Latimer spotted one in a fisherman's catch in South Africa.",
+                "Everybody thought this fish died out with the dinosaurs. One turned up in 1938.",
                 "It had been quietly swimming about the whole time. Sixty-six million years is a long while to go unnoticed.");
             Rug(kit, new Vector3(-49f, 0f, -64f), new Vector2(5f, 26f), StarCloth);
         }
@@ -338,7 +338,7 @@ namespace Patchwork
             Level1Builder.MakeHeartstring(kit, "L2_hs_longship", "The Longship", ship + new Vector3(-3.5f, 1.7f, 0f), false);
             kit.ThreadLine(ship + new Vector3(-7f, 1.2f, 0f), ship + new Vector3(5f, 1.2f, 0f), 5);
             Plaque(kit, new Vector3(-62f, 0f, -37f), 180f, "The Longship",
-                "Viking ships were so shallow they could sail up rivers, and so light the crew could pick them up and carry them. In ships like this one, Norse sailors reached North America about the year 1000: nearly five hundred years before Columbus.",
+                "Norse sailors reached North America about the year 1000, long before Columbus.",
                 "They had no compass. They steered by the sun, the stars, the birds and the colour of the sea.");
             // The painters' scaffold beside the bow: the way up for anyone who can jump.
             Vector3 sc = new Vector3(-47.6f, 0f, -32f);
@@ -368,8 +368,8 @@ namespace Patchwork
             }
             Person(kit, sc + new Vector3(2.2f, 0f, 5f), 200f, ToyNpc.Kind.RagDoll, "Dab", new Color(0.4f, 0.6f, 0.75f), new Color(1f, 0.85f, 0.5f), 1.3f, () => new[]
             {
-                "I'm touching up the dragon's eyebrows. He's been cross for a thousand years and I think he's earned a rest.",
-                "The scaffold's safe as houses. Zig-zag up it and you can hop straight onto the bow."
+                "I'm touching up the dragon's eyebrows. He's been cross for a thousand years.",
+                "Zig-zag up the scaffold and hop straight onto the bow."
             });
             // From the upper gallery: a lantern on a long chain to swing across on.
             kit.Deco(PrimitiveType.Cube, new Vector3(-43f, HistTop - 1f, -32f), new Vector3(0.5f, 0.5f, 6f), DarkWood);
@@ -394,7 +394,7 @@ namespace Patchwork
                 Beam(kit, gl + Vector3.up * 0.6f + Rot(i * 120f) * new Vector3(0f, 0f, 1.3f), gl + Vector3.up * 1.3f, 0.16f, Brass);
             TownKit.Solid(kit, gl + Vector3.up * 2.8f, new Vector3(3f, 4.4f, 3f), 0f);
             Plaque(kit, new Vector3(-68.8f, 0f, -18f), 90f, "Round the World",
-                "In 1519 five ships set out from Spain to sail west until they got back to where they started. Three years later one ship limped home with eighteen men aboard.",
+                "In 1519 five ships set out to sail round the world. One came home.",
                 "They had sailed right round the Earth, and so proved, the hard way, how very much of it is sea.");
             // The Antikythera mechanism.
             Vector3 ak = DisplayCase(kit, new Vector3(-84f, 0f, -30f), new Vector3(2.4f, 2.5f, 2.4f));
@@ -403,7 +403,7 @@ namespace Patchwork
                 NoShadow(kit.Deco(PrimitiveType.Cylinder, ak + new Vector3(-0.4f + (i % 3) * 0.4f, 0.5f + (i / 3) * 0.45f - (i % 2) * 0.1f, 0f), new Vector3(0.5f + (i % 2) * 0.3f, 0.03f, 0.5f + (i % 2) * 0.3f), i % 2 == 0 ? bronze : Brass, new Vector3(0f, 0f, 90f)));
             NoShadow(kit.Deco(PrimitiveType.Cube, ak + new Vector3(0.1f, 0.6f, 0f), new Vector3(0.08f, 1.1f, 1.3f), DarkWood));
             Plaque(kit, new Vector3(-81.4f, 0f, -30f), 90f, "The Antikythera Mechanism",
-                "Divers found this in a shipwreck off a Greek island in 1901: a lump of green bronze the size of a shoebox. Inside were more than thirty gear wheels.",
+                "A green lump from a shipwreck, with more than thirty gear wheels inside.",
                 "It is a machine for working out where the sun, the moon and the planets will be, and when the next eclipse is due. It was made two thousand years ago. Nothing else so clever would be built for a thousand years after.");
             // Halley's diving bell, by the door to the galleries.
             Vector3 db = new Vector3(-48f, 0f, -17f);
@@ -420,7 +420,7 @@ namespace Patchwork
             Beam(kit, db + Vector3.up * 4f, new Vector3(db.x, HistTop, db.z), 0.1f, IronMat);
             TownKit.Solid(kit, db + Vector3.up * 2f, new Vector3(2.4f, 3.4f, 2.4f), 0f);
             Plaque(kit, new Vector3(-48f, 0f, -20.2f), 180f, "The Diving Bell",
-                "Turn a cup upside down and push it into a bowl of water: the air stays inside. Now make the cup big enough to sit in. That is a diving bell.",
+                "Push an upside-down cup into water and the air stays in. Now make it big enough to sit in.",
                 "In 1691 the astronomer Edmond Halley, the one the comet is named after, built one and sat on the sea bed for an hour and a half. Barrels of fresh air were lowered down to him on ropes.");
             // The wayfinders' canoe.
             Vector3 cn = DisplayCase(kit, new Vector3(-84f, 0f, -16f), new Vector3(2.2f, 2.3f, 4.4f));
@@ -430,7 +430,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cube, cn + new Vector3(-0.3f, 0.9f, 0f), new Vector3(0.04f, 1.1f, 0.04f), DarkWood));
             NoShadow(kit.Deco(PrimitiveType.Cube, cn + new Vector3(-0.3f, 1f, 0.3f), new Vector3(0.03f, 0.8f, 0.8f), PatchworkAssets.Felt(new Color(0.85f, 0.7f, 0.5f)), new Vector3(20f, 0f, 0f)));
             Plaque(kit, new Vector3(-81.6f, 0f, -16f), 90f, "The Wayfinders",
-                "The people of the Pacific crossed thousands of miles of open ocean in canoes like this, and found islands no bigger than a dot on the map.",
+                "People crossed the Pacific in canoes like this, and found tiny islands.",
                 "They carried the whole sky in their heads: which star rises where, how the swells run, which way the birds fly home at dusk. No instruments at all.");
             // An astrolabe on the wall by the north door.
             var astro = kit.Group("Astrolabe", new Vector3(-67f, 5f, -10.05f));
@@ -440,7 +440,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(0f, -0.1f, 0f), new Vector3(0.12f, 0.04f, 3.2f), Brass, new Vector3(0f, 35f, 0f), astro));
             NoShadow(kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0f, -1.95f), Vector3.one * 0.5f, Brass, default(Vector3), astro));
             Plaque(kit, new Vector3(-67f, 0f, -11.6f), 180f, "The Astrolabe",
-                "Hold it up, line the pointer on a star, and it will tell you the time, how far north you are, and which way is home. A pocket-sized model of the sky.",
+                "A pocket-sized sky. It tells you the time and which way is home.",
                 "Scholars in Baghdad, Cairo and Córdoba made the finest ones, a thousand years ago.");
             Banner(kit, new Vector3(-53f, 15f, -10.05f), 180f, 3f, 7f, StarCloth, 2);
             Banner(kit, new Vector3(-67f, 15f, -10.05f), 180f, 3f, 7f, PlumStars, 3);

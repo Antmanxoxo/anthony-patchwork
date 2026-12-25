@@ -347,7 +347,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the baleen", new Vector3(-14f, 0f, -84f), 0f, 6f, new Vector3(1.9f, 2.8f, 1f), out g, "Baleen",
-                "A blue whale has no teeth at all. Instead, hundreds of plates of baleen hang down from the roof of its mouth, made of keratin, the same stuff as your fingernails.",
+                "No teeth! A blue whale strains its dinner through plates like your fingernails.",
                 "It takes a huge gulp of sea, pushes the water out again through the bristly fringe on the baleen, and swallows what's caught: krill, by the tonne. On a good day's feeding, as much as four tonnes of them.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(1.9f, 2.8f, 1f), false);
             var b = new RmBits(kit, g);
@@ -376,7 +376,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the whale's earplug", new Vector3(14f, 0f, -72f), 0f, 6f, new Vector3(1.2f, 2f, 0.9f), out g, "The Whale's Earplug",
-                "A big whale's ear canal fills up, little by little, with a plug of wax: a layer every season of its life, light and dark, light and dark, like the rings in a tree.",
+                "A whale's earwax grows in layers, like the rings in a tree. Lovely.",
                 "Count the layers and you know how old the whale was. Scientists have even read what was in the sea round it, year by year, in the wax. Nobody ever has to clean a whale's ears.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(1.2f, 2f, 0.9f), false);
             var b = new RmBits(kit, g);
@@ -552,7 +552,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the amber", new Vector3(-44f, 0f, -95f), 270f, 7f, new Vector3(1f, 1.8f, 0.8f), out g, "Amber",
-                "Amber is the resin of ancient trees, gone as hard as stone. Before it set, now and then, a fly or an ant or a little spider got stuck in it, and has been there ever since.",
+                "Tree resin gone hard as stone. Sometimes with a fly stuck in it.",
                 "Some amber is more than a hundred million years old. The creatures inside are kept so perfectly you can still see the hairs on their legs.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(1f, 1.8f, 0.8f), false);
             var b = new RmBits(kit, g);
@@ -607,7 +607,7 @@ namespace Patchwork
             b.Box(tie, new Vector3(0.45f, 0.98f, 0.05f), new Vector3(0.012f, 0.6f, 0.012f), new Vector3(0f, 0f, 62f));
             b.Done("StickChart", true);
             RmPlaque(kit, at + new Vector3(1.8f, -at.y, 0f), 90f, 3f, "The Stick Chart",
-                "Sailors of the Marshall Islands, out in the middle of the Pacific, made maps from palm sticks and shells. The shells are islands. The curved sticks are swells: the way the sea bends and bounces as it rolls round the land.",
+                "A sailor's map: the shells are islands and the sticks are the swells.",
                 "The charts were left at home. A navigator learned his by heart, then out at sea he read the swells through the hull of his canoe, by feel, and found his way.");
         }
 
@@ -615,7 +615,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the water clock", new Vector3(-44f, 0f, -44f), 270f, 7f, new Vector3(1.2f, 1.7f, 1.2f), out g, "The Water Clock",
-                "The oldest clock of its kind ever found was made in Egypt about three and a half thousand years ago: a stone bowl with a tiny hole near the bottom, and rings of marks inside.",
+                "A stone bowl with a tiny hole. It leaks the time.",
                 "Fill it at sunset and let it drip. The lower the water, the later the night. With one of these, the priests could tell the hours in the dark, when a sundial was no use at all.")) return;
             var b = new RmBits(kit, g);
             Vector3 top = new Vector3(0f, 0.9f, 0f);
@@ -680,7 +680,7 @@ namespace Patchwork
                     b.Ring(IronMat, new Vector3(s * 1.2f, 0.9f + k * 0.13f, 0.12f), new Vector3(0f, k % 2 == 0 ? 0f : 90f, 0f), 0.05f, 0.015f, 6);
             b.Done("MegalodonJaws", true);
             RmPlaque(kit, at + new Vector3(2.4f, -at.y, 0f), 90f, 3f, "Megalodon",
-                "This is how wide the jaws of Megalodon may have opened: the biggest shark there has ever been, which hunted whales until about three and a half million years ago.",
+                "This is how wide the biggest shark ever may have opened its mouth.",
                 "Nobody has ever found a whole one. A shark's skeleton is soft cartilage, which hardly ever turns to stone. What it left behind was teeth, thousands and thousands of them, some as big as your hand.");
         }
 
@@ -688,7 +688,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the coprolite", new Vector3(-74f, 0f, -14.5f), 180f, 7f, new Vector3(1f, 1.6f, 0.8f), out g, "A Coprolite",
-                "That is a coprolite: a fossilised dropping. Yes, really. It's been stone for a very, very long time, and it doesn't smell of anything at all.",
+                "A fossilised dropping. Yes, really. It doesn't smell of anything.",
                 "They're some of the most useful fossils there are. Cut one open and you find out what an animal had for its dinner millions of years ago: crunched-up bones, fish scales, seeds.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(1f, 1.6f, 0.8f), false);
             var b = new RmBits(kit, g);
@@ -746,7 +746,7 @@ namespace Patchwork
             for (int k = 0; k < 5; k++) b.Ball(Brass, new Vector3(0.42f, -2.4f + k * 1.2f, 0.12f), Vector3.one * 0.03f, 2, 4);
             b.Done("KelpGrowthChart", true);
             RmPlaque(kit, at + new Vector3(-1.6f, -at.y, 2.2f), 270f, 3f, "How Fast Kelp Grows",
-                "Giant kelp is one of the fastest-growing things there is. In a good summer, one frond can grow half a metre in a single day: look at the gold on the board.",
+                "One frond can grow half a metre in a day: look at the gold on the board.",
                 "Every blade has a little gas-filled float at its root, to hold it up towards the light. It's a forest of trees with no wood in them, held up by bubbles.");
         }
 
@@ -754,7 +754,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the otters' urchins", new Vector3(-46f, 0f, 15.6f), 180f, 6f, new Vector3(1.2f, 1.1f, 0.9f), out g, "Who Looks After the Forest",
-                "Sea urchins eat kelp. Left to themselves they can chew a whole forest down to bare rock.",
+                "Left to themselves, sea urchins can chew a whole kelp forest to bare rock.",
                 "Sea otters eat sea urchins, cracking them open on a stone balanced on their tummies. Where the otters came back, so did the kelp. And an otter often keeps a favourite stone for years, tucked in a pocket of loose skin under its arm.")) return;
             var b = new RmBits(kit, g);
             b.Box(DarkWood, new Vector3(0f, 0.4f, 0f), new Vector3(1f, 0.8f, 0.7f));
@@ -853,7 +853,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the diver's air pump", new Vector3(-80f, 0f, 71f), 180f, 7f, new Vector3(1.6f, 1.6f, 1.1f), out g, "The Air Pump",
-                "Before divers carried tanks of air on their backs, a diver in a brass helmet breathed air pumped down a hose from the boat, by people turning handles like these for as long as he was down.",
+                "Before air tanks, people turned these handles so a diver could breathe.",
                 "The pumpers worked in shifts and never stopped. The diver talked to them by tugging on a rope: one tug for \"all well\", and other signals for \"more air\" or \"pull me up\".")) return;
             var b = new RmBits(kit, g);
             var wood = PatchworkAssets.Planks(new Color(0.5f, 0.32f, 0.2f));

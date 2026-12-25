@@ -721,7 +721,7 @@ namespace Patchwork
             for (int i = 0; i < 9; i++)
                 NoShadow(kit.Deco(PrimitiveType.Cylinder, nt + Vector3.up * (0.2f + i * 0.3f), new Vector3(0.17f - i * 0.012f, 0.02f, 0.17f - i * 0.012f), PatchworkAssets.Felt(new Color(0.8f, 0.74f, 0.6f)), new Vector3(8f, i * 30f, 4f)));
             Plaque(kit, new Vector3(-14f, 0f, -88.1f), 0f, "The Unicorn's Horn",
-                "For hundreds of years, kings paid fortunes for unicorn horns like this one, and drank from cups made of them to be safe from poison.",
+                "Kings paid fortunes for \"unicorn horns\" like this one.",
                 "It's a tooth. It belongs to the narwhal, a small Arctic whale, and it grows straight out through the upper lip in a spiral, up to three metres long.");
             // Velvet benches round the armillary, and telescopes on the east balcony.
             TownKit.Bench(kit, new Vector3(-9.5f, 0f, -86f), 90f);
@@ -764,7 +764,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Sphere, slab + new Vector3(0.36f, 0.4f, 2.2f), new Vector3(0.08f, 0.36f, 0.36f), PatchworkAssets.Felt(new Color(0.3f, 0.25f, 0.22f))));
             PointLight(kit, slab + new Vector3(2.4f, 0.6f, 0f), LampGold, 7f, 1.1f);
             Plaque(kit, new Vector3(-85.4f, 0f, -72f), 90f, "Ichthyosaur",
-                "A reptile shaped like a dolphin, with eyes as big as dinner plates for hunting in the deep. Mary Anning was twelve when she and her brother Joseph dug the first complete one out of a cliff, in 1811.",
+                "A reptile shaped like a dolphin. Mary Anning helped dig up the first whole one at twelve.",
                 "Nobody had a word for it. The idea that whole kinds of animal could die out and vanish was brand new, and skeletons like this one were the proof.");
             // Glowing minerals.
             Vector3 mc = DisplayCase(kit, new Vector3(-84.6f, 0f, -40f), new Vector3(2.2f, 2.4f, 3f));
@@ -774,7 +774,7 @@ namespace Patchwork
                     NoShadow(kit.Deco(PrimitiveType.Cube, mc + new Vector3((k % 2 - 0.5f) * 0.3f, 0.3f + k * 0.08f, -1f + i * 0.66f + (k / 2) * 0.18f), new Vector3(0.16f, 0.5f + k * 0.14f, 0.16f), PatchworkAssets.Glow(gems[i], 1.3f),
                         new Vector3(k * 14f - 20f, k * 40f, i * 9f - 12f)));
             Plaque(kit, new Vector3(-82.2f, 0f, -40f), 90f, "Crystals",
-                "Nobody carved these. A crystal builds itself, one layer of atoms at a time, always at exactly the same angles. Given a few million years and a quiet crack in the rock, this is what salt water and patience can do.");
+                "Nobody carved these. Crystals build themselves, one layer at a time.");
             // Footprints across the floor, heading for the door (somebody large came this way).
             var mud = PatchworkAssets.Felt(new Color(0.42f, 0.3f, 0.26f));
             for (int i = 0; i < 9; i++)
@@ -871,7 +871,7 @@ namespace Patchwork
             }
             PointLight(kit, tp + Vector3.up * 2.4f, new Color(0.4f, 0.95f, 0.9f), 8f, 1.3f);
             Plaque(kit, new Vector3(-74f, 0f, 7.6f), 0f, "The Touch Pool",
-                "A starfish has no brain and no blood: it pumps sea water round its body instead. If it loses an arm, it grows another. Some kinds can grow a whole new starfish from the arm.");
+                "A starfish has no brain and no blood. Lose an arm? Grow another.");
             // Two tall columns of seahorses on the far terrace.
             for (int i = 0; i < 2; i++)
             {
@@ -897,7 +897,7 @@ namespace Patchwork
                 PointLight(kit, c + new Vector3(0f, 3f, -2f), new Color(0.3f, 0.9f, 0.85f), 8f, 1.2f);
             }
             Plaque(kit, new Vector3(-75f, 0f, 68.8f), 180f, "Seahorses",
-                "A fish that swims standing up, holds on to the weed with its tail so it isn't swept away, and can look two ways at once. And it is the father, not the mother, who carries the babies: up to a thousand at a time.");
+                "It swims standing up, and the father carries the babies.");
             // Weed hanging from the roof beams, plankton in the air.
             for (int i = 0; i < 16; i++)
                 Vine(kit, new Vector3(-84f + (i * 13) % 50, KelpTop - 1f, 8f + (i * 7) % 64), 4f + (i % 4) * 1.6f, KelpCols[i % KelpCols.Length], 40 + i);
@@ -934,7 +934,7 @@ namespace Patchwork
             Beam(kit, bs + Vector3.up * 2.3f, bs + new Vector3(1.5f, DeepTop - bs.y, 2f), 0.1f, IronMat);
             PointLight(kit, bs + Rot(20f) * new Vector3(0f, 0.6f, 4f), new Color(1f, 0.9f, 0.6f), 13f, 1.8f);
             Plaque(kit, new Vector3(22f, 0f, TunnelZ - 3.1f), 0f, "The Bathysphere",
-                "A hollow steel ball on the end of a cable. In 1934 William Beebe and Otis Barton squeezed inside one, were bolted in, and were lowered half a mile down into the dark off Bermuda.",
+                "In 1934 two men were bolted into a steel ball and lowered half a mile into the dark.",
                 "Beebe described what he saw by telephone to the ship above: fish with lights along their sides, like liners passing in the night. Nobody believed half of it until much later, when it all turned out to be true.");
             // A giant squid in the far corner, watching, its arms stirring.
             Vector3 sq = new Vector3(32f, 6f, 93f);
@@ -1210,7 +1210,7 @@ namespace Patchwork
             TownKit.Solid(kit, mn + Vector3.up * 2.4f, new Vector3(2.6f, 3.8f, 2.6f), 0f);
             PointLight(kit, mn + new Vector3(2f, 2.6f, -3f), new Color(0.9f, 0.92f, 1f), 9f, 1.2f);
             Plaque(kit, new Vector3(-0.6f, DeckY, 15.2f), 90f, "The Moon",
-                "In July 1969 two people climbed down a ladder and walked about on it. There is no wind there and no rain, so their footprints are still exactly as they left them, and will be for millions of years.",
+                "There's no wind on the Moon, so the first footprints are still there.",
                 "The Moon is also why this museum is where it is. Twice a day it pulls the whole sea up towards itself, and lets it go again.");
             // Star-chart tables on the east landing, and a comet under the roof.
             foreach (var tpos in new[] { new Vector3(40.4f, DeckY, 16.7f), new Vector3(36f, DeckY, 11.5f) })   // (the second well back from the gallery door)

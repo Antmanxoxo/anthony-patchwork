@@ -99,7 +99,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cube, mt + Vector3.up * 0.69f, new Vector3(0.74f, 0.04f, 0.74f), Brass));
             PointLight(kit, mt + new Vector3(0f, 1.2f, 0.4f), new Color(0.9f, 0.92f, 1f), 3.5f, 1f);
             Plaque(kit, new Vector3(50.4f, Y, -4.2f), 180f, "A Piece of the Moon",
-                "Between 1969 and 1972, twelve astronauts walked on the Moon, and between them they brought 382 kilograms of it home: rocks, pebbles and dust.",
+                "Twelve astronauts brought 382 kilograms of the Moon home.",
                 "Some of the rocks are older than almost anything that's ever been found on Earth.");
         }
     }

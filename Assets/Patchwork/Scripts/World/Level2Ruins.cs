@@ -173,7 +173,7 @@ namespace Patchwork
             // ----- The entry terrace -----
             kit.AddCheckpoint(new Vector3(48f, 0f, 66f), 90f);
             Plaque(kit, new Vector3(51f, 0f, 71.4f), 180f, "Drowned Cities",
-                "The city of Thonis-Heracleion was once the greatest port in Egypt. Then the ground beneath it turned to soup, and it slid into the sea and was forgotten for over a thousand years.",
+                "The greatest port in Egypt, until it slid into the sea. Forgotten for over a thousand years.",
                 "Divers found it again in the year 2000, under ten metres of water and a blanket of sand: temples, statues, sixty-four ships, all still there.");
             kit.Hint(new Vector3(49f, 1.5f, 66f), new Vector3(8f, 4f, 10f), "The Sunken Ruins",
                 "Hop the columns to the temple.");
@@ -194,7 +194,7 @@ namespace Patchwork
                 NoShadow(kit.Deco(PrimitiveType.Sphere, p + new Vector3(0.1f, 0.3f, 0.26f), new Vector3(0.24f, 0.1f, 0.1f), PatchworkAssets.Felt(CreamCol)));
             }
             Plaque(kit, new Vector3(74f, 0f, 11.2f), 0f, "Amphorae",
-                "The cardboard boxes of the ancient world: clay jars for carrying oil, wine, olives and fish sauce. The pointed bottom let them be stacked in the hold of a ship, row upon row.",
+                "Clay jars for oil, wine and fish sauce: the cardboard boxes of the ancient world.",
                 "When divers find a wreck, the wood has usually rotted away. What's left is the cargo: a ship-shaped heap of jars on the sea bed.");
             Vector3 lh = Plinth(kit, new Vector3(90f, 0f, 10f), new Vector3(3f, 0.6f, 3f));
             for (int i = 0; i < 3; i++)
@@ -203,13 +203,13 @@ namespace Patchwork
             PointLight(kit, lh + Vector3.up * 5.6f, LampGold, 14f, 1.4f);
             TownKit.Solid(kit, lh + Vector3.up * 2.6f, new Vector3(1.9f, 5.2f, 1.9f), 0f);
             Plaque(kit, new Vector3(90f, 0f, 12.6f), 0f, "The Lighthouse of Alexandria",
-                "For sixteen hundred years the tallest lighthouse ever built stood at the mouth of Alexandria's harbour, with a fire at the top and a mirror to throw its light out to sea.",
+                "It stood at Alexandria for sixteen hundred years, with a fire at the top.",
                 "Earthquakes brought it down in the end. In 1994 divers found its great stone blocks lying on the harbour floor, right where they fell.");
             Person(kit, new Vector3(66f, 0f, 20f), 20f, ToyNpc.Kind.JackInBox, "Dr. Trowel", new Color(0.75f, 0.6f, 0.35f), new Color(0.3f, 0.6f, 0.55f), 1.1f, () => new[]
             {
-                "Careful! Every one of those stones is priceless. ...You hopped on all of them, didn't you.",
-                "Never mind. They've had worse. They've had the whole sea sitting on them.",
-                "The lift's that big cardboard box in the corner. Don't laugh, it's perfectly safe. It opens for three Heartstrings. There's one on the temple altar, if you're short."
+                "Every one of those stones is priceless. ...You hopped on all of them, didn't you.",
+                "Never mind. They've had the whole sea sitting on them.",
+                "The lift's the big cardboard box in the corner. There's a Heartstring on the altar, too."
             });
             foreach (float x in new[] { 56f, 68f, 96f }) Sconce(kit, new Vector3(x, 4.4f, 6f), 0f, x == 68f || x == 96f);
             Banner(kit, new Vector3(90f, 18f, 6.1f), 0f, 3.2f, 8f, StarCloth, 3);
@@ -251,7 +251,7 @@ namespace Patchwork
                 TownKit.Solid(kit, b + Vector3.up * 0.8f, new Vector3(0.6f, 1.6f, 0.6f), 0f);
             }
             Plaque(kit, new Vector3(71.6f, 1.2f, 54.4f), 200f, "Saved by the Sea",
-                "On land, old bronze statues were melted down for coins and old marble was burned to make lime. Almost none survived. The ones we still have mostly spent two thousand years on the sea bed, where nobody could get at them.",
+                "On land, old bronze was melted for coins. The sea kept these safe.",
                 "Two of the finest were spotted in 1972 by a man out snorkelling on his holiday. He saw an arm sticking out of the sand.");
             kit.Updraft(new Vector3(78.6f, 1.2f, 62.6f), 12f, LevelKit.UpdraftStyle.Steam);
             // Moss and weed on the stones.
@@ -318,7 +318,7 @@ namespace Patchwork
             kit.Anchor(new Vector3(85f, 8.4f, 47f), 13.5f, LevelKit.AnchorStyle.Lantern, RuinTop - 1.3f - 8.4f - 0.6f);
             Level2Light(kit, new Vector3(92f, 6f, 44f));
             Plaque(kit, new Vector3(89.4f, 2.2f, 49.6f), 220f, "The Vasa",
-                "In 1628 the grandest warship in Sweden set out on her very first voyage, to cheers and cannon salutes. She had sailed about as far as you could throw a ball twenty times when a puff of wind tipped her over, and down she went.",
+                "Sweden's grandest warship set sail in 1628. A puff of wind tipped her over.",
                 "She had too many guns up top and not enough weight below. She lay in the cold mud for 333 years, was lifted out nearly whole in 1961, and you can go and see her today.");
             kit.Hint(new Vector3(88.5f, 3.5f, 44f), new Vector3(6f, 4f, 8f), "The Crow's Nest", "Climb the crates and the mast.");
             // Barrels and a chest on deck.
@@ -487,7 +487,7 @@ namespace Patchwork
             kit.Hint(new Vector3(36f, DeckY + 1.5f, 12f), new Vector3(10f, 4f, 10f), "The Orrery Bridge",
                 "Ride the planets across.");
             Plaque(kit, new Vector3(33f, DeckY, 16.4f), 180f, "The Orrery",
-                "A clockwork model of the sun and its planets. Turn the handle and they all go round at the right speeds: years in seconds.",
+                "Turn the handle and the planets go round at the right speeds: years in seconds.",
                 "It's named after the Earl of Orrery, who had one made in about 1704. The clockmaker who actually invented it, George Graham, got rather less of the credit.");
             foreach (float x in new[] { 34f, 6f }) HangingLantern(kit, new Vector3(x, DeckY + 8f, 12f), top, 18f, 1.2f);
             foreach (float x in new[] { 12f, 22f, 32f })
@@ -639,8 +639,7 @@ namespace Patchwork
             director.TelescopeLook = C + new Vector3(0f, 30f, 12.5f);
             director.ObservatoryCentre = C;
             riddlePlaques[0] = Plaque(kit, C + new Vector3(3.2f, 1f, -2.6f), 200f, "The Great Telescope",
-                "In the winter of 1609 Galileo pointed a telescope at the night sky, which almost nobody had thought to do. He saw mountains on the Moon. He saw that the Milky Way is made of stars. And he saw four little moons going round Jupiter.",
-                "That last one changed everything. If moons could circle Jupiter, then not everything in the heavens went round the Earth.");
+                "In the winter of 1609 Galileo looked up and saw four little moons going round Jupiter.");
             kit.Hint(C + new Vector3(0f, 1.5f, 14f), new Vector3(14f, 4f, 10f), "The Observatory",
                 "You made it! Look through the telescope.");
 
@@ -694,15 +693,15 @@ namespace Patchwork
             kit.GoldenButton("L2_b_library", C + new Vector3(Mathf.Cos(204f * Mathf.Deg2Rad) * 22.6f, 6.6f, Mathf.Sin(204f * Mathf.Deg2Rad) * 22.6f));
             kit.ThreadLine(C + new Vector3(Mathf.Cos(150f * Mathf.Deg2Rad) * 22.6f, 6.3f, Mathf.Sin(150f * Mathf.Deg2Rad) * 22.6f), C + new Vector3(Mathf.Cos(170f * Mathf.Deg2Rad) * 22.6f, 6.3f, Mathf.Sin(170f * Mathf.Deg2Rad) * 22.6f), 4);
             Plaque(kit, C + new Vector3(-12.6f, 0f, 3.4f), 0f, "The Moon and the Sea",
-                "Twice a day, every day, the whole ocean bulges up towards the Moon and follows it round the world. That's the tide. The sea and the sky have been holding hands all along.",
+                "The ocean bulges up towards the Moon. That's the tide.",
                 "It's why this museum keeps its telescope at the bottom of the sea. It seemed the proper place.");
 
             // ----- People, and things to sit on -----
             Person(kit, C + new Vector3(9f, 0f, 9f), 220f, ToyNpc.Kind.Bird, "Stella", new Color(0.3f, 0.3f, 0.6f), new Color(1f, 0.85f, 0.45f), 1.4f, () => new[]
             {
                 "Shh! ...Oh, it's all right, she's gone round the back again.",
-                "I've watched that whale every night for eleven years. She has stars on her back. I've counted them. I've named most of them.",
-                "Go on, have a look through the big telescope. It's the best seat in the house."
+                "She has stars on her back. I've named most of them.",
+                "Go on, have a look through the big telescope."
             });
             Vector3 desk = C + new Vector3(13f, 0f, -9f);
             kit.Block(desk + Vector3.up * 0.55f, new Vector3(3.4f, 1.1f, 1.6f), WoodCol, "ChartDesk", DarkWood);
@@ -727,7 +726,7 @@ namespace Patchwork
                 kit.Block(new Vector3(s * 10.5f, DeckY + 4.5f, -45f), new Vector3(1.2f, 9f, 2.8f), StoneCol, "OverlookCheek", stone);
             }
             Plaque(kit, new Vector3(6f, DeckY, -49.2f), 0f, "The Whole Museum",
-                "From up here you can see all of it at once: the whale, the armillary, the Great Window. Every museum is really just somebody saying, \"Look. Look at this. Isn't it wonderful?\"");
+                "\"Look. Look at this. Isn't it wonderful?\" That's all a museum is.");
             Trail(kit, 50, new Vector3(-4f, DeckY + 1.3f, -50f), new Vector3(0f, DeckY + 1.3f, -50.4f), new Vector3(4f, DeckY + 1.3f, -50f));
         }
     }

@@ -70,52 +70,52 @@ namespace Patchwork
             float wx = cx - 13f, ex = cx + 13f;
             Armour(kit, new Vector3(wx, 0f, -4f), 90f, Warrior.Knight);
             Plaque(kit, new Vector3(wx + 2.6f, 0f, -1.6f), 90f, "A Knight's Harness",
-                "A full suit of plate armour, made to measure about 1480. It weighs about as much as a seven-year-old, spread all over the body, and a knight in it could run, climb a ladder and vault onto his horse.",
+                "Armour from about 1480. It weighs as much as a seven-year-old, and a knight could still climb a ladder in it.",
                 "The idea that knights had to be lifted into the saddle with a crane is a joke somebody made up much later.");
             Armour(kit, new Vector3(wx, 0f, -13f), 90f, Warrior.Hoplite);
             Plaque(kit, new Vector3(wx + 2.6f, 0f, -10.6f), 90f, "The Hoplite",
-                "A citizen-soldier of ancient Greece. His great round shield covered his own left side and the right side of the man next to him, so the whole line stood or fell together.",
+                "A Greek shield covered half of you and half of the man next to you.",
                 "The helmet is beaten out of a single sheet of bronze.");
             Armour(kit, new Vector3(wx, 0f, -22f), 90f, Warrior.Legionary);
             Plaque(kit, new Vector3(wx + 2.6f, 0f, -19.6f), 90f, "The Legionary",
-                "A Roman soldier carried his armour, his shield, two javelins, a spade, a cooking pot and three days' food, and marched thirty kilometres a day with the lot.",
+                "A Roman soldier marched thirty kilometres a day. With a cooking pot.",
                 "On the order \"testudo\", a squad locked their shields overhead and on every side, and walked forward like a tortoise.");
             Armour(kit, new Vector3(wx, 0f, -31f), 90f, Warrior.Viking);
             Plaque(kit, new Vector3(wx + 2.6f, 0f, -28.6f), 90f, "The Norse Raider",
-                "Mail shirt, round wooden shield, an iron cap. Notice what the helmet doesn't have: horns. No Viking helmet with horns has ever been found. An artist added them a thousand years later, for an opera.");
+                "No Viking helmet with horns has ever been found. Blame an opera.");
             Armour(kit, new Vector3(ex, 0f, -4f), 270f, Warrior.Samurai);
             Plaque(kit, new Vector3(ex - 2.6f, 0f, -1.6f), 270f, "Samurai Armour",
-                "Hundreds of small lacquered plates, laced together with silk cord: metres and metres of it, in the colours of the wearer's house. Light, flexible, and very nearly sewn rather than forged.",
+                "Hundreds of small lacquered plates, laced with silk. Very nearly sewn!",
                 "The crest on the helmet was so that friends could find you in the crush.");
             Armour(kit, new Vector3(ex, 0f, -13f), 270f, Warrior.Terracotta);
             Plaque(kit, new Vector3(ex - 2.6f, 0f, -10.6f), 270f, "The Terracotta Army",
-                "In 1974 some farmers in China, digging a well, struck the head of a clay soldier. He was one of about eight thousand, life-sized, buried in ranks to guard the tomb of the First Emperor.",
+                "In 1974 farmers digging a well in China found one clay soldier. There were about eight thousand.",
                 "They had stood in the dark for twenty-two centuries. No two of their faces are the same. (This one is a copy.)");
             Armour(kit, new Vector3(ex, 0f, -22f), 270f, Warrior.Mongol);
             Plaque(kit, new Vector3(ex - 2.6f, 0f, -19.6f), 270f, "The Steppe Archer",
-                "The riders of the Mongol empire could shoot from the saddle at full gallop, forwards or backwards, loosing the arrow at the moment all four hooves were off the ground.",
+                "Mongol riders could shoot at full gallop. Even backwards.",
                 "Their bow is made of horn, wood and sinew glued in layers: small enough to use on horseback, and stronger than a longbow.");
             Armour(kit, new Vector3(ex, 0f, -31f), 270f, Warrior.Eagle);
             Plaque(kit, new Vector3(ex - 2.6f, 0f, -28.6f), 270f, "The Eagle Warrior",
-                "Among the Aztecs, the bravest soldiers earned the right to dress as eagles or jaguars. The armour underneath is quilted cotton, two fingers thick, soaked in salt water to stiffen it.",
+                "Brave Aztec soldiers dressed as jaguars, in quilted cotton stiffened with salt water.",
                 "It worked so well against arrows that the Spanish took off their steel and wore it too. Padded patchwork, saving lives.");
 
             // ----- The horseman in the middle -----
             Horseman(kit, new Vector3(cx, 0f, -27f));
             Plaque(kit, new Vector3(cx, 0f, -21.4f), 0f, "The Joust",
-                "Two riders, a wooden fence between them, and a lance each: the idea was to break yours on the other fellow's shield. The horse wore armour as well, and a quilted coat in its rider's colours.",
+                "One fence, two riders, two lances. The horse dressed up too.",
                 "It was the great sport of its day. People collected favourite champions the way they collect footballers now.");
 
             // ----- The far end: weapons on the wall, the long embroidery, the castles -----
             WeaponWall(kit, new Vector3(cx, 0f, ArmsZ0 + 0.1f));
             Embroidery(kit, new Vector3(ArmsX0 + 0.12f, 3.4f, -20f), 90f, 26f);
             Plaque(kit, new Vector3(ArmsX0 + 3f, 0f, -20f), 90f, "The Long Embroidery",
-                "The Bayeux Tapestry isn't a tapestry at all. It's embroidery: wool stitched onto linen, seventy metres of it, telling the story of the Norman invasion of England in 1066 like a comic strip.",
+                "The Bayeux Tapestry is really embroidery: seventy metres of it, like a comic strip.",
                 "It has 626 people in it, 190 horses, 37 ships, and one comet. It is nearly a thousand years old and you can still see every stitch.");
             ModelKeep(kit, new Vector3(ArmsX0 + 9f, 0f, ArmsZ0 + 9f));
             Tenshu(kit, new Vector3(ArmsX1 - 8f, 0f, ArmsZ0 + 8f));
             Plaque(kit, new Vector3(ArmsX1 - 13.4f, 0f, ArmsZ0 + 8f), 90f, "The White Heron",
-                "Himeji Castle in Japan, finished in 1609 and never once taken. The paths up to the keep double back, split, and dead-end on purpose, so that an attacker gets thoroughly lost with people dropping things on him.",
+                "Himeji Castle's paths dead-end on purpose, so attackers get thoroughly lost.",
                 "Its white plaster walls are meant to look like a heron about to take off.");
             // The chessmen, in a case by the door.
             Vector3 cc = DisplayCase(kit, new Vector3(cx + 9f, 0f, 0.6f), new Vector3(2.6f, 2.3f, 1.8f));
@@ -128,12 +128,12 @@ namespace Patchwork
                 if (i % 2 == 0) NoShadow(kit.Deco(PrimitiveType.Cube, p + Vector3.up * 0.58f, new Vector3(0.18f, 0.06f, 0.18f), ivory));
             }
             Plaque(kit, new Vector3(cx + 9f, 0f, -1.2f), 180f, "The Lewis Chessmen",
-                "Carved from walrus tusk about 1150 and found in a sand dune on a Scottish island in 1831. The queens are holding their faces in their hands, the rooks are biting their shields, and every one of them looks deeply worried.");
+                "Walrus-tusk chessmen, about 1150. Every one of them looks deeply worried.");
             Person(kit, new Vector3(cx - 8f, 0f, -1f), 140f, ToyNpc.Kind.Nutcracker, "The Castellan", new Color(0.5f, 0.16f, 0.2f), new Color(1f, 0.82f, 0.4f), 0.75f, () => new[]
             {
-                "Welcome to the Hall of Arms. Touch nothing sharp. Which is to say, touch nothing.",
-                "They turn their heads, you know. I've told the Professor. He says it's the draught.",
-                "The castle at the far end is a model, and models are for climbing. There's something shiny on the tallest tower."
+                "Welcome to the Hall of Arms. Touch nothing sharp. So, touch nothing.",
+                "They turn their heads, you know. The Professor says it's the draught.",
+                "The model castle is for climbing. Something shiny's on the tallest tower."
             });
             // Banners: tall narrow war flags along the east side, pennants along the west.
             for (int i = 0; i < 4; i++)
@@ -564,7 +564,7 @@ namespace Patchwork
             kit.Hint(c + new Vector3(2f, 1.5f, 8f), new Vector3(8f, 4f, 5f), "The Model Castle",
                 "Tower to tower, up to the golden button.");
             Plaque(kit, c + new Vector3(4.2f, 0f, 8.2f), 0f, "A Castle",
-                "A castle is a machine for making a few people very hard to get at. Every part has a job: the towers stick out so defenders can shoot along the wall, and the stairs wind clockwise so an attacker climbing them has no room to swing his sword arm.",
+                "Castle stairs often wind clockwise, so attackers have no room to swing a sword.",
                 "This model was built by the museum's carpenters, who would like it known that it has been climbed on since the day it was finished.");
             PointLight(kit, c + new Vector3(2f, 7f, 5f), new Color(1f, 0.85f, 0.65f), 14f, 1.2f);
         }

@@ -219,7 +219,7 @@ namespace Patchwork
             Rug(kit, new Vector3(-60f, 0f, 7f), new Vector2(7f, 18f), StarCloth, 0f, PatchworkAssets.Felt(new Color(0.4f, 0.85f, 0.8f)));
             Rug(kit, new Vector3(-60f, 0f, 66f), new Vector2(7f, 13f), StarCloth, 0f, PatchworkAssets.Felt(new Color(0.4f, 0.85f, 0.8f)));
             Plaque(kit, new Vector3(-55f, 0f, 15.4f), 180f, "The Kelp Forest",
-                "Kelp isn't a plant: it's an enormous seaweed. It has no roots, only a knot called a holdfast that grips the rock, and little gas-filled floats that hold it up towards the light.",
+                "Kelp has no roots, just a knotty grip on the rock and gas-filled floats to hold it up.",
                 "Sea otters wrap themselves in it before they go to sleep, so the tide doesn't carry them away. Sometimes they hold each other's paws as well, to be sure.");
             Vector3 aq = DisplayCase(kit, new Vector3(-44f, 0f, 4f), new Vector3(2.2f, 2.6f, 2.2f));
             for (int s = -1; s <= 1; s += 2)
@@ -230,13 +230,13 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cube, aq + new Vector3(0f, 0.7f, 0f), new Vector3(0.9f, 0.08f, 0.44f), IronMat));
             NoShadow(kit.Deco(PrimitiveType.Sphere, aq + new Vector3(0f, 1.5f, 0.3f), Vector3.one * 0.26f, IronMat));
             Plaque(kit, new Vector3(-44f, 0f, 6.3f), 0f, "The Aqualung",
-                "Until 1943, a diver was tied to the surface by an air hose. Then Jacques Cousteau and Émile Gagnan built this: air in a bottle on your back, and a valve that gives you a breath whenever you ask for one.",
+                "Cousteau and Gagnan's 1943 invention: air in a bottle, and a breath whenever you ask.",
                 "For the first time, people could swim about under the sea as freely as the fish. Most of what we know about kelp forests, we learned after that.");
             Person(kit, new Vector3(-66f, 0f, 14.5f), 150f, ToyNpc.Kind.Pirate, "Old Barnacle", new Color(0.3f, 0.4f, 0.55f), new Color(0.9f, 0.3f, 0.3f), 0.7f, () => new[]
             {
-                "Arr. Don't mind me. I'm not fishin'. I'm just holdin' a rod near some water.",
-                "There's four ways over, by my count. Hop the star patches up the middle. Swing the lanterns on the east side. Ride the warm vents on the west.",
-                "Or do what any sensible sailor'd do, and go as Water. Ye can swim the lot. There's even a spring by the big tank that'll throw ye up to the keepers' catwalk."
+                "Arr. I'm not fishin'. I'm just holdin' a rod near some water.",
+                "Hop the star patches, swing the lanterns, or ride the warm vents.",
+                "Or go as Water and swim the lot, like a sensible sailor."
             });
             kit.Hint(new Vector3(-60f, 1.5f, 13f), new Vector3(16f, 4f, 8f), "The Kelp Pool",
                 "Swim as Water, or hop the star patches across.");
@@ -247,11 +247,11 @@ namespace Patchwork
             kit.AddCheckpoint(new Vector3(-60f, 0f, 61f), 0f);
             TownKit.Bench(kit, new Vector3(-37f, 0f, 60f), 90f);
             Plaque(kit, new Vector3(-36f, 0f, 58.6f), 270f, "The Great Deep",
-                "Through this glass is the biggest tank in the museum: seven storeys of sea water. The way on is the tunnel, through the arch to your left.");
+                "Biggest tank in the museum, that. The tunnel's through the arch on your left.");
             Person(kit, new Vector3(-50f, 0f, 70f), 200f, ToyNpc.Kind.Teddy, "Button", new Color(0.8f, 0.6f, 0.4f), new Color(0.4f, 0.75f, 0.7f), 1.35f, () => new[]
             {
                 "I counted the fish in the big tank. There's a hundred and... lots.",
-                "The whale goes right over the tunnel. If you wait in the Bell you can see her tummy!"
+                "Wait in the Bell and the whale goes right over. You can see her tummy!"
             });
             Banner(kit, new Vector3(-60f, 17f, 75.9f), 180f, 3.4f, 9f, StarCloth, 2);
             Banner(kit, new Vector3(-74f, 17f, 75.9f), 180f, 3f, 8f, PlumStars, 3);
@@ -363,10 +363,10 @@ namespace Patchwork
             kit.ThreadLine(new Vector3(-24f, 1.3f, TunnelZ + 2.6f), new Vector3(-8f, 1.3f, TunnelZ + 2.6f), 5);
             kit.ThreadLine(new Vector3(20f, 1.3f, TunnelZ - 2.6f), new Vector3(36f, 1.3f, TunnelZ - 2.6f), 5);
             Plaque(kit, new Vector3(-14f, 0f, TunnelZ + 3.1f), 180f, "The Twilight Zone",
-                "Sunlight only reaches about two hundred metres down. Below that the sea is dusk, and below a thousand metres it is black: the biggest dark place on Earth.",
+                "Below a thousand metres the sea is black: the biggest dark place on Earth.",
                 "So the animals down there make their own light. Most creatures of the deep can glow. Light is how they hunt, hide, and say hello.");
             Plaque(kit, new Vector3(28f, 0f, TunnelZ - 3.1f), 0f, "The Deepest Dive",
-                "In 1960, Jacques Piccard and Don Walsh climbed into a steel ball called the Trieste and sank for nearly five hours, to the bottom of the Challenger Deep: almost eleven kilometres down.",
+                "In 1960 two men in a steel ball sank for nearly five hours to the deepest place in the sea.",
                 "On the way a window cracked with a bang. They kept going. At the very bottom, in the light of their lamp, they saw a flatfish looking back at them.");
             kit.Hint(new Vector3(-24f, 1.5f, TunnelZ), new Vector3(8f, 4f, 8f), "The Deepsea Tunnel",
                 "Bounce the jelly cushion up to the Heartstring.");
@@ -485,13 +485,13 @@ namespace Patchwork
             }
             PointLight(kit, c + Vector3.up * 3f, new Color(0.45f, 0.6f, 1f), 13f, 1.1f);
             Plaque(kit, c + new Vector3(-3.4f, 0f, 5.6f), 150f, "Jellyfish",
-                "No brain, no bones, no heart, and nearly all water: and yet jellyfish have drifted through the sea for more than five hundred million years. They are older than trees. They are older than fish.",
+                "No brain, no bones, no heart. Jellyfish are older than trees.",
                 "One kind can even grow young again when it's hurt, and start its life over from the beginning.");
             Person(kit, c + new Vector3(4.2f, 0f, -5.2f), 320f, ToyNpc.Kind.Teddy, "Bubbles", new Color(0.92f, 0.75f, 0.4f), new Color(0.3f, 0.5f, 0.8f), 0.95f, () => new[]
             {
                 "Shh. Listen. ...That's her. That's the whale.",
-                "I'm the diver. I go in on Tuesdays and wipe the inside of the glass. The sharks don't mind. The turtle supervises.",
-                "The Sunken Ruins are at the far end of the tunnel. Mind your step in there: it's more puddle than floor."
+                "I wipe the inside of the glass on Tuesdays. The turtle supervises.",
+                "The Ruins are at the end of the tunnel. More puddle than floor."
             });
             // Outside: jellyfish, all round and above.
             Color[] jc = { new Color(1f, 0.5f, 0.85f), new Color(0.55f, 0.75f, 1f), new Color(0.75f, 0.55f, 1f), new Color(0.5f, 1f, 0.9f) };

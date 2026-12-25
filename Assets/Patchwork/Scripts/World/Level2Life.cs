@@ -273,7 +273,7 @@ namespace Patchwork
             turn.gameObject.AddComponent<Rigidbody>().isKinematic = true;
             PointLight(kit, c + Vector3.up * 4.4f, new Color(1f, 0.82f, 0.55f), 16f, 1.8f);
             Plaque(kit, c + new Vector3(8.8f, 0f, 3f), 90f, "The Carousel",
-                "Carousels began as practice for knights: riders galloped in a circle trying to spear a ring. By the 1800s someone had the good sense to swap the real horses for carved ones and add music.",
+                "Carousels began as practice for knights. Swapping in wooden horses was a kindness.",
                 "This one has no horses at all. The museum's carpenters thought the sea creatures deserved a turn.");
             kit.Hint(c + new Vector3(9f, 1.5f, -4f), new Vector3(6f, 4f, 6f), "The Carousel", "Hop on!");
             Trail(kit, 10, c + new Vector3(0f, 1.9f, 6.2f), c + new Vector3(4.4f, 1.9f, 4.4f), c + new Vector3(6.2f, 1.9f, 0f), c + new Vector3(4.4f, 1.9f, -4.4f), c + new Vector3(0f, 1.9f, -6.2f), c + new Vector3(-4.4f, 1.9f, -4.4f));
@@ -308,9 +308,9 @@ namespace Patchwork
             var busker = Level1Builder.Toy(kit, new Vector3(-28.5f, 0f, -125.5f), 230f, ToyNpc.Kind.Teddy, "Strummer", new Color(0.55f, 0.35f, 0.3f), new Color(0.9f, 0.75f, 0.35f), ToyNpc.Instrument.Lute, 0.9f, Plum);
             busker.Lines = () => new[]
             {
-                "Evening! I play for the carousel. It goes round, I play the tune, everyone's happy.",
-                "The gulls don't tip, mind you. Gulls never tip.",
-                "Have you ridden it yet? Sit on the whale. The whale's the best one."
+                "Evening! It goes round, I play the tune, everyone's happy.",
+                "Gulls never tip.",
+                "Sit on the whale. The whale's the best one."
             };
             NoShadow(kit.Deco(PrimitiveType.Cylinder, new Vector3(-27.3f, 0.1f, -124.6f), new Vector3(0.7f, 0.1f, 0.7f), PatchworkAssets.Felt(Wine)));
             for (int i = 0; i < 4; i++)
@@ -578,9 +578,9 @@ namespace Patchwork
             // The cleaner, with her mop, her bucket and a sign.
             Person(kit, new Vector3(6.4f, 0f, -97f), 250f, ToyNpc.Kind.RagDoll, "Mrs. Sudsbury", new Color(0.4f, 0.55f, 0.7f), new Color(1f, 0.6f, 0.6f), 1.1f, () => new[]
             {
-                "Mind the wet floor, dear. Somebody tracked sand all the way in from the Ruins. Somebody with very small feet.",
-                "Forty years I've mopped round that whale. She drips, you know. Nobody believes me.",
-                "If you see the Professor, tell him the ducklings have been round the armillary thirty-one times and I'd like my floor back."
+                "Mind the wet floor, dear. Somebody small tracked sand in.",
+                "Forty years I've mopped round that whale. She drips, you know.",
+                "Those ducklings have been round thirty-one times. I'd like my floor back."
             });
             Vector3 mop = new Vector3(5.4f, 0f, -96.2f);
             kit.Deco(PrimitiveType.Cylinder, mop + new Vector3(0f, 1f, 0f), new Vector3(0.06f, 1f, 0.06f), DarkWood, new Vector3(0f, 0f, 12f));
@@ -619,7 +619,7 @@ namespace Patchwork
             guard.gameObject.AddComponent<SleepyBreath>().Body = body;
             Snores(kit, chair + new Vector3(0.3f, 2.2f, 0.1f));
             Talkative(kit, chair + Vector3.up * 1.8f, chair + new Vector3(0f, 0f, 1.6f), "Watchman Nod",
-                "Mmf... s'all right, Professor... the whale's still there... I counted her...",
+                "Mmf... the whale's still there... I counted her...",
                 "...one whale...",
                 "Zzz.");
             // A painter on the north gallery, painting the whale (badly).
@@ -636,9 +636,9 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Sphere, easel + new Vector3(0.7f, 1f, 0.3f), new Vector3(0.5f, 0.04f, 0.36f), PatchworkAssets.Print(PatchworkAssets.PrintKind.Polka, CreamCol, new Color(0.8f, 0.3f, 0.3f))));
             Person(kit, new Vector3(-23f, 8f, -48.9f), 180f, ToyNpc.Kind.Bunny, "Dabble", new Color(0.95f, 0.9f, 0.85f), new Color(0.5f, 0.6f, 0.9f), 1.35f, () => new[]
             {
-                "Shh, she's sitting very still for me. Bless her. She always does.",
-                "This is my forty-first whale. They keep coming out looking like a fishbone. I think that's the whale's fault.",
-                "Best view in the museum, up here. Apart from the Observatory. And the tunnel. And the Great Window. It's a good museum."
+                "Shh, she's sitting very still for me.",
+                "My forty-first whale. They keep coming out like fishbones.",
+                "Best view in the museum. Apart from all the others."
             });
             // A mouse who lives behind the café.
             var mouse = ToyCritter.Mouse(kit, new Vector3(-28.5f, 0f, -88f));
@@ -707,7 +707,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 1.15f, 0.25f), new Vector3(0.2f, 0.01f, 0.2f), PatchworkAssets.Felt(new Color(1f, 0.6f, 0.7f)), new Vector3(102f, 0f, 0f), board));
             TownKit.Solid(kit, new Vector3(-25.6f, 0.6f, -86.2f), new Vector3(0.6f, 1.2f, 0.9f), 70f);
             Plaque(kit, new Vector3(-25.4f, 0f, -94f), 90f, "The Whale's Tail Café",
-                "Closed. (A note underneath, in pencil: \"Help yourself to a biscuit. Take ONE. I have counted them. Love, Mrs. Sudsbury.\")");
+                "Closed. \"Take ONE biscuit. I have counted them. Love, Mrs. Sudsbury.\"");
             for (int i = 0; i < 3; i++)
                 PointLight(kit, new Vector3(-27.4f, 2.6f, i == 0 ? -94f : i == 1 ? -64f : -85.4f), LampGold, 7f, 0.9f);
         }
@@ -778,9 +778,9 @@ namespace Patchwork
             Leap(kit, Seal(kit, new Color(0.25f, 0.27f, 0.32f)), new Vector3(-84.5f, PoolSurface - 0.2f, 30f), new Vector3(-85.2f, PoolSurface - 0.2f, 35.6f), 2.5f, 8f, 3.2f, 0.35f);
             Person(kit, new Vector3(-48f, 0f, 15.4f), 330f, ToyNpc.Kind.RagDoll, "Keeper Coral", new Color(0.25f, 0.5f, 0.5f), new Color(1f, 0.75f, 0.4f), 1.2f, () => new[]
             {
-                "Watch the water. There! That's Salt. Pepper's the dark one, over by the big tank. They're showing off for you.",
-                "Seals aren't fish. They breathe air, just like you, and they can hold it for twenty minutes or more.",
-                "They're meant to be asleep. I'm meant to be asleep. Nobody in this museum is ever asleep, except Nod."
+                "There! That's Salt. Pepper's the dark one. They're showing off.",
+                "Seals breathe air, just like you. They hold it a lot longer.",
+                "They're meant to be asleep. So am I."
             });
             Vector3 bucket = new Vector3(-46.8f, 0f, 16.4f);
             kit.Deco(PrimitiveType.Cylinder, bucket + Vector3.up * 0.32f, new Vector3(0.66f, 0.32f, 0.66f), PatchworkAssets.Plain(new Color(0.6f, 0.62f, 0.7f), 0.7f));
@@ -947,9 +947,9 @@ namespace Patchwork
             float cx = (ArmsX0 + ArmsX1) * 0.5f;
             Person(kit, new Vector3(90.4f, 0f, -25.6f), 80f, ToyNpc.Kind.TinSoldier, "Squire Pim", new Color(0.3f, 0.45f, 0.35f), new Color(1f, 0.82f, 0.4f), 1.3f, () => new[]
             {
-                "Polishing. Always polishing. You breathe on armour and it goes spotty.",
-                "That one's the steppe archer's. He shot from the saddle at a full gallop, backwards. I can barely ride a carousel forwards.",
-                "Did you see the helmets turn? They do that. I just say \"good evening\" and carry on."
+                "Breathe on armour and it goes spotty. Always polishing.",
+                "The steppe archer shot backwards at a gallop. I can barely ride a carousel.",
+                "The helmets turn. I just say \"good evening\" and carry on."
             });
             NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(91.2f, 1.1f, -25.2f), new Vector3(0.3f, 0.04f, 0.3f), PatchworkAssets.Felt(CreamCol), new Vector3(20f, 30f, 10f)));
             // The castellan's dog asleep beside the horseman.

@@ -230,10 +230,10 @@ namespace Patchwork
             // ----- Oskar, with his sandwiches and his flask -----
             Person(kit, new Vector3(-60.2f, -8f, 114.2f), 250f, ToyNpc.Kind.TinSoldier, "Keeper Oskar", new Color(0.35f, 0.45f, 0.55f), new Color(0.95f, 0.8f, 0.4f), 0.95f, () => new[]
             {
-                "Lunch. Best seat in the museum, this. Reef on one side, the deep on the other, and nobody asks you to mop anything.",
-                "See that big grouper at the window? He waits for the shrimp to clean his teeth every day at one o'clock. Same as me, really.",
-                "Don't look at the Lantern Deep side too long. Something in there looks back. Very friendly. Very big eyes.",
-                "If you see the octopus with a biscuit, you didn't see the octopus with a biscuit."
+                "Lunch. Best seat in the museum, and nobody asks you to mop anything.",
+                "That grouper has his teeth cleaned every day at one. Same as me, really.",
+                "Something in the Lantern Deep looks back. Very friendly. Very big eyes.",
+                "If you see the octopus with a biscuit, no you didn't."
             });
             Vector3 stool = new Vector3(-61.1f, -8f, 116.5f);
             var lunch = kit.Group("OskarsLunch", stool + Vector3.up * 0.65f);
@@ -253,9 +253,9 @@ namespace Patchwork
             Person(kit, new Vector3(39.6f, Y, -1.8f), 0f, ToyNpc.Kind.JackInBox, "Pip", new Color(0.9f, 0.55f, 0.3f), new Color(0.35f, 0.5f, 0.9f), 1.45f, () => new[]
             {
                 "Shh! I'm waiting for a comet. They're very shy.",
-                "Halley's Comet only comes round every seventy-six years. The next time is 2061. I'll be ready.",
-                "My granny saw it in 1986. She said it looked like a smudge. A very important smudge.",
-                "If you wish on a comet, does the wish come back every seventy-six years too?"
+                "Halley's Comet is next due in 2061. I'll be ready.",
+                "My granny saw it in 1986. She said it was a very important smudge.",
+                "Do comet wishes come back every seventy-six years too?"
             });
             Mark("Narration_Pip", new Vector3(40.6f, Y + 1f, 1.5f));
         }
@@ -591,17 +591,17 @@ namespace Patchwork
             // Two more keepers at work: June up on the catwalk, Pippa out on the ice.
             Person(kit, new Vector3(-68.5f, CatY, 112f), 200f, ToyNpc.Kind.RagDoll, "Keeper June", new Color(0.2f, 0.4f, 0.55f), new Color(1f, 0.8f, 0.25f), 1.1f, () => new[]
             {
-                "Hello! Careful up here, the rail's only there to make you feel better.",
-                "I dropped my torch in the Lantern Deep this morning. Marlow thinks I'm making it up about the anglerfish. I'm not.",
-                "If you go down there, look for the light on the ledge halfway down. That's mine. It's waterproof, so it'll still be going.",
+                "Careful! The rail's only there to make you feel better.",
+                "I dropped my torch in the Lantern Deep. The anglerfish DID take it.",
+                "Look for a light on the ledge halfway down.",
                 "The diving boards are for feeding. Mostly. Nobody's watching."
             });
             Person(kit, new Vector3(-79.2f, 0.37f, 163.4f), 10f, ToyNpc.Kind.Bunny, "Keeper Pippa", new Color(0.85f, 0.85f, 0.9f), new Color(0.3f, 0.55f, 0.85f), 1.3f, () => new[]
             {
-                "Shh, don't startle them. Well, you can startle the big one. He's had three breakfasts.",
-                "Emperor penguins can dive deeper than five hundred metres. This tank's not that deep, but don't tell them.",
-                "The little grey ones are the chicks. That fluff isn't waterproof yet, so they stay up here with me.",
-                "Somebody keeps leaving chips on the ice. Penguins don't eat chips. Except Gerald. Gerald eats everything."
+                "Shh, don't startle them. You can startle the big one. He's had three breakfasts.",
+                "Emperors dive deeper than five hundred metres. Don't tell them this tank doesn't.",
+                "The grey fluffy ones are chicks. Not waterproof yet!",
+                "Penguins don't eat chips. Except Gerald. Gerald eats everything."
             });
             Vector3 pb = new Vector3(-78.2f, 0.37f, 163.1f);
             kit.Deco(PrimitiveType.Cylinder, pb + Vector3.up * 0.3f, new Vector3(0.5f, 0.3f, 0.5f), PatchworkAssets.Plain(new Color(0.7f, 0.72f, 0.75f), 0.6f));
@@ -644,7 +644,7 @@ namespace Patchwork
                 ge.Shy = 3.4f;
             }
             Plaque(kit, new Vector3(-75.4f, cb, 100.6f), 270f, "Garden Eels",
-                "Each garden eel lives in its own burrow in the sand, with just its front half poking out into the current to catch drifting food. A whole colony sways together like grass.",
+                "Each garden eel has its own burrow. The whole colony sways like grass.",
                 "Swim too close and they all slide down into their holes. Keep still, and they'll come back up.");
 
             // ----- The octopus, in its pot, with the biscuits -----
@@ -698,7 +698,7 @@ namespace Patchwork
             bisc.Build(kit.Root, "Biscuits", PatchworkAssets.Felt(new Color(0.85f, 0.65f, 0.38f)));
             NoShadow(kit.Deco(PrimitiveType.Cylinder, stash + new Vector3(-0.5f, 0.04f, 0.5f), new Vector3(0.7f, 0.03f, 0.7f), PatchworkAssets.Plain(new Color(0.7f, 0.2f, 0.25f), 0.6f), new Vector3(12f, 0f, 6f)));
             Plaque(kit, new Vector3(-70.4f, cb, 107.2f), 300f, "The Octopus",
-                "An octopus has three hearts and blue blood, can change its colour in a blink, and can squeeze through any gap bigger than its beak.",
+                "Three hearts, blue blood, and it fits through any gap bigger than its beak.",
                 "They're famous for getting out of their tanks at night. One in New Zealand slipped out, slid across the floor and escaped down a drainpipe to the sea. This one only goes as far as the biscuit tin.");
             Mark("Secret_Biscuits", stash);
 
@@ -748,7 +748,7 @@ namespace Patchwork
             beluga.Bob = 0.8f;
             Shoal(kit, new Vector3(-75f, -3.8f, 150f), 6f, 10f, 15f, 26, 0.3f, new Color(0.78f, 0.82f, 0.86f), 6161);
             Plaque(kit, new Vector3(-84.6f, fb, 156f), 90f, "The Beluga",
-                "Belugas are the white whales of the Arctic. They can turn their heads and pull faces, and they chatter, whistle and click so much that sailors called them sea canaries.",
+                "Belugas pull faces and chatter. Sailors called them sea canaries.",
                 "They're born grey, and take years to turn white.");
 
             // ----- The Mangrove: a manatee, grazing slowly along the bottom -----
@@ -757,7 +757,7 @@ namespace Patchwork
             manatee.Bob = 0.3f;
             manatee.Wiggle = 2f;
             Plaque(kit, new Vector3(-38.2f, mb, 145.6f), 270f, "The Manatee",
-                "Manatees are big, slow, gentle plant-eaters that graze on sea grass like underwater cows. Their nearest relatives on land are elephants.",
+                "Slow, gentle, and closest cousin on land to the elephant.",
                 "Sailors long ago who glimpsed them in the water are said to have told stories about mermaids.");
         }
 
@@ -801,7 +801,7 @@ namespace Patchwork
                 NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(0.42f, 1.02f, 0.05f) + Rot(arm * 72f) * new Vector3(0f, 0f, 0.07f), new Vector3(0.04f, 0.02f, 0.12f), bronze, new Vector3(0f, arm * 72f, 0f), bust));
             SpotLight(kit, top + new Vector3(-2.5f, 5f, 0f), top + Vector3.up * 1.2f, new Color(1f, 0.88f, 0.7f), 9f, 30f, 40f, false, false);
             Plaque(kit, new Vector3(9.8f, 0f, -92f), 260f, "Philip Henry Gosse",
-                "A naturalist who loved rock pools. In 1853 he helped stock the Fish House at London Zoo: the first public aquarium in the world.",
+                "He helped stock the world's first public aquarium in 1853. And what a beard.",
                 "The next year he wrote a book about keeping sea creatures in glass tanks at home, and gave them the name we still use: the aquarium.");
 
             // The visitors' book on its lectern, and a glass donation box with a few coins in it.

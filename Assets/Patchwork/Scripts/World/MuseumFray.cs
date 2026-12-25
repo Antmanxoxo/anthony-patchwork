@@ -1187,7 +1187,7 @@ namespace Patchwork
         }
 
         protected override bool Blocks(Vector3 from, bool finisher) { return state == State.Roll && !finisher; }
-        protected override string BlockHint { get { return "Only the third hit stops a roller mid-roll. Or step aside and hit it when it falls over."; } }
+        protected override string BlockHint { get { return "Hit rollers when they fall over, or with a third hit."; } }
         float dust;
 
         protected override void OnHurt(bool finisher)
@@ -1225,7 +1225,7 @@ namespace Patchwork
                     break;
                 case State.Rock:
                     // Back and forth, back and forth: here it comes.
-                    HintOnce("RollerRock", "An ammonite roller! When it rocks, it's about to roll. Step aside.");
+                    HintOnce("RollerRock", "When an ammonite rocks, step aside!");
                     rock = Mathf.Sin(st * 22f) * 16f;
                     if (dist > 0.1f) dir = Vector3.Slerp(dir, toP / dist, 1f - Mathf.Exp(-8f * dt));
                     if (st >= 0.7f) { state = State.Roll; st = 0f; bit = false; Sfx.PlayNear(SfxId.Whoosh, pos, 0.35f, 30f); }
@@ -1726,7 +1726,7 @@ namespace Patchwork
 
         protected override string BlockHint
         {
-            get { return Guarded ? "It won't come out of its helmet while its chessmen are about." : "Brass! Only the third hit of three tips it over."; }
+            get { return Guarded ? "It won't come out while its chessmen are about." : "Brass! Only the third hit of three tips it over."; }
         }
 
         protected override void OnBlocked(bool finisher)

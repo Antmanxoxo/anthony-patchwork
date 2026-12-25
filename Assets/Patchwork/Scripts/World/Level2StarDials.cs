@@ -29,9 +29,9 @@ namespace Patchwork
         static readonly int[] Answer = { 4, 1758, 8 };
         static readonly string[] ClueLine =
         {
-            "That's one of Stella's answers: Galileo saw FOUR moons going round Jupiter. (The Moons dial.)",
-            "That's one of Stella's answers: the comet came back, right on time, in 1758. (The Comet dial.)",
-            "That's one of Stella's answers: about eight hundred and fifty stars, so 8 hundreds. (The Stars dial.)",
+            "Galileo saw FOUR moons going round Jupiter. That's the Moons dial!",
+            "The comet came back in 1758. That's the Comet dial!",
+            "About eight hundred and fifty stars: 8 hundreds. That's the Stars dial!",
         };
         public static StarDials Instance { get; private set; }
         readonly int[] at = new int[3];
@@ -102,8 +102,8 @@ namespace Patchwork
         {
             var game = PatchworkGame.Instance;
             if (Quest == null || game == null) return;
-            if (Quest.DialsSet) { game.ShowToast("The dials are set. She's in the glass: go and look!"); return; }
-            if (!Quest.Defended) { game.ShowToast("A brass star dial. It won't turn while the Night Glass is blind."); return; }
+            if (Quest.DialsSet) { game.ShowToast("The dials are set. Go and look!"); return; }
+            if (!Quest.Defended) { game.ShowToast("It won't turn while the Night Glass is blind."); return; }
             at[i] = (at[i] + 1) % Options[i].Length;
             Sfx.PlayPitched(SfxId.Clack, 0.5f, 1.2f + at[i] * 0.03f);
             Refresh();

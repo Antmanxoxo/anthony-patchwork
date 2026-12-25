@@ -121,7 +121,7 @@ namespace Patchwork
                 b.Done("BasketShrimp");
             }
             RmPlaque(kit, new Vector3(-22f, 0f, TunnelZ - 3.1f), 0f, 4f, "The Venus' Flower Basket",
-                "A deep-sea sponge that builds itself a lattice out of glass, finer than lace and stronger than it looks, standing up on the sea floor on a tuft of glass threads.",
+                "A deep-sea sponge that builds itself out of glass, finer than lace.",
                 "A pair of tiny shrimp swim in when they're young, grow too big to get out again, and spend their whole lives inside it together. In Japan, one has been given as a wedding present.");
         }
 
@@ -239,7 +239,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the squashed cups", new Vector3(34f, 0f, TunnelZ + 3f), 180f, 5f, new Vector3(0.9f, 1.5f, 0.7f), out g, "Squashed Cups",
-                "These two foam cups were the same size once. One stayed up here. The other went down to the deep sea floor, tied to a scientist's instruments.",
+                "Two cups, once the same size. One went to the deep sea floor. Squash!",
                 "Down there, the weight of all the water overhead presses in from every side at once, hard enough to squeeze the air out of every bubble in the foam. So it came back up small: just the same shape, only tiny.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(0.9f, 1.5f, 0.7f), false);
             var b = new RmBits(kit, g);
@@ -375,7 +375,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the model of Pavlopetri", new Vector3(56f, 0f, 19.5f), 180f, 7f, new Vector3(1.6f, 1.3f, 1.1f), out g, "Pavlopetri",
-                "Off the south coast of Greece, under three or four metres of clear water, there's a whole town: streets, houses, courtyards and tombs, about five thousand years old.",
+                "A whole town, about five thousand years old, under a few metres of clear water.",
                 "It's thought to be the oldest drowned town ever found. A diver spotted it in 1967, and since then it has been mapped stone by stone, the way this little model shows it.")) return;
             var b = new RmBits(kit, g);
             b.Box(DarkWood, new Vector3(0f, 0.45f, 0f), new Vector3(1.6f, 0.9f, 1.1f));
@@ -498,7 +498,7 @@ namespace Patchwork
                 Shoal(kit, f + Vector3.up * 1.6f, 2.2f, 1.6f, 16f, 14, 0.22f, new Color(0.8f, 0.85f, 0.7f), 3110);
             }
             RmPlaque(kit, new Vector3(79f, 0f, 22.4f), 180f, 4f, "Sea Grass",
-                "Not a seaweed at all: sea grass is a real flowering plant, with roots and tiny flowers, whose ancestors left the land and went back into the sea.",
+                "Not a seaweed: a real flowering plant that went back to the sea.",
                 "Its meadows hold the sea bed together and hide baby fish. One meadow of it, off the island of Ibiza, is thought by some scientists to be a hundred thousand years old.");
         }
 
@@ -590,7 +590,7 @@ namespace Patchwork
                 RmSolid(kit, g, new Vector3(0f, 0.9f, -0.2f), new Vector3(1.2f, 1.8f, 0.8f));
             }
             RmPlaque(kit, new Vector3(97.2f, 0f, -20f), 270f, 5f, "The Mary Rose's Longbows",
-                "In 1545 the warship Mary Rose sank in front of the English fleet, with her crew and everything they had with them. In 1982 what was left of her was lifted out of the mud.",
+                "The warship Mary Rose sank in 1545. She came up again in 1982.",
                 "Inside were 137 longbows of yew and thousands of arrows: the only longbows from those days that have survived anywhere. The archers' bones show it too: years of drawing bows that strong had changed the shape of their shoulders.");
         }
 
@@ -655,7 +655,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the model trebuchet", new Vector3(96.6f, 0f, -8.6f), 270f, 7f, new Vector3(1.8f, 2.2f, 1.2f), out g, "The Trebuchet",
-                "A siege engine: a long throwing arm on a tall frame, with a great box of stones hung on its short end. Let the box drop and the long end whips up and over, and flings a boulder from a sling, further than any bow can shoot.",
+                "Drop the box of stones and the long arm flings a boulder. Whee.",
                 "In 1304 King Edward the First had the biggest one ever built in Britain dragged to Stirling Castle. He called it the Warwolf. The castle offered to surrender before it was even finished, and he made them stay inside until he'd tried it out.")) return;
             var b = new RmBits(kit, g);
             var wood = PatchworkAssets.Planks(new Color(0.55f, 0.4f, 0.28f));
@@ -693,7 +693,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the shirt of mail", new Vector3(63.6f, 0f, -48f), 90f, 7f, new Vector3(1.1f, 1.9f, 0.8f), out g, "A Shirt of Mail",
-                "Mail is made of iron rings, each one linked through four others and closed with its own tiny rivet, one at a time, by hand. A single shirt can have tens of thousands of them.",
+                "Tens of thousands of iron rings, each one closed by hand.",
                 "It's heavy, but it hangs from the shoulders like a coat, and you can move freely in it. Under it a soldier wore a thick padded jacket, to soften the blows that the rings stopped.")) return;
             var b = new RmBits(kit, g);
             // A wooden stand with a padded torso, and the mail hung on it.
@@ -864,7 +864,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "Kepler's ellipse", new Vector3(5f, DeckY, 16.4f), 180f, 6f, new Vector3(1.3f, 1.5f, 1.1f), out g, "Kepler's Rule",
-                "About four hundred years ago Johannes Kepler worked out that the planets don't go round the Sun in perfect circles. Each one goes round in an ellipse, a slightly squashed circle, with the Sun a little to one side of the middle.",
+                "Planets don't go round the Sun in circles. They go in slightly squashed ones.",
                 "And a planet speeds up as it swings in close to the Sun, and slows down again as it climbs away. Watch the little one on the table go round.")) return;
             var b = new RmBits(kit, g);
             b.Box(DarkWood, new Vector3(0f, 0.45f, 0f), new Vector3(1.3f, 0.9f, 1.1f));
@@ -1002,7 +1002,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the meteorite", new Vector3(43f, Y, -11.4f), 180f, 5f, new Vector3(1f, 1.1f, 0.8f), out g, "Touch a Shooting Star",
-                "This lump of iron has come further than anything else in the museum: it fell out of the sky. It's a piece of the inside of an asteroid that broke up long, long ago.",
+                "This lump of iron fell out of the sky. It's the inside of an asteroid.",
                 "The biggest ever found is still lying where it landed, on a farm in Namibia: the Hoba meteorite, about sixty tonnes, too heavy for anyone to move. Go on, touch this one. Everybody does. That's why that bit is shiny.")) return;
             var b = new RmBits(kit, g);
             b.Box(DarkStone, new Vector3(0f, 0.35f, 0f), new Vector3(0.9f, 0.7f, 0.7f));
@@ -1059,7 +1059,7 @@ namespace Patchwork
         {
             Transform g;
             if (!RmExhibit(kit, "the comet dust", new Vector3(47f, Y, -2.2f), 0f, 5f, new Vector3(1f, 1.6f, 0.8f), out g, "Comet Dust",
-                "In 2004 a spacecraft called Stardust flew through the cloud of dust round a comet, holding out a grid like a tennis racket, filled with aerogel: a foam of glass so light it's nearly all air.",
+                "In 2004 a spacecraft caught comet dust in a foam of glass that's nearly all air.",
                 "The dust hit it about six times faster than a rifle bullet, and stopped, gently, leaving long thin tracks like little carrots. In 2006 the capsule parachuted back down into the desert in Utah, and for the first time there was real comet dust to look at.")) return;
             Vector3 inside = RmCase(kit, g, new Vector3(1f, 1.6f, 0.8f), false);
             var b = new RmBits(kit, g);
@@ -1184,7 +1184,7 @@ namespace Patchwork
             swing.Period = 2f * Mathf.PI * Mathf.Sqrt(len / 9.81f);
             swing.Creep = 3f;
             RmPlaque(kit, f + new Vector3(2.4f, 0f, -1.4f), ObFacingIn(f) + 180f, 3f, "Foucault's Pendulum",
-                "In 1851 Leon Foucault hung a heavy ball on a very long wire from the dome of the Pantheon in Paris, set it swinging, and invited everybody in to watch.",
+                "In 1851 Foucault swung a heavy ball from a dome in Paris and showed the Earth turning.",
                 "The ball keeps swinging the same way. It's the floor that moves underneath it: the whole Earth turning, carrying the room round with it, so the pegs get knocked over one by one. (This one has been sped up a good deal, so you can see it happen.)");
         }
 
@@ -1260,7 +1260,7 @@ namespace Patchwork
             Vector3 want = Observatory + new Vector3(-5f, 0f, -13f);
             Transform g;
             if (!RmExhibit(kit, "the red torch", want, ObFacingIn(want) + 180f, 6f, new Vector3(0.8f, 1.2f, 0.8f), out g, "Why the Torch Is Red",
-                "Your eyes take about half an hour to get properly used to the dark, and one flash of white light undoes it all in a moment.",
+                "Your eyes need half an hour to get used to the dark. White light undoes it at once.",
                 "Red light hardly troubles them at all. So astronomers read their charts and write up their notebooks by the light of a red torch, and keep their night eyes.")) return;
             var b = new RmBits(kit, g);
             var wood = PatchworkAssets.Planks(new Color(0.55f, 0.4f, 0.28f));
@@ -1328,7 +1328,7 @@ namespace Patchwork
             var spin = g.gameObject.AddComponent<Spinner>();
             spin.Speed = 4f;
             RmPlaque(kit, new Vector3(c.x, Observatory.y, c.z) + new Vector3(1.8f, 0f, -1.2f), ObFacingIn(c) + 180f, 4f, "Voyager",
-                "In 1977 two little spacecraft, Voyager 1 and Voyager 2, set off to visit the giant planets. They are still going: further from home than anything people have ever made, out past the edge of the Sun's own wind, in between the stars.",
+                "Two Voyagers left in 1977. They're still going, out between the stars.",
                 "Each one carries a golden record, with music, the sound of the sea, greetings in fifty-five languages and pictures of us, in case somebody out there ever finds it.");
         }
 

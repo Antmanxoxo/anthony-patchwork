@@ -492,7 +492,7 @@ namespace Patchwork
                 Clots[i].Loosed = c =>
                 {
                     var g = PatchworkGame.Instance;
-                    if (g != null) g.ShowToast("The last anchor's gone. The clot hangs loose: hit it!");
+                    if (g != null) g.ShowToast("The clot hangs loose: hit it!");
                 };
             }
             for (int i = 0; i < Pages && PageSpots != null; i++)
@@ -640,7 +640,7 @@ namespace Patchwork
             if (n >= 4)
             {
                 DropLens(1, at, true);
-                if (game != null) game.ShowToast("All four tanks run clear! Something bright is turning in the water...");
+                if (game != null) game.ShowToast("All four tanks run clear! Something bright is in the water...");
             }
             else
             {
@@ -654,7 +654,7 @@ namespace Patchwork
             if (toldHeld) return;
             toldHeld = true;
             var game = PatchworkGame.Instance;
-            if (game != null) game.ShowToast("It's held fast! Follow its three ropes and break the anchor knots first.");
+            if (game != null) game.ShowToast("Break its three anchor knots first.");
         }
 
         // ------------------------------------------------------------------ Secrets
@@ -737,7 +737,7 @@ namespace Patchwork
             if (n >= Seams)
             {
                 if (LensCount == 0) Secret("tidy");
-                game.ShowToast("All five seams stitched! Nothing more can come up that way.");
+                game.ShowToast("All five seams stitched!");
                 game.Heal(PatchworkGame.MaxHearts);
                 if (game.Player != null) ScoreKeeper.Bonus(2000, game.Player.Motor.Center);
                 Narrator.Say("Five rips, five crooked rows of stitches. The floor looked very pleased with itself.");
@@ -763,7 +763,7 @@ namespace Patchwork
             {
                 ScoreKeeper.Bonus(3000, PatchworkGame.Instance != null && PatchworkGame.Instance.Player != null ? PatchworkGame.Instance.Player.Motor.Center : Vector3.zero);
                 var game = PatchworkGame.Instance;
-                if (game != null) game.ShowToast("The whole night book! Wick will want to see this.");
+                if (game != null) game.ShowToast("The whole night book! Show Wick.");
             }
         }
 
@@ -878,19 +878,19 @@ namespace Patchwork
             if (game == null) return false;
             if (Defended)
             {
-                game.ShowToast(RiddleGiven ? "Nothing but dark water. The three star dials behind the telescope must be set first (Stella's rhyme)." : "Nothing but dark water. Ask Stella: the Night Glass needs aiming.");
+                game.ShowToast(RiddleGiven ? "Too dark. Set the three star dials first." : "Too dark. Ask Stella.");
                 Sfx.Play(SfxId.TransformFail, 0.4f);
                 return false;
             }
             if (!Fitted)
             {
                 int n = LensCount;
-                game.ShowToast(n >= 3 ? "The telescope is blind without its lenses. Stella knows how they go in." :
+                game.ShowToast(n >= 3 ? "No lenses! Stella knows how they go in." :
                     "Nothing but grey. The Night Glass is missing " + (3 - n) + " of its three lenses.");
                 Sfx.Play(SfxId.TransformFail, 0.4f);
                 return false;
             }
-            game.ShowToast("Not with the Great Seam open and moths all over it!");
+            game.ShowToast("Not with moths all over it!");
             return false;
         }
 
@@ -934,7 +934,7 @@ namespace Patchwork
                 if (!any)
                 {
                     Crab.Guarded = false;
-                    game.ShowToast("No chessmen left to hide behind. The helmet's lifting...");
+                    game.ShowToast("No chessmen left! The helmet's lifting...");
                 }
             }
 
@@ -947,7 +947,7 @@ namespace Patchwork
                     if (s == null || s.IsBeaten || (s.Feet - pp).sqrMagnitude > 170f) continue;
                     Mark("say_seam");
                     Narrator.Say("A rip in the floor, as long as a sofa. That's how the Fray got in.");
-                    game.ShowToast("A seam! Three hits in a row stitch it shut.");
+                    game.ShowToast("A seam! Three hits in a row shut it.");
                     break;
                 }
             }
@@ -973,21 +973,21 @@ namespace Patchwork
         {
             var game = PatchworkGame.Instance;
             if (Defended)
-                return DialsSet ? "Look through the Night Glass." : RiddleGiven ? "Set the three star dials behind the telescope. The answers are on museum plaques: look for the gold stars." : "Talk to Stella: the Night Glass needs aiming.";
+                return DialsSet ? "Look through the Night Glass." : RiddleGiven ? "Set the three star dials. The answers are on plaques with gold stars." : "Talk to Stella: the Night Glass needs aiming.";
             if (Fitted) return "Stitch the Great Seam shut and clear the moths!";
             if (LensCount >= 3)
             {
                 bool lift = game != null && game.Level != null && game.Level.HeartstringCount() >= game.Level.HeartstringsNeeded;
                 if (lift) return "Take the lenses up to Stella in the Observatory.";
                 int more = game != null && game.Level != null ? game.Level.HeartstringsNeeded - game.Level.HeartstringCount() : 3;
-                return "The lift needs " + more + " more Heartstring" + (more == 1 ? "" : "s") + " before it will take the lenses up to Stella. (Follow the pointer.)";
+                return "The lift needs " + more + " more Heartstring" + (more == 1 ? "" : "s") + " before it will move.";
             }
             if (!Met && LensCount == 0) return "Find Wick, the night watchman, in the Atrium.";
             if (Fight != null && Fight.Busy) return "Beat the Hollow Guard!  (Wave " + Fight.WaveNumber + " of 3)";
             // (The nearest lens still to win, so it matches the pointer on screen.)
             int next = NextLens();
-            if (next == 0) return ArmsWon ? "Pick up the Object Glass in the Hall of Arms." : "Go to the Hall of Arms (through the Sunken Ruins) and win the Object Glass.";
-            if (next == 1) return ClotsCleared >= 4 ? "Pick up the Field Lens in the tank." : "Keepers' tanks: cut each grey clot's three anchor knots, then break it.  (" + ClotsCleared + " of 4)";
+            if (next == 0) return ArmsWon ? "Pick up the Object Glass in the Hall of Arms." : "Win the Object Glass in the Hall of Arms, through the Sunken Ruins.";
+            if (next == 1) return ClotsCleared >= 4 ? "Pick up the Field Lens in the tank." : "Keepers' tanks: cut each clot's three anchor knots, then break it.  (" + ClotsCleared + " of 4)";
             if (next < 0) return "Take the lenses to Stella in the Observatory.";
             if (Crab != null && Crab.Guarded) return "Kelp Galleries: pop the chessmen guarding the Helmet Crab.";
             return CrabBeaten ? "Pick up the Eye Lens." : "Catch the Helmet Crab: last seen in " + CrabPlaces[CrabStage] + ".";

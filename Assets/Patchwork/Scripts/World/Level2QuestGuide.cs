@@ -220,7 +220,7 @@ namespace Patchwork
             Barks("Button", () => HasSecret("king") ? "The king says hello. He doesn't. But he would." : "Have you seen a very small king? Asking for a friend.");
             Barks("Dr. Trowel", () => HasLens(2) ? "Was it crab-shaped? Write it down. Write everything down." : "If you see the crab, don't startle it. I want notes.");
             Barks("Thimble", () => Pick("Shh! I'm not here. I'm a coat.", "I've got the WHOLE museum. Except the scary bits."));
-            Barks("Ticket-master Tock", () => Pick("Don't wind that little clock tower in the corner of the forecourt. Wick wound it once. Very long night.", "Tickets! ...Nobody? Right. Habit."));
+            Barks("Ticket-master Tock", () => Pick("Don't wind the little clock tower in the forecourt. Wick did once. Very long night.", "Tickets! ...Nobody? Right. Habit."));
             Barks("Professor Plume", () => HasSecret("audit") ? "Five fakes! I shall write a paper." : "Read the card. Then read it again.");
             Barks("Mrs. Sudsbury", () => Pick("Mind my clean floor. Well. Cleanish.", "That grey comes back worse every time. It isn't dirt."));
             Barks("Sergeant Stanchion", () => Pick("Left, right, left... who goes there? Carry on.", "Stand aside when they rock. Hit them when they fall. That is the drill."));

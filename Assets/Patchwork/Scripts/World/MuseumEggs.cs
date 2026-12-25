@@ -468,7 +468,7 @@ namespace Patchwork
                         if (!GameState.IsHatUnlocked(5))
                         {
                             GameState.UnlockHat(5);
-                            game.ShowToast("The coat stand gave you its Party Hat! (Hats are in your Satchel.)");
+                            game.ShowToast("The coat stand gave you its Party Hat!");
                         }
                         else ScoreKeeper.Bonus(5000, game.Player.Motor.Center);
                         if (Level2Quest.Instance != null) Level2Quest.Instance.Secret("hall");
@@ -830,7 +830,7 @@ namespace Patchwork
             if (!windy)
             {
                 var game = PatchworkGame.Instance;
-                if (game != null) game.ShowToast(somebody ? "Something giggled under the sheet. It would take a good puff of wind to shift it." : "A dust sheet. Only a good puff of wind would shift it.");
+                if (game != null) game.ShowToast(somebody ? "Something giggled under there! It wants a good puff of wind." : "Only a good puff of wind would shift this.");
                 return true;
             }
             // Whoosh: off it comes.
@@ -967,7 +967,7 @@ namespace Patchwork
             if (player == null || player.Forms.Current != FormType.Wind)
             {
                 var game = PatchworkGame.Instance;
-                if (game != null) game.ShowToast("Your hand goes right through the fluff. It wants hoovering: try Wind.");
+                if (game != null) game.ShowToast("Your hand goes right through the fluff. Try Wind.");
                 return false;
             }
             state = State.Sucked;

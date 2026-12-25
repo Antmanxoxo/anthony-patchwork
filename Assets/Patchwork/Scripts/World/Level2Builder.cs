@@ -62,7 +62,7 @@ namespace Patchwork
             var info = kit.Info;
             info.Id = SceneName;
             info.Title = "Level 2 · The Oceanic Museum";
-            info.Subtitle = "After hours in the grandest museum under the sea. Find three Heartstrings to open the Observatory lift.";
+            info.Subtitle = "Find three Heartstrings to open the Observatory lift.";
             info.Spawn = SpawnPoint + Vector3.up * 0.1f;
             info.SpawnYaw = 0f;
             info.KillY = -45f;   // (the Lantern Deep goes down a long way)
@@ -92,7 +92,7 @@ namespace Patchwork
             info.MapArea = new Bounds(new Vector3(5f, 0f, 2f), new Vector3(210f, 10f, 372f));
             info.MapCameraHeight = 13f;   // under the ceilings, so the map shows the floor plan
             info.MapTitle = "The Oceanic Museum";
-            info.MapNote = "Three Heartstrings open the lift to the Observatory. The plaques are worth reading: everything on them is true.";
+            info.MapNote = "Three Heartstrings open the lift to the Observatory.";
             info.TitleCenter = new Vector3(0f, 6f, -84f);
             info.TitleRadius = 24f;
             info.TitleHeight = 8f;
@@ -382,7 +382,7 @@ namespace Patchwork
             home.Used = p =>
             {
                 var g = p.Game;
-                g.Ask("Head back to the Pod?", "Fly home to your Pod. Everything you've found is saved.", () =>
+                g.Ask("Head back to the Pod?", "Everything you've found is saved.", () =>
                 {
                     Sfx.Play(SfxId.PodRocket, 0.7f);
                     g.CameraRig.Kick(0.3f);
@@ -407,12 +407,12 @@ namespace Patchwork
 
             Person(kit, new Vector3(6.5f, 0f, -118.5f), 200f, ToyNpc.Kind.Nutcracker, "Ticket-master Tock", new Color(0.2f, 0.25f, 0.55f), new Color(1f, 0.8f, 0.35f), 0.82f, () => new[]
             {
-                "Evening! We're closed, strictly speaking. But the fish don't keep hours, and neither do I.",
-                "In you go. Atrium first, then the Hall of Deep Time on your left. Follow the pearls and you can't go wrong.",
-                "The Observatory lift wants three Heartstrings before it'll budge. Don't ask me why. It's older than I am."
+                "Evening! We're closed. But the fish don't keep hours, and neither do I.",
+                "In you go. Follow the pearls and you can't go wrong.",
+                "The Observatory lift wants three Heartstrings. Don't ask me why. It's older than I am."
             });
             Plaque(kit, new Vector3(-6.5f, 0f, -118.5f), 180f, "The Oceanic Museum",
-                "Founded so that anyone at all could walk in off the street and stand nose to nose with the sea.",
+                "Founded so that anyone could walk in and stand nose to nose with the sea.",
                 "The first public aquarium opened in London in 1853. People queued round the park to look at a tank of fish, because nobody had ever seen under the water before.");
             TrailLine(kit, new Vector3(0f, 1.2f, -136f), new Vector3(0f, 1.2f, -112f), 9);
         }
@@ -547,7 +547,7 @@ namespace Patchwork
             RopeLine(kit, new Vector3(27.3f, 0f, -98.5f), new Vector3(27.3f, 0f, -59.5f), Plum);
             foreach (float z in new[] { -92f, -78f, -64f }) TownKit.Bench(kit, new Vector3(22f, 0f, z), 90f);
             Plaque(kit, new Vector3(25.6f, 0f, -85f), 270f, "The Great Window",
-                "One sheet of glass, as tall as a house, holding back a reef. Giant kelp can grow half a metre in a single day, which makes it one of the fastest-growing living things there is.",
+                "Giant kelp can grow half a metre in a single day.",
                 "The turtle is called Dorothea. She has been here longer than the roof.");
 
             // ----- The grand staircase and the upper gallery -----
@@ -585,18 +585,18 @@ namespace Patchwork
             Level1Builder.MakeHeartstring(kit, "L2_hs_balcony", "The Whale's Balcony", new Vector3(23.6f, 9.8f, -51f), false);
             Trail(kit, 10, new Vector3(9f, 5.6f, -51f), new Vector3(12f, 6.6f, -51f), new Vector3(15f, 7.6f, -51f), new Vector3(18.5f, 9.2f, -51f), new Vector3(21f, 9.2f, -51f));
             Plaque(kit, new Vector3(20.5f, 8f, -49.6f), 180f, "Heartstrings",
-                "A Heartstring is the thread that holds a place together. Three of them will wake the Observatory lift, at the far end of the Sunken Ruins.");
+                "Three Heartstrings wake the Observatory lift, at the far end of the Sunken Ruins.");
 
             // ----- The whale -----
             WhaleSkeleton(kit, new Vector3(0f, 20.5f, -60f), new Vector3(0f, 17f, -92f), H);
             Plaque(kit, new Vector3(-4.6f, 0f, -72f), 0f, "The Blue Whale",
-                "The largest animal that has ever lived: bigger than any dinosaur. Its heart is the size of a small car, and its song can cross an entire ocean.",
+                "Bigger than any dinosaur, with a song that can cross an ocean.",
                 "Whales are mammals. Their great-great-grandparents walked about on land on four legs, and then, about fifty million years ago, changed their minds.");
 
             // ----- The great armillary -----
             Armillary(kit, new Vector3(0f, 0f, -86f));
             Plaque(kit, new Vector3(4.6f, 0f, -91.5f), 180f, "The Armillary Sphere",
-                "A model of the sky made of brass hoops. Each ring is a circle you could draw across the heavens: the horizon, the equator, the path of the sun.",
+                "The sky, made of brass hoops. Each ring is a circle across the heavens.",
                 "Astronomers in Greece and in China were building these more than two thousand years ago, long before anyone had a telescope.");
 
             // ----- Round the hall -----
@@ -627,28 +627,28 @@ namespace Patchwork
             Person(kit, new Vector3(-9.2f, 0f, -98.6f), 30f, ToyNpc.Kind.Bird, "Professor Plume", new Color(0.36f, 0.42f, 0.7f), new Color(1f, 0.8f, 0.4f), 1.25f, () => new[]
             {
                 "Oh! A visitor. At this hour! How perfectly splendid.",
-                "The way round is simple. West through the Hall of Deep Time, north to the Kelp Galleries, along the tunnel on the sea bed, and back through the Sunken Ruins to the lift.",
-                "Do read the plaques. I wrote every one of them myself, and every word is true. Mostly the whale ones."
+                "Deep Time first, then the Kelp Galleries, the tunnel and the Ruins. The lift's at the end.",
+                "Do read the plaques. Every word is true. Mostly the whale ones."
             });
             SecretMarble.Place(kit, new Vector3(-10.4f, 1.1f, -104.6f), "L2_marble_desk", new Color(1f, 0.8f, 0.3f));
             // Cases round the hall.
             Vector3 c1 = DisplayCase(kit, new Vector3(-14f, 0f, -70f), new Vector3(2.4f, 2.6f, 2.4f));
             Ammonite(kit, c1 + Vector3.up * 0.75f, 0.6f, new Color(0.85f, 0.7f, 0.5f));
             Plaque(kit, new Vector3(-14f, 0f, -67.8f), 0f, "Ammonite",
-                "Not a snail, though it looks like one: a cousin of the squid that lived in a coiled shell. As it grew it built itself a bigger room and moved in, sealing the old one behind it.",
+                "Not a snail: a cousin of the squid that kept building itself a bigger room.",
                 "Ammonites swam the seas for three hundred million years, and vanished at the same time as the dinosaurs.");
             Vector3 c2 = DisplayCase(kit, new Vector3(14f, 0f, -100f), new Vector3(2.4f, 2.6f, 2.4f));
             ShipInBottle(kit, c2 + Vector3.up * 0.5f);
             Plaque(kit, new Vector3(14f, 0f, -97.8f), 0f, "HMS Challenger",
-                "In 1872 this little ship set off to find out what was at the bottom of the sea. She sailed for nearly four years and went right round the world.",
+                "In 1872 this ship set off to find the bottom of the sea. It took nearly four years.",
                 "Her crew discovered more than four thousand kinds of animal nobody had seen before, and found the deepest place in any ocean, which still carries her name: the Challenger Deep.");
             // The way west, and where you are if you fall.
             kit.AddCheckpoint(new Vector3(-3f, 0f, -101.5f), 0f);   // (its easel stands off the carpet, clear of the turnstile gap)
             TrailLine(kit, new Vector3(-6f, 1.2f, -80f), new Vector3(-26f, 1.2f, -78f), 7);
             Person(kit, new Vector3(-22f, 0f, -90f), 60f, ToyNpc.Kind.Bunny, "Thimble", new Color(0.95f, 0.85f, 0.75f), new Color(0.9f, 0.5f, 0.6f), 1.5f, () => new[]
             {
-                "I hid when the bell rang for closing and now I've got the WHOLE museum.",
-                "You can climb on nearly everything in the Hall of Deep Time. Don't tell the Sergeant I said."
+                "I hid when the bell rang and now I've got the WHOLE museum.",
+                "You can climb nearly everything in Deep Time. Don't tell the Sergeant."
             });
             kit.Hint(new Vector3(0f, 1.5f, -96f), new Vector3(14f, 4f, 8f), "The Grand Atrium",
                 "A Heartstring waits up on the balcony.");

@@ -371,7 +371,7 @@ namespace Patchwork
             chalk.Box(cb + new Vector3(2.6f, -0.5f, 0.085f), new Vector3(0.3f, 0.3f, 0.01f), Quaternion.Euler(0f, 0f, 45f));
             chalk.Build(kit.Root, "Chalk", PatchworkAssets.Felt(new Color(0.92f, 0.92f, 0.88f)));
             Plaque(kit, new Vector3(-50.5f, 0f, 79.4f), 0f, "The Keepers' Notice Board",
-                "FEEDING TIMES. Coral Nursery: half past eight, and again at four. Lantern Deep: whenever they can find it. Frozen Sea: fish, lots. Mangrove: the sharks first, then everybody else.",
+                "Nursery: half eight and four. Deep: whenever they find it. Frozen Sea: fish, lots. Mangrove: sharks first.",
                 "PLEASE do not tap on the glass. PLEASE do not feed the octopus after midnight. PLEASE stop asking the octopus where the biscuits went.");
 
             // Nets on long poles leaning on the east wall, a hose on its reel, sacks of fish food.
@@ -407,10 +407,10 @@ namespace Patchwork
             // Old Keeper Marlow, and a checkpoint by the door.
             Person(kit, new Vector3(-55.2f, 0f, 90.5f), 210f, ToyNpc.Kind.Bird, "Keeper Marlow", new Color(0.3f, 0.36f, 0.5f), new Color(0.95f, 0.75f, 0.35f), 0.85f, () => new[]
             {
-                "Mind the floor, it's always wet in here. That's how you know it's working.",
-                "Out there's the front of the glass. In here's the back. Everybody wants to see the front. The back's where the fish actually live.",
-                "Four tanks through that door, all joined up by the old pipes underneath. A good swimmer could go round the lot without coming up once.",
-                "If you find June's torch down the Deep, she'd like it back. She says the anglerfish took it. I have my doubts."
+                "Mind the floor, it's always wet. That's how you know it's working.",
+                "Everybody wants the front of the glass. The back's where the fish live.",
+                "Four tanks through that door, all joined up by the old pipes.",
+                "June lost her torch down the Deep. She blames the anglerfish. I have my doubts."
             });
             kit.AddCheckpoint(new Vector3(-60f, 0f, 84f), 0f);
             kit.Hint(new Vector3(-60f, 1.5f, 80.5f), new Vector3(8f, 4f, 4f), "Behind the Glass",
@@ -589,7 +589,7 @@ namespace Patchwork
                 }
             Painting(kit, new Vector3(-60f, -5.6f, 125.94f), 180f, 3f, 2f, 901);
             Plaque(kit, new Vector3(-60f, floorY, 123.6f), 180f, "The Undercroft",
-                "You're standing between two tanks. On your left, the Coral Nursery, as bright and busy as a reef in the shallows. On your right, the Lantern Deep, as dark as the sea a kilometre down.",
+                "On your left, a bright reef. On your right, the dark, a kilometre down.",
                 "The keepers built this corridor so they could check on both without getting wet. They mostly come down here to eat their sandwiches.");
             Mark("Narration_Undercroft", new Vector3(-60f, floorY + 1f, 116f));
         }
@@ -845,7 +845,7 @@ namespace Patchwork
             Color[] fragCols = { new Color(1f, 0.6f, 0.4f), new Color(0.8f, 0.55f, 1f), new Color(0.5f, 1f, 0.8f) };
             for (int i = 0; i < 3; i++) Twinkling(frags[i], kit.Root, "CoralFragments", fragCols[i], 0.5f, 0.9f, 0.5f, i);
             Plaque(kit, new Vector3(-69f, bed, 115.5f), 270f, "The Coral Nursery",
-                "When a reef is damaged, keepers can help it grow back. Little broken pieces of living coral are hung on frames like these, where each one keeps growing.",
+                "Broken bits of living coral hang on these frames until they grow.",
                 "Once they're big enough, the pieces are planted back onto the reef, one by one, like a garden.");
 
             // ----- The seagrass meadow and its seahorses -----
@@ -880,7 +880,7 @@ namespace Patchwork
                 }
             }
             Plaque(kit, new Vector3(-76.5f, bed, 111f), 0f, "Clownfish",
-                "A clownfish lives in among the stinging arms of an anemone, where nothing else dares to follow it. A coat of slime keeps it from getting stung.",
+                "A coat of slime keeps a clownfish safe from the stings.",
                 "Every clownfish is born a boy. The biggest in each anemone turns into a girl, and becomes the boss.");
 
             // ----- The moray in its crevice -----
@@ -934,7 +934,7 @@ namespace Patchwork
             grouper.Bob = 0.2f;
             grouper.Wiggle = 2f;
             Plaque(kit, new Vector3(-67.4f, bed, 119.4f), 200f, "Cleaner Shrimp",
-                "Big fish come to this rock and wait their turn, then hold very still while the little shrimp pick them clean, even inside their mouths. Nobody gets eaten.",
+                "Big fish queue here to have their teeth cleaned. Nobody gets eaten.",
                 "It's a fair deal: the big fish get rid of their parasites, and the shrimp get their dinner.");
 
             // ----- Who else lives here -----
@@ -996,7 +996,7 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Cylinder, new Vector3(0f, 0.5f, 0f), new Vector3(0.09f, 0.04f, 0.09f), PatchworkAssets.Felt(new Color(0.65f, 0.45f, 0.3f)), default(Vector3), bottle));
             NoShadow(kit.Deco(PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.12f, 0.2f, 0.12f), PatchworkAssets.Felt(new Color(0.96f, 0.92f, 0.8f)), default(Vector3), bottle));
             Plaque(kit, new Vector3(-66.6f, bed, 123.4f), 135f, "A Message in a Bottle",
-                "The note inside says: Dear Dorothea, we hope you like the big window. Don't let the sharks tell you what to do. Love, the Keepers.",
+                "\"Dear Dorothea, don't let the sharks tell you what to do. Love, the Keepers.\"",
                 "Dorothea is the turtle in the Great Window, out in the Atrium. Nobody knows how the bottle got in here.");
             Mark("Secret_CoralCave", new Vector3(-83f, bed + 1f, 123.5f));
             Mark("EnemyLair_CoralNursery", new Vector3(cx, bed + 2f, cz));
@@ -1094,7 +1094,7 @@ namespace Patchwork
                 b.Height = R(0.4f, 0.9f); b.Rock = 8f; b.Speed = R(0.2f, 0.4f); b.Phase = i;
             }
             Plaque(kit, new Vector3(x0 + 1.5f, -6f, 102f), 90f, "Comb Jellies",
-                "They look like jellyfish, but they aren't. They swim by beating rows of tiny hairs, and the hairs split the light into moving rainbows.",
+                "Not jellyfish! They row with tiny hairs that make rainbows.",
                 "Most of the animals that live this deep make their own light: to find each other, to hide, or to catch their dinner.");
 
             // ----- A siphonophore: a chain of many little animals living as one, hanging in the dark -----
@@ -1232,7 +1232,7 @@ namespace Patchwork
             Twinkling(plumes, kit.Root, "WormPlumes", new Color(1f, 0.25f, 0.25f), 0.7f, 1.2f, 0.6f, 1f);
             crabs.Build(kit.Root, "VentCrabs", PatchworkAssets.Felt(new Color(0.9f, 0.88f, 0.86f)));
             Plaque(kit, new Vector3(-48f, bed, 104.6f), 300f, "Black Smokers",
-                "On the deep sea floor, water heated by the Earth gushes out of chimneys of rock, black with minerals. No sunlight ever gets this far down.",
+                "Water heated by the Earth gushes from these chimneys, where no sunlight ever comes.",
                 "But whole villages live round them anyway: tube worms, crabs, shrimp, fed by bacteria that make their food from the chemicals in the water instead of from the sun.");
 
             // ----- The Bathysphere -----
@@ -1267,7 +1267,7 @@ namespace Patchwork
             SecretMarble.Place(kit, bs + new Vector3(-2.1f, -0.15f, -0.8f), AbyssMarble, new Color(0.4f, 0.8f, 1f));
             PointLight(kit, bs + new Vector3(-2.6f, 0.4f, 0f), new Color(0.5f, 0.85f, 1f), 5f, 1.4f);
             Plaque(kit, new Vector3(-53f, bed, 112.5f), 140f, "The Bathysphere",
-                "In 1934 William Beebe and Otis Barton squeezed into a hollow steel ball, hardly bigger than this one, and were lowered into the sea off Bermuda on a single cable.",
+                "In 1934 two men squeezed into a ball like this and were lowered into the deep.",
                 "They went down 923 metres, deeper than anybody had ever been, and saw with their own eyes the lights of the animals that live there. Beebe talked to the ship above the whole way down, by telephone.");
 
             // ----- June's torch, dropped on a ledge, still shining -----
@@ -1377,7 +1377,7 @@ namespace Patchwork
                 f.Center = c; f.RadiusX = R(4f, 8f); f.RadiusZ = R(8f, 14f); f.Speed = (i % 2 == 0 ? 1f : -1f) * R(26f, 40f); f.Angle = i * 90f; f.Bob = 1.4f; f.BobSpeed = 0.9f; f.Wiggle = 8f; f.WiggleSpeed = 4f; f.Bank = 18f;
             }
             Plaque(kit, new Vector3(-77.2f, 0.37f, 162.6f), 0f, "Emperor Penguins",
-                "All through the Antarctic winter, in the dark and the bitter wind, the emperor penguin fathers stand huddled together, each keeping an egg warm on his feet.",
+                "Emperor penguin fathers keep an egg warm on their feet all winter.",
                 "They go about two months without eating anything at all, until the chicks hatch and the mothers come back from the sea.");
 
             // ----- The narwhal -----
@@ -1409,7 +1409,7 @@ namespace Patchwork
                 f.Center = c; f.RadiusX = 6.5f; f.RadiusZ = 14f; f.Speed = 8f; f.Bob = 1f; f.BobSpeed = 0.3f; f.Wiggle = 3f; f.WiggleSpeed = 1.6f; f.Bank = 6f;
             }
             Plaque(kit, new Vector3(-65f, bed, 146f), 270f, "The Narwhal",
-                "The narwhal's tusk isn't a horn at all: it's a tooth, growing straight out through its lip in a long left-handed spiral. It can be nearly three metres long.",
+                "The narwhal's tusk is a tooth, growing straight out through its lip.",
                 "Sailors used to sell narwhal tusks in Europe as unicorn horns, for a great deal of money.");
 
             // ----- The sea bed: rocks, white anemones, starfish, giant sea spiders, krill -----
@@ -1457,7 +1457,7 @@ namespace Patchwork
             spider.Build(kit.Root, "SeaSpiders", PatchworkAssets.Felt(new Color(0.9f, 0.6f, 0.45f)));
             Motes(kit, new Vector3(cx, -6f, cz), new Vector3(16f, 7f, 30f), 80, new Color(1f, 0.6f, 0.55f), 1.2f, 0.06f, new Vector3(0.12f, 0.02f, 0.18f));   // krill
             Plaque(kit, new Vector3(-80f, bed, 150f), 90f, "The Endurance",
-                "In 1915 the ice of the Weddell Sea crushed Ernest Shackleton's ship, the Endurance. Her crew camped on the floating ice for months, then rowed and sailed to safety. Every one of them came home alive.",
+                "In 1915 the ice crushed Shackleton's ship. Every one of her crew came home alive.",
                 "In 2022 the wreck was found again, three kilometres down at the bottom of the sea, still standing upright, with her name still there on her stern.");
             for (int i = 0; i < 3; i++) Bubbles(kit, new Vector3(R(x0 + 3f, x1 - 3f), bed + 0.3f, R(z0 + 3f, 160f)), -WaterTop - bed - 2f, 6);
             Trail(kit, 10, new Vector3(-74f, -3.5f, 140f), new Vector3(-73f, -4f, 145f), new Vector3(-71f, -4.5f, 150f), new Vector3(-72f, -5f, 156f), new Vector3(-74f, -5f, 161f));
@@ -1631,7 +1631,7 @@ namespace Patchwork
                     kit.Deco(PrimitiveType.Cylinder, new Vector3(x, (bed + 0.1f) * 0.5f, z), new Vector3(0.18f, (0.1f - bed) * 0.5f, 0.18f), boards);
             Balustrade(kit, new Vector3(-44.7f, 0.3f, 143.7f), new Vector3(-44.7f, 0.3f, 148.3f), 0.9f, boards);
             Plaque(kit, new Vector3(-45.6f, 0.3f, 147.6f), 200f, "Mangroves",
-                "Mangroves are trees that grow in the salty water where the land meets the sea, standing up on their roots so the tide can come and go underneath.",
+                "Mangroves stand up on their roots so the tide can pass underneath.",
                 "Down among the roots is a nursery: young fish, baby sharks and little crabs hide there, safe from the big hungry things outside, until they're big enough for the open sea.");
 
             // ----- Mudskippers and fiddler crabs on the banks -----
@@ -1707,10 +1707,10 @@ namespace Patchwork
                 f.Center = hc; f.RadiusX = 2.5f; f.RadiusZ = 4f; f.Speed = 6f; f.Bob = 0f; f.Wiggle = 2f; f.WiggleSpeed = 1f; f.Bank = 0f;
             }
             Plaque(kit, new Vector3(-54f, bed, 150f), 90f, "The Horseshoe Crab",
-                "Horseshoe crabs were crawling about on the sea floor long before the first dinosaur, and they've hardly changed since. They aren't really crabs at all: their nearest relatives are spiders and scorpions.",
+                "Not really crabs: horseshoe crabs are closer to spiders, and older than dinosaurs.",
                 "Their blood is blue.");
             Plaque(kit, new Vector3(-38.6f, 0.3f, 139.6f), 300f, "Archerfish",
-                "Archerfish hunt insects sitting on the leaves above the water. They spit a jet of water hard enough to knock their dinner off its leaf, then catch it as it lands.",
+                "Archerfish spit water to knock their dinner off a leaf.",
                 "They even allow for the way the water bends the light, which makes things look as if they're somewhere they aren't.");
             Motes(kit, new Vector3(cx, (bed + WaterTop) * 0.5f, cz), new Vector3(x1 - x0 - 1f, -WaterTop - bed - 0.5f, z1 - z0 - 1f), 60, new Color(0.8f, 0.9f, 0.6f), 1f, 0.06f, new Vector3(0.03f, 0.02f, 0.04f));
             Trail(kit, 10, new Vector3(-54f, bed + 1.5f, 141f), new Vector3(-51f, bed + 1.6f, 144f), new Vector3(-48f, bed + 1.7f, 148f), new Vector3(-46f, bed + 1.8f, 153f), new Vector3(-46f, bed + 1.8f, 158f));

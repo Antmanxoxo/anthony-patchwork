@@ -35,46 +35,46 @@ namespace Patchwork
             AuditEntry[] list =
             {
                 new AuditEntry("The Sextant", false, -16f, -84f,
-                    "With a sextant a sailor measures how high the Sun or a star stands above the horizon.",
-                    "From that angle and the exact time, you can work out where on the Earth you are, with no land in sight.", null),
+                    "A sextant measures how high the Sun stands above the horizon.",
+                    "Add the exact time and you know where you are.", null),
                 new AuditEntry("The Ship's Compass", true, 16f, -84f,
-                    "The needle of a compass always swings to point at the warmest part of the sea.",
-                    "That is why a ship that follows its compass never meets an iceberg.",
-                    "A compass needle points to the Earth's magnetic north, whatever the weather. It has never kept anyone clear of an iceberg."),
+                    "A compass needle always points to the warmest part of the sea.",
+                    "That's why its ship never meets an iceberg.",
+                    "A compass needle points to the Earth's magnetic north. It has never stopped an iceberg."),
                 new AuditEntry("The Octopus", false, -16f, -60f,
                     "An octopus has three hearts and blue blood.",
-                    "Two of the hearts push blood through its gills. The third sends it round the rest of the body.", null),
+                    "Two are for its gills, one's for the rest of it.", null),
                 new AuditEntry("The Moon", true, 16f, -60f,
-                    "The Moon comes much closer to the Earth every winter, and its cold light is what makes winter nights so chilly.",
-                    "In summer it drifts away again, and the nights warm up.",
-                    "Winter comes from the tilt of the Earth, not from the Moon, and moonlight has no chill in it at all."),
+                    "The Moon comes much closer every winter, and its cold light chills the nights.",
+                    "In summer it drifts away again.",
+                    "Winter comes from the tilt of the Earth. Moonlight has no chill in it at all."),
                 new AuditEntry("Ship's Biscuit", false, -58f, -22f,
-                    "Flour, water and a little salt, baked as hard as a roof tile so that it would keep for months at sea.",
-                    "Sailors tapped each one on the table before eating it, to knock the weevils out.", null),
+                    "Flour, water and salt, baked hard enough to keep for months at sea.",
+                    "Sailors tapped it first, to knock the weevils out.", null),
                 new AuditEntry("The Jaws of a Shark", true, -42f, -50f,
-                    "A shark is born with one set of teeth, which must last it for the whole of its life.",
+                    "A shark is born with one set of teeth, to last its whole life.",
                     "This is why sharks chew so very carefully.",
-                    "A shark grows new teeth all its life, row behind row, and may get through thousands of them."),
+                    "A shark grows new teeth all its life, thousands of them."),
                 new AuditEntry("A Message in a Bottle", false, -74f, -74f,
-                    "The oldest message in a bottle ever found was dropped from a German sailing ship in 1886, as part of an experiment to map the ocean's currents.",
-                    "It was picked up on a beach in Western Australia in 2018, nearly 132 years later.", null),
+                    "The oldest message in a bottle was dropped from a German ship in 1886.",
+                    "It was picked up on a beach in Australia in 2018.", null),
                 new AuditEntry("The Starfish", true, -70f, 6f,
                     "A starfish has five brains, one in each arm.",
-                    "They take it in turns to decide which way to walk.",
-                    "A starfish has no brain at all: only a ring of nerves round its mouth, with a branch running down each arm."),
+                    "They take turns to decide which way to walk.",
+                    "A starfish has no brain at all: only a ring of nerves round its mouth."),
                 new AuditEntry("The Nautilus", false, -46f, 10f,
-                    "Animals like the nautilus have lived in the sea for about five hundred million years: far longer than there have been dinosaurs, or even trees.",
-                    "It rises and sinks by changing how much gas and water is in the chambers of its shell.", null),
+                    "Animals like the nautilus are older than dinosaurs. Older than trees, even.",
+                    "It sinks and rises by changing the gas and water in its shell.", null),
                 new AuditEntry("The Seahorse", true, -60f, 66f,
-                    "It is the mother seahorse who carries the eggs, in a pouch on her front, until the babies are ready to swim away.",
+                    "The mother seahorse carries the eggs, in a pouch on her front.",
                     "The father takes no interest.",
-                    "It is the father seahorse who carries the eggs in his pouch, and he who gives birth to the young."),
+                    "It's the FATHER seahorse who carries the eggs, and gives birth."),
                 new AuditEntry("The Mariner's Astrolabe", false, 56f, 12f,
-                    "A brass ring for measuring how high the Sun stands at noon, which tells a sailor how far north or south the ship is.",
-                    "It was made heavy, with pieces cut out of it, so that it would hang steady in the wind on a rolling deck.", null),
+                    "A brass ring for measuring how high the Sun stands at noon.",
+                    "It was made heavy so it would hang steady on a rolling deck.", null),
                 new AuditEntry("A Narwhal's Tusk", false, 90f, 14f,
-                    "It is not a horn but a tooth: one long spiralled tooth that grows out through the narwhal's upper lip, as much as three metres long.",
-                    "For hundreds of years they were sold as the horns of unicorns.", null),
+                    "Not a horn but a tooth, as much as three metres long.",
+                    "They were sold as the horns of unicorns.", null),
             };
 
             var root = kit.Group("CuratorsAudit", Vector3.zero);
@@ -331,7 +331,7 @@ namespace Patchwork
         {
             Monsters.Part(PrimitiveType.Cube, transform, Top + new Vector3(0f, 0.09f, 0f), new Vector3(0.4f, 0.18f, 0.02f), PatchworkAssets.Felt(new Color(0.95f, 0.92f, 0.85f)), new Vector3(-12f, 0f, 0f));
             Monsters.Part(PrimitiveType.Cube, transform, Top + new Vector3(0f, 0.1f, 0.012f), new Vector3(0.28f, 0.03f, 0.005f), PatchworkAssets.Felt(new Color(0.75f, 0.2f, 0.2f)), new Vector3(-12f, 0f, 0f));
-            if (card != null && truth != null) card.Text = new[] { "(This card was written by the Fray, and was not true. It has been corrected.)", truth };
+            if (card != null && truth != null) card.Text = new[] { "(A Fray card, now corrected.)", truth };
         }
 
         // A green rosette on a real one that's been tested the hard way.
@@ -359,7 +359,7 @@ namespace Patchwork
             {
                 // The first knock only asks the question.
                 lastHit = Time.time;
-                if (game != null) game.ShowToast(title + ": read the card. If you're sure it's a FAKE, hit it again.");
+                if (game != null) game.ShowToast(title + ": read the card. Sure it's a FAKE? Hit it again.");
                 return true;
             }
             lastHit = -99f;
@@ -371,7 +371,7 @@ namespace Patchwork
                 Sfx.Play(SfxId.TransformFail, 0.6f);
                 if (game != null)
                 {
-                    game.ShowToast(title + " is REAL, and every word on its card is true. The alarm goes off!");
+                    game.ShowToast(title + " is REAL. The alarm goes off!");
                     game.Hurt(transform.position + Vector3.up);
                 }
                 return true;
