@@ -374,7 +374,7 @@ namespace Patchwork
             NightSky(kit);
 
             // ----- Arriving -----
-            var pod = LandedPod.Build(kit, PodLanding, 0f);
+            var pod = LandedPod.Build(kit, PodLanding, 0f, PatchworkAssets.Cobble(new Color(0.42f, 0.44f, 0.58f)));
             // (No checkpoint here: you start at the pod anyway, and it was just in the way.)
             var home = kit.Volume<UseSpot>(pod.DoorStep + new Vector3(0f, 0.4f, 0.4f), new Vector3(2.8f, 3f, 2.4f), "PodHome");
             home.Label = "Head back to the Pod";

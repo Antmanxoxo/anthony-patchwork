@@ -16,7 +16,7 @@ namespace Patchwork
 
         static void LandingMeadow(LevelKit kit)
         {
-            var pod = LandedPod.Build(kit, PodLanding, 0f, new Color(0.66f, 0.75f, 0.45f));
+            var pod = LandedPod.Build(kit, PodLanding, 0f, PatchworkAssets.Grass(new Color(0.66f, 0.75f, 0.45f)));
             ClearGrass(PodLanding, 11f);
             kit.AddCheckpoint(SpawnPoint, 0f);
             // Walk back up to the hatch to fly home.

@@ -780,9 +780,9 @@ namespace Patchwork
         // near the doors.
         static void AtriumFounder(LevelKit kit)
         {
-            Vector3 top = Plinth(kit, new Vector3(-14f, 0f, -84f), new Vector3(1.4f, 1.6f, 1.4f), 0f, PaleStone);
+            Vector3 top = Plinth(kit, new Vector3(12f, 0f, -92f), new Vector3(1.4f, 1.6f, 1.4f), 0f, PaleStone);
             var bust = kit.Group("GosseBust", top);
-            bust.rotation = Rot(100f);
+            bust.rotation = Rot(260f);
             var bronze = PatchworkAssets.Plain(new Color(0.45f, 0.34f, 0.22f), 0.75f);
             kit.Deco(PrimitiveType.Cube, new Vector3(0f, 0.1f, 0f), new Vector3(0.6f, 0.2f, 0.5f), PaleStone, default(Vector3), bust);
             kit.Deco(PrimitiveType.Sphere, new Vector3(0f, 0.55f, 0f), new Vector3(1f, 0.7f, 0.55f), bronze, default(Vector3), bust);
@@ -799,8 +799,8 @@ namespace Patchwork
             NoShadow(kit.Deco(PrimitiveType.Sphere, new Vector3(0.42f, 0.95f, 0.05f), new Vector3(0.22f, 0.1f, 0.22f), bronze, default(Vector3), bust));
             for (int arm = 0; arm < 5; arm++)
                 NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(0.42f, 1.02f, 0.05f) + Rot(arm * 72f) * new Vector3(0f, 0f, 0.07f), new Vector3(0.04f, 0.02f, 0.12f), bronze, new Vector3(0f, arm * 72f, 0f), bust));
-            SpotLight(kit, top + new Vector3(2.5f, 5f, 0f), top + Vector3.up * 1.2f, new Color(1f, 0.88f, 0.7f), 9f, 30f, 40f, false, false);
-            Plaque(kit, new Vector3(-11.8f, 0f, -84f), 100f, "Philip Henry Gosse",
+            SpotLight(kit, top + new Vector3(-2.5f, 5f, 0f), top + Vector3.up * 1.2f, new Color(1f, 0.88f, 0.7f), 9f, 30f, 40f, false, false);
+            Plaque(kit, new Vector3(9.8f, 0f, -92f), 260f, "Philip Henry Gosse",
                 "A naturalist who loved rock pools. In 1853 he helped stock the Fish House at London Zoo: the first public aquarium in the world.",
                 "The next year he wrote a book about keeping sea creatures in glass tanks at home, and gave them the name we still use: the aquarium.");
 

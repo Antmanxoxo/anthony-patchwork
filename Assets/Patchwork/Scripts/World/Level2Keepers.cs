@@ -495,7 +495,7 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, trolley + new Vector3(-0.5f + i * 0.5f, 1.05f, 0f), new Vector3(0.38f, 0.22f, 0.38f), PatchworkAssets.Felt(new[] { new Color(0.85f, 0.3f, 0.3f), new Color(0.3f, 0.5f, 0.85f), new Color(0.95f, 0.75f, 0.3f) }[i]));
             TownKit.Solid(kit, trolley + Vector3.up * 0.6f, new Vector3(1.8f, 1.2f, 1f), 0f);
             // A life ring on the cross aisle's north side.
-            var ring = kit.Group("LifeRing", new Vector3(-60f, 1.6f, 133.7f));
+            var ring = kit.Group("LifeRing", new Vector3(-63.6f, 1.6f, 133f));
             ring.rotation = Quaternion.Euler(90f, 0f, 0f);
             for (int i = 0; i < 8; i++)
             {
@@ -504,7 +504,7 @@ namespace Patchwork
                 seg.localRotation = Quaternion.Euler(0f, i * 45f, 0f);
                 NoShadow(kit.Deco(PrimitiveType.Capsule, new Vector3(0f, 0f, 0.5f), new Vector3(0.22f, 0.24f, 0.22f), PatchworkAssets.Felt(i % 2 == 0 ? new Color(0.9f, 0.2f, 0.2f) : new Color(0.96f, 0.96f, 0.92f)), new Vector3(0f, 0f, 90f), seg));
             }
-            NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(-60f, 1f, 133.9f), new Vector3(0.12f, 2f, 0.12f), DarkWood));
+            NoShadow(kit.Deco(PrimitiveType.Cube, new Vector3(-63.6f, 1f, 133.2f), new Vector3(0.12f, 2f, 0.12f), DarkWood));
 
             // Snow, falling softly over the Frozen Sea.
             Motes(kit, new Vector3(-74.5f, 6f, 154.5f), new Vector3(23f, 12f, 41f), 90, new Color(0.95f, 0.97f, 1f), 0.5f, 0.12f, new Vector3(0.05f, -0.55f, 0.03f));

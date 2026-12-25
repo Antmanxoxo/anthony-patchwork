@@ -28,10 +28,10 @@ namespace Patchwork
             return p;
         }
 
-        public static LandedPod Build(LevelKit kit, Vector3 feet, float yaw, Color? bank = null)
+        public static LandedPod Build(LevelKit kit, Vector3 feet, float yaw, Material bank)
         {
             var pod = new LandedPod();
-            Crater(kit, feet, yaw, bank ?? new Color(0.48f, 0.68f, 0.38f));
+            Crater(kit, feet, yaw, bank);
 
             // The pod itself, tipped back and to one side, and sunk a little into the dirt.
             var g = kit.Group("LandedPod", feet + Vector3.down * 0.25f);
@@ -216,14 +216,14 @@ namespace Patchwork
             t.localRotation = Quaternion.FromToRotation(Vector3.up, d.normalized);
         }
 
+        // (`turf` is what it landed in: grass in Toybox Town, the quay's paving at the museum.)
         // The crater: a ring of churned-up earth (walkable, gentle slopes in and out), a scorched
         // floor, turf clods flung about, and a long skid trench the pod ploughed on the way in.
-        static void Crater(LevelKit kit, Vector3 c, float yaw, Color bank)
+        static void Crater(LevelKit kit, Vector3 c, float yaw, Material turf)
         {
             var root = kit.Group("Crater", Vector3.zero);   // children use world positions
             var dirt = PatchworkAssets.Felt(new Color(0.55f, 0.38f, 0.26f));
             var dirtDark = PatchworkAssets.Felt(new Color(0.4f, 0.27f, 0.2f));
-            var turf = PatchworkAssets.Grass(bank);   // (the colour of the ground it landed in)
             const float inner = 6.2f, crest = 7.8f, outer = 9.8f, h = 0.7f;
             const int segs = 30;
             for (int i = 0; i < segs; i++)

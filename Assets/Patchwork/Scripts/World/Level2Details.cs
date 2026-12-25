@@ -663,8 +663,8 @@ namespace Patchwork
             int n = 0;
             foreach (var p in new[] { new Vector3(-21f, 0f, -61f), new Vector3(10f, 0f, -63.5f), new Vector3(-10f, 0f, -63.5f) })
                 Palm(kit, p, 3.2f + (n % 3) * 0.7f, n++);
-            Palm(kit, new Vector3(-27.5f, 8f, -51f), 2.4f, 7);
-            Palm(kit, new Vector3(28f, 8f, -52.6f), 2.4f, 8);
+            Palm(kit, new Vector3(-26.4f, 8f, -51.6f), 2.4f, 7);
+            Palm(kit, new Vector3(27.1f, 8f, -52.6f), 2.4f, 8);
             // Brass turnstiles just inside the doors (with room to walk between).
             foreach (float x in new[] { -6.5f, -3.4f, 3.4f, 6.5f })
             {
@@ -797,7 +797,7 @@ namespace Patchwork
             Crate(kit, new Vector3(-41f, 0f, -24.6f), 1.1f, 40f);
             Crate(kit, new Vector3(-42.4f, 1.5f, -25.6f), 1f, -15f);
             Palm(kit, new Vector3(-85.5f, 0f, -90f), 3.4f, 3);
-            Palm(kit, new Vector3(-36f, 0f, -12f), 3f, 5);
+            Palm(kit, new Vector3(-36f, 0f, -13.4f), 3f, 5);
             // A row of ship models on the gallery, and a great hanging map of the winds.
             for (int i = 0; i < 3; i++)
             {
@@ -912,8 +912,8 @@ namespace Patchwork
                 lb.Height = 0.04f;
                 lb.Phase = i * 1.3f;
             }
-            Palm(kit, new Vector3(-86f, 0f, -1.5f), 3f, 11);
-            Palm(kit, new Vector3(-34.5f, 0f, -1.5f), 3f, 12);
+            Palm(kit, new Vector3(-84.6f, 0f, -0.7f), 3f, 11);
+            Palm(kit, new Vector3(-34.5f, 0f, -1.1f), 3f, 12);
         }
 
         // The Great Deep and its tunnel.
@@ -1153,7 +1153,7 @@ namespace Patchwork
                 kit.Deco(PrimitiveType.Cylinder, p + Vector3.up * 1.5f, new Vector3(0.5f, 0.2f, 0.5f), clay);
                 TownKit.Solid(kit, p + Vector3.up * 0.8f, new Vector3(0.9f, 1.6f, 0.9f), 0f);
             }
-            Palm(kit, new Vector3(97f, 0f, 8.6f), 3.4f, 21);
+            Palm(kit, new Vector3(97f, 0f, 9.5f), 3.4f, 21);
             // On the wreck: a net over the side, a ship's lantern, an anchor on the bow.
             NoShadow(kit.Deco(PrimitiveType.Sphere, new Vector3(92f, 3.6f, 51.4f), Vector3.one * 0.5f, PatchworkAssets.Glow(LampGold, 2.6f)));
             PointLight(kit, new Vector3(92f, 3.6f, 50.6f), LampGold, 10f, 1.3f);
