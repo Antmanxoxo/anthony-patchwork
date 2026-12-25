@@ -63,7 +63,7 @@ namespace Patchwork
             if (crater != null)
                 foreach (Transform c in crater)
                     if (c.localScale.x < 0.8f && c.position.y < 0.3f && OnRoad(c.position, 0.2f)) { c.gameObject.SetActive(false); roads++; }
-            Debug.Log("[Level1] Last look round: " + roads + " things off the roads, " + inside + " out of the houses, " + trees + " trees back from roofs and towers.");
+            Debug.Log("[Level1] Last look round: " + roads + " things off the roads, " + inside + " out of the houses, " + trees + " trees back from roofs, towers and the box's walls.");
         }
 
         // A stepping stone from one of the footpaths (see Trails).
@@ -104,8 +104,13 @@ namespace Patchwork
                 }
                 if (!hit) break;
             }
+            // Nor into the painted hills along the box's walls.
+            const float edge = BoxHalf - 1.4f;
+            Vector3 wall = new Vector3(Mathf.Clamp(b.center.x, -edge + b.extents.x, edge - b.extents.x) - b.center.x, 0f, Mathf.Clamp(b.center.z, -edge + b.extents.z, edge - b.extents.z) - b.center.z);
+            if (wall.magnitude > 0.3f) push += wall;
             if (push.sqrMagnitude < 0.0001f) return false;
-            bool gone = push.magnitude > 3f || OnRoad(from + push, 0.3f);
+            // (No room to step back beside the Pod's crater: that one goes.)
+            bool gone = push.magnitude > 3f || OnRoad(from + push, 0.3f) || Flat(from + push - PodLanding) < 11f;
             foreach (var box in solids)
             {
                 Vector3 d = box.position - from;

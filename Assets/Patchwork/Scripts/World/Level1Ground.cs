@@ -83,12 +83,12 @@ namespace Patchwork
             var meadow = new Turf(0f, GrassCol.r, GrassCol.g, GrassCol.b);
 
             // The wood: a mossy edge, then darker and darker towards the hollow tree.
-            Shade(g, "WoodGround", -in1, -in1, RavineWest - 0.05f, in1, y, WoodDepth, new[]
+            Shade(g, "WoodGround", -in1, -in1, RavineWest, in1, y, WoodDepth, new[]
             {
                 meadow, new Turf(11f, 0.42f, 0.6f, 0.4f), new Turf(30f, 0.33f, 0.47f, 0.37f), new Turf(62f, 0.28f, 0.4f, 0.33f), new Turf(105f, 0.23f, 0.33f, 0.29f)
             });
             // Toadstool Dell, deep green and damp, up to the north wall.
-            Shade(g, "DellGround", -101f, 82f, RavineWest - 0.05f, in1, y, DellDepth, new[] { meadow, new Turf(10f, 0.4f, 0.63f, 0.42f), new Turf(24f, 0.37f, 0.58f, 0.41f) });
+            Shade(g, "DellGround", -101f, 82f, RavineWest, in1, y, DellDepth, new[] { meadow, new Turf(10f, 0.4f, 0.63f, 0.42f), new Turf(24f, 0.37f, 0.58f, 0.41f) });
 
             // South of the walls: the orchard's gold-green, drying out into the Lists' summer turf
             // and on along the south bank of the river.
@@ -116,7 +116,7 @@ namespace Patchwork
                 float d = Mathf.Min(-80f - z + Wander(x, z), (RiverEdgeDistance(new Vector3(x, 0f, z)) - 2.7f) * 2.2f);
                 return d < 0f ? d : Mathf.Min(d, wall(x, z) * 2f);
             }, new[] { meadow, new Turf(10f, 0.57f, 0.78f, 0.45f) });
-            Shade(g, "BaronyGround", 50f, -84f, in1, 8f, y, (x, z) =>
+            Shade(g, "BaronyGround", 50f, -84f, in1, 8f, y + 0.0004f, (x, z) =>
             {
                 float d = Mathf.Min(z + 78f, 2f - z) + Wander(x, z);
                 return d < 0f ? d : Mathf.Min(d, wall(x, z) * 1.5f);

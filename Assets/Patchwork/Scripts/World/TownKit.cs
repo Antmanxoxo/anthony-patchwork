@@ -62,6 +62,7 @@ namespace Patchwork
             {
                 var m = new Mesh();
                 m.name = name;
+                if (v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;   // (a very long tiled roof)
                 m.SetVertices(v);
                 m.SetNormals(n);
                 m.SetUVs(0, uv);

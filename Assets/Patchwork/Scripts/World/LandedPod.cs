@@ -28,10 +28,10 @@ namespace Patchwork
             return p;
         }
 
-        public static LandedPod Build(LevelKit kit, Vector3 feet, float yaw)
+        public static LandedPod Build(LevelKit kit, Vector3 feet, float yaw, Color? bank = null)
         {
             var pod = new LandedPod();
-            Crater(kit, feet, yaw);
+            Crater(kit, feet, yaw, bank ?? new Color(0.48f, 0.68f, 0.38f));
 
             // The pod itself, tipped back and to one side, and sunk a little into the dirt.
             var g = kit.Group("LandedPod", feet + Vector3.down * 0.25f);
@@ -218,12 +218,12 @@ namespace Patchwork
 
         // The crater: a ring of churned-up earth (walkable, gentle slopes in and out), a scorched
         // floor, turf clods flung about, and a long skid trench the pod ploughed on the way in.
-        static void Crater(LevelKit kit, Vector3 c, float yaw)
+        static void Crater(LevelKit kit, Vector3 c, float yaw, Color bank)
         {
             var root = kit.Group("Crater", Vector3.zero);   // children use world positions
             var dirt = PatchworkAssets.Felt(new Color(0.55f, 0.38f, 0.26f));
             var dirtDark = PatchworkAssets.Felt(new Color(0.4f, 0.27f, 0.2f));
-            var turf = PatchworkAssets.Grass(new Color(0.48f, 0.68f, 0.38f));
+            var turf = PatchworkAssets.Grass(bank);   // (the colour of the ground it landed in)
             const float inner = 6.2f, crest = 7.8f, outer = 9.8f, h = 0.7f;
             const int segs = 30;
             for (int i = 0; i < segs; i++)
@@ -276,7 +276,7 @@ namespace Patchwork
                 float d = outer + 1f + k * 2.1f;
                 float fade = 1f - k / 9f;
                 Vector3 mid = c + back * new Vector3(0f, 0f, d);
-                kit.Deco(PrimitiveType.Cube, mid + Vector3.up * 0.015f, new Vector3(2.4f * (0.6f + fade * 0.4f), 0.01f, 2.3f), PatchworkAssets.Felt(new Color(0.42f, 0.55f, 0.32f)), new Vector3(0f, trench, 0f), root);
+                kit.Deco(PrimitiveType.Cube, mid + Vector3.up * 0.03f, new Vector3(2.4f * (0.6f + fade * 0.4f), 0.01f, 2.3f), PatchworkAssets.Felt(new Color(0.42f, 0.55f, 0.32f)), new Vector3(0f, trench, 0f), root);
                 for (int s = -1; s <= 1; s += 2)
                     kit.Deco(PrimitiveType.Capsule, mid + back * new Vector3(s * 1.45f * (0.6f + fade * 0.4f), 0.12f * fade, 0f), new Vector3(0.6f * fade + 0.2f, 1.2f, 0.5f * fade + 0.15f), dirt, new Vector3(90f, trench, 0f), root);
             }

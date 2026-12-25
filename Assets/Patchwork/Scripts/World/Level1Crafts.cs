@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Patchwork
@@ -49,7 +50,9 @@ namespace Patchwork
         {
             var puffs = Puffballs.Ensure(kit);
             var rng = new System.Random(2024);
-            var pads = kit.Root.GetComponentsInChildren<BouncePad>();
+            var pads = new List<Vector3>();
+            foreach (var b in kit.Root.GetComponentsInChildren<BouncePad>()) pads.Add(b.transform.position);
+            foreach (Transform t in kit.Root) if (t.name == "Updraft") pads.Add(t.position);
             Vector3[] centres =
             {
                 new Vector3(75f, 0f, -100f), new Vector3(100f, 0f, 30f), new Vector3(100f, 0f, 95f), new Vector3(-6f, 0f, -101f),
@@ -71,8 +74,8 @@ namespace Patchwork
                     if (!Spot(want, 0.7f, out p)) continue;
                     float size = 0.75f + (float)rng.NextDouble() * 0.45f;
                     made++;
-                    bool onPad = false;   // (not growing up through a trampoline)
-                    foreach (var pad in pads) if (Flat(pad.transform.position - p) < 2.6f) { onPad = true; break; }
+                    bool onPad = false;   // (not growing up through a trampoline or an updraft)
+                    foreach (var pad in pads) if (Flat(pad - p) < 2.6f) { onPad = true; break; }
                     if (!onPad) puffs.Add(kit, p, size);
                 }
             }
