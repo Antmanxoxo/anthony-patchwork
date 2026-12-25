@@ -2,6 +2,16 @@
 
 A dated record of every change to Patchwork, newest first. Each day lists the changes made that day.
 
+## December 25, 2026
+
+### Joust fixes
+
+- Knocking a rival off made a puff and a thud every frame instead of once.
+- Photo Mode during a joust no longer loses the joust's camera, and going back to a checkpoint in the
+  middle of one puts the horses and knights back where they belong.
+- The horse says why when it can't be ridden (a race is running), a draw has its own words, and hits
+  only score points until that rival has been beaten.
+
 ## December 23, 2026
 
 ### Toybox Town: edges, gates and roads

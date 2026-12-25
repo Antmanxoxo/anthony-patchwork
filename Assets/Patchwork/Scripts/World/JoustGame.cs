@@ -10,6 +10,7 @@ namespace Patchwork
     // Dead centre at full gallop knocks them clean off their horse (3 points), a good hit breaks
     // your lance (2), a scrape is 1. Highest score after three passes wins; a tie means another.
     // Beat Squire Bodkin and Dame Bobbin and you get to face Sir Thimble himself.
+    [DefaultExecutionOrder(50)]   // after the game itself, so Escape on a card only closes the card
     public class JoustGame : MonoBehaviour
     {
         public static bool Busy { get; private set; }
@@ -57,7 +58,7 @@ namespace Patchwork
         string tapWord = "", shout = "", subShout = "";
         Color tapCol, shoutCol;
         float shoutAge = 99f;
-        bool wanted, won, feinted, unhorsed, revealed;
+        bool wanted, won, feinted, unhorsed, landed, revealed;
         Vector3 knightHome, thrownFrom;
         readonly List<Vector3> fanHomes = new List<Vector3>();
 
@@ -78,7 +79,7 @@ namespace Patchwork
 
         void OnDisable()
         {
-            if (Busy && current == this) LetGo(false);
+            if (Busy && current == this) LetGo(false, true);
         }
 
         int NextRival()
@@ -102,7 +103,12 @@ namespace Patchwork
         void Begin(PatchworkGame game)
         {
             wanted = false;
-            if (Busy || TimedChallenge.Running != null || ThreadRace.Running != null) return;
+            if (Busy) return;
+            if (TimedChallenge.Running != null || ThreadRace.Running != null)
+            {
+                game.ShowToast("Finish your race first, then ride!");
+                return;
+            }
             if (YarnHorse.Ridden != null) YarnHorse.Ridden.Dismount(false);
             Busy = true;
             current = this;
@@ -136,7 +142,7 @@ namespace Patchwork
         {
             ride = 0f; power = 0.15f; speed = 0f; slow = 1f; couch = 0f; wobble = 0f;
             myX = MyStart; theirX = TheirStart;
-            unhorsed = false; revealed = false; feinted = false; feint = 0f;
+            unhorsed = false; landed = false; revealed = false; feinted = false; feint = 0f;
             beatClock = 0f; beatNow = 0; tappedBeat = -1; counted = -1;
             tapWord = "";
             aim = new Vector2(Random.Range(-0.7f, 0.7f), Random.value < 0.5f ? -0.75f : 0.75f);
@@ -160,7 +166,8 @@ namespace Patchwork
         void Go(State s) { state = s; t = 0f; }
 
         // Hands control back. `tidy`: also put Patch down beside the horse.
-        void LetGo(bool tidy)
+        // `closing`: the level itself is going, so there's nothing to set out again.
+        void LetGo(bool tidy, bool closing = false)
         {
             Busy = false;
             if (current == this) current = null;
@@ -180,7 +187,7 @@ namespace Patchwork
                 game.CameraRig.Showcase = false;
                 if (tidy) { game.CameraRig.SnapShowcase(); game.CameraRig.SnapBehind(60f); }
             }
-            if (!tidy) return;
+            if (closing) return;
             rival = NextRival();
             NewPass();
             state = State.Idle;
@@ -205,10 +212,10 @@ namespace Patchwork
                 if (wanted && game.Mode == UIMode.Gameplay) Begin(game);
                 return;
             }
-            if (game.Mode == UIMode.Loading) { LetGo(false); return; }
+            if (game.Mode == UIMode.Loading) { LetGo(false, true); return; }
             if (game.Mode != UIMode.Gameplay) return;
             // Sent somewhere else from the pause menu: that's the end of the bout.
-            if ((game.Player.transform.position - MySpot()).sqrMagnitude > 64f) { LetGo(false); if (Spot != null) Spot.gameObject.SetActive(true); return; }
+            if ((game.Player.transform.position - MySpot()).sqrMagnitude > 64f) { LetGo(false); return; }
 
             t += dt;
             shoutAge += dt;
@@ -385,7 +392,8 @@ namespace Patchwork
                 Sfx.PlayPitched(SfxId.Boing, 0.6f, 0.9f);
                 thrownFrom = Knights[rival].position;
             }
-            if (gotMine > 0) ScoreKeeper.Bonus(gotMine * 50, at + Vector3.up);
+            // (Points for each hit until this rival's been beaten once.)
+            if (gotMine > 0 && !GameState.IsHintSeen(Flag(rival))) ScoreKeeper.Bonus(gotMine * 50, at + Vector3.up);
             slow = 0.22f;
             Go(State.Hit);
         }
@@ -408,7 +416,7 @@ namespace Patchwork
                 var kn = Knights[rival];
                 kn.position = Vector3.Lerp(thrownFrom, land, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 2.6f;
                 kn.rotation = Quaternion.Euler(k < 1f ? -k * 440f : -80f, 270f, 0f);
-                if (k >= 1f && !revealed) { FxBurst.Spawn(FxBurst.Kind.Poof, land + Vector3.up * 0.4f, new Color(0.95f, 0.88f, 0.7f)); Sfx.Play(SfxId.Land, 0.8f); }
+                if (k >= 1f && !landed) { landed = true; FxBurst.Spawn(FxBurst.Kind.Poof, land + Vector3.up * 0.4f, new Color(0.95f, 0.88f, 0.7f)); Sfx.Play(SfxId.Land, 0.8f); }
             }
             if (!revealed && t > 1.5f)
             {
@@ -444,7 +452,7 @@ namespace Patchwork
             Color[] confetti = { new Color(1f, 0.5f, 0.55f), new Color(1f, 0.85f, 0.35f), new Color(0.5f, 0.75f, 1f) };
             foreach (var c in confetti) FxBurst.Spawn(FxBurst.Kind.Scraps, at, c);
             bool first = !GameState.IsHintSeen(Flag(rival));
-            ScoreKeeper.Bonus(first ? Rivals[rival].Points : Rivals[rival].Points / 4, at);
+            ScoreKeeper.Bonus(first ? Rivals[rival].Points : 100, at);
             if (!first) return;
             GameState.SetHintSeen(Flag(rival));
             if (rival == Rivals.Length - 1)
@@ -489,6 +497,7 @@ namespace Patchwork
         void Film(PatchworkGame game)
         {
             var cam = game.CameraRig;
+            cam.Showcase = true;   // (Photo Mode lets go of it)
             Vector3 me = MySpot(), them = TheirSpot();
             cam.Rumble = state == State.Charge ? 0.05f + power * 0.12f : 0f;
             if (state == State.Brief)
@@ -634,7 +643,7 @@ namespace Patchwork
             bool champion = won && rival == Rivals.Length - 1;
             string head = champion ? "Champion of the Lists!" : won ? "You beat " + r.Name + "!" : mine == theirs ? "Honours even!" : r.Name + " wins this one";
             UIKit.Label(new Rect(p.x, p.y + 22f, p.width, 60f), head, UIKit.Style(46, true, TextAnchor.MiddleCenter, ink));
-            UIKit.Label(new Rect(p.x + 30f, p.y + 88f, p.width - 60f, 40f), r.Name + ": \"" + (won ? r.Beaten : r.Won) + "\"", UIKit.Style(23, false, TextAnchor.MiddleCenter, new Color(ink.r, ink.g, ink.b, 0.8f)));
+            UIKit.Label(new Rect(p.x + 30f, p.y + 88f, p.width - 60f, 40f), mine == theirs ? "Not a stitch between you. Go again?" : r.Name + ": \"" + (won ? r.Beaten : r.Won) + "\"", UIKit.Style(23, false, TextAnchor.MiddleCenter, new Color(ink.r, ink.g, ink.b, 0.8f)));
             Choices(p, kb, champion ? "Ride again" : won ? "Next: " + Rivals[rival + 1].Name : "Try again", ink);
         }
 
