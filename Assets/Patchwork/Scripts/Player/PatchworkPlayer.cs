@@ -157,7 +157,11 @@ namespace Patchwork
         {
             RideCarrier(dt);
             Forms.Tick(dt);
-            Forms.Ability.PreMove(input, dt);
+            // At a door, a horse or anything else with a prompt, the Ability button means that:
+            // Yarn doesn't also grumble about anchors, and Wind doesn't gust away from it.
+            var forAbility = input;
+            if (Warp.Active != null || YarnHorse.Ridden != null || UseSpot.Active != null && Motor.Grounded) forAbility.AbilityPressed = false;
+            Forms.Ability.PreMove(forAbility, dt);
             PlayerVolume.UpdateAll(this, dt);
             Hand.Tick(input, dt);
             Strike.Tick(input, dt);

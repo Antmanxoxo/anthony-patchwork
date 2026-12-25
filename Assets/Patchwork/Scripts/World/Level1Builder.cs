@@ -178,6 +178,7 @@ namespace Patchwork
             Barony(kit);        // the fiefs, the fields at work, the road, the smithy, the farmyard (placed round everything else)
             BarredGate(kit);    // the Gatewarden, Dame Bobbin and her lost ribbons
             CornerCountry(kit); // the far corners: the abbey ruins and the thimble stones (north-west), the May Fair (north-east)
+            Toys(kit);          // rope rides and games for the quiet stretches in between
             Declutter.Run(kit.Root);   // (again, for the gate quest's props and the far corners, built after the first pass)
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");

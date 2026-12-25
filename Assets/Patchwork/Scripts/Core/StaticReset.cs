@@ -57,6 +57,7 @@ namespace Patchwork
             PatchModel.RideGrip = null;
             YarnHorse.ResetStatics();
             JoustGame.ResetStatics();
+            RopeRide.ResetStatics();
         }
     }
 }

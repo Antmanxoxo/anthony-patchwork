@@ -181,6 +181,8 @@ namespace Patchwork
             int settled = ZFightFix.Run(kit.Root);
             ZFightFix.OrderSeeThrough(kit.Root);
             if (settled > 0) Debug.Log("[Level2] Settled " + settled + " flickering surfaces.");
+            // The palms, floor lamps and seedlings lean and wobble when Patch brushes past or hits them.
+            PropWobble.Attach(kit.Root, "Palm", "FloorLamp", "Seedling");
             return info;
         }
 

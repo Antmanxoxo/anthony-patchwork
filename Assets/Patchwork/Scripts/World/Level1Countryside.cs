@@ -47,6 +47,7 @@ namespace Patchwork
                 if (k % 4 == 1) continue;
                 float a = k * 30f * Mathf.Deg2Rad;
                 float mh = 0.6f + (float)rng.NextDouble() * 1.2f;
+                if (k == 0) continue;   // (fallen away: the rope ride sets off through here, see Level1Toys)
                 kit.Deco(PrimitiveType.Cube, new Vector3(Mathf.Cos(a) * (r - 0.3f), h + mh * 0.5f, Mathf.Sin(a) * (r - 0.3f)), new Vector3(0.9f, mh, 0.7f), stone, new Vector3(0f, -a * Mathf.Rad2Deg, 0f), g);
             }
             for (int k = 0; k < 5; k++)

@@ -51,7 +51,7 @@ namespace Patchwork
                     if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
                 }
                 if (!any || b.size.y > 5f) continue;
-                bool plant = t.name.Contains("Flower") || t.name.Contains("Mushroom") || t.name.Contains("Weed");
+                bool plant = t.name.Contains("Flower") || t.name.Contains("Mushroom") || t.name == "Palm" || t.name == "Seedling";
                 w.props.Add(new Prop
                 {
                     T = t, Rest = t.localRotation, RestScale = t.localScale, Reach = Mathf.Max(b.size.x, b.size.z) * 0.5f + 0.75f,

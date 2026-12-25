@@ -98,7 +98,7 @@ namespace Patchwork
             if (!g.Rolls) v.y = push * 0.4f;
             g.Body.WakeUp();
             g.Body.AddForce(v, ForceMode.VelocityChange);
-            if (!g.Rolls) g.Body.AddTorque(Vector3.Cross(Vector3.up, away) * push * 1.5f, ForceMode.VelocityChange);
+            if (!g.Rolls) g.Body.angularVelocity += Vector3.Cross(Vector3.up, away) * push * 1.5f;
             Sfx.PlayPitched(g.KickOnWalk ? SfxId.Boing : SfxId.Clack, 0.35f, Random.Range(0.9f, 1.15f));
         }
     }

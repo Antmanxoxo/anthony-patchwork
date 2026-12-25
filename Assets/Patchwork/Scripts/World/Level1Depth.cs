@@ -942,8 +942,10 @@ namespace Patchwork
             kit.Deco(PrimitiveType.Cube, deck + new Vector3(2.5f, deckY + 0.9f, 0f), new Vector3(0.08f, 0.08f, 5.5f), darkWood, default(Vector3), g);
             for (int s = -1; s <= 1; s += 2)
             {
-                kit.Deco(PrimitiveType.Cube, deck + new Vector3(0.6f, deckY + 0.9f, s * 2.7f), new Vector3(3.8f, 0.08f, 0.08f), darkWood, default(Vector3), g);
-                for (int k = 0; k < 4; k++)
+                // (A gap in the north rail, where the rope ride sets off: see Level1Toys.)
+                if (s > 0) kit.Deco(PrimitiveType.Cube, deck + new Vector3(1.9f, deckY + 0.9f, s * 2.7f), new Vector3(1.2f, 0.08f, 0.08f), darkWood, default(Vector3), g);
+                else kit.Deco(PrimitiveType.Cube, deck + new Vector3(0.6f, deckY + 0.9f, s * 2.7f), new Vector3(3.8f, 0.08f, 0.08f), darkWood, default(Vector3), g);
+                for (int k = s > 0 ? 2 : 0; k < 4; k++)
                     kit.Deco(PrimitiveType.Cylinder, deck + new Vector3(-1.1f + k * 1.2f, deckY + 0.45f, s * 2.7f), new Vector3(0.1f, 0.45f, 0.1f), darkWood, default(Vector3), g);
             }
             // A striped awning on four posts, a pennant above it.
