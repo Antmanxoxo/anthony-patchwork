@@ -251,10 +251,10 @@ namespace Patchwork
             }
             // Turf clods and pebbles flung out round the rim.
             var rng = new System.Random(7);
-            for (int k = 0; k < 22; k++)
+            for (int k = 0; k < 14; k++)
             {
                 float a = (float)rng.NextDouble() * 360f;
-                float r = outer + 0.5f + (float)rng.NextDouble() * 5f;
+                float r = outer + 0.5f + (float)rng.NextDouble() * 3f;
                 Vector3 p = c + Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 0f, r);
                 float s = 0.25f + (float)rng.NextDouble() * 0.45f;
                 kit.Deco(PrimitiveType.Cube, p + Vector3.up * s * 0.3f, new Vector3(s, s * 0.6f, s * 0.8f), k % 3 == 0 ? dirt : turf, new Vector3((float)rng.NextDouble() * 40f, a, (float)rng.NextDouble() * 30f), root);

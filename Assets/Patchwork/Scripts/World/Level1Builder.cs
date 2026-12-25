@@ -121,6 +121,7 @@ namespace Patchwork
             P.Add(new MapPin("Valve Dew", Mill + new Vector3(2.6f, 0f, 0.6f), MapPin.Kind.Band, Level1Director.TrumpetId));
             P.Add(new MapPin("Wisp the Piper", new Vector3(1.4f, 0f, -71.2f), MapPin.Kind.Band, Level1Director.PiperId));
 
+            laidRoads.Clear();
             YarnGrass.ClearZones.Clear();
             YarnGrass.ClearRects.Clear();
             // Each quarter of town paints its shutters and doors its own colours (see Level1Cohesion).
@@ -180,6 +181,7 @@ namespace Patchwork
             CornerCountry(kit); // the far corners: the abbey ruins and the thimble stones (north-west), the May Fair (north-east)
             Toys(kit);          // rope rides and games for the quiet stretches in between
             Declutter.Run(kit.Root);   // (again, for the gate quest's props and the far corners, built after the first pass)
+            FinalTidy(kit);            // stones and flowers off the roads, branches out of the roofs
             // The soft little things lean and wobble when Patch brushes past or lands nearby.
             PropWobble.Attach(kit.Root, "Flower", "Mushroom", "FlowerPot", "Signpost", "LanternPost", "PinwheelFlower", "Lantern", "Barrel");
             ScoreBubbles.Settle(kit);
@@ -1132,7 +1134,7 @@ namespace Patchwork
 
             // ----- Wedding guests (just here to watch) -----
             director.Crowd.Add(Toy(kit, new Vector3(-6.5f, 0.06f, -8f), 0f, ToyNpc.Kind.RagDoll, "Guest", new Color(0.6f, 0.8f, 0.6f), new Color(0.45f, 0.3f, 0.2f), ToyNpc.Instrument.None, 1f, Color.grey, false));
-            director.Crowd.Add(Toy(kit, new Vector3(6.5f, 0.06f, -8f), 0f, ToyNpc.Kind.Nutcracker, "Guest", new Color(0.7f, 0.25f, 0.5f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 1f, Color.grey, false));
+            director.Crowd.Add(Toy(kit, new Vector3(9.8f, 0.06f, -7.2f), 0f, ToyNpc.Kind.Nutcracker, "Guest", new Color(0.7f, 0.25f, 0.5f), LevelKit.Palette.Gold, ToyNpc.Instrument.None, 1f, Color.grey, false));
             director.Crowd.Add(Toy(kit, new Vector3(-4f, 0.06f, -9.5f), 0f, ToyNpc.Kind.Bunny, "Guest", new Color(0.75f, 0.7f, 0.6f), new Color(0.95f, 0.9f, 0.85f), ToyNpc.Instrument.None, 1f, Color.grey, false));
             director.Crowd.Add(Toy(kit, new Vector3(4f, 0.06f, -9.5f), 0f, ToyNpc.Kind.JackInBox, "Guest", new Color(0.95f, 0.7f, 0.3f), new Color(0.4f, 0.7f, 0.5f), ToyNpc.Instrument.None, 1f, Color.grey, false));
             director.Crowd.Add(tock);

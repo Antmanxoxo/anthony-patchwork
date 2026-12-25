@@ -138,6 +138,13 @@ namespace Patchwork
                 if (Flat(p - (c + new Vector3(4f, 0f, 0f))) < 3f || p.z - c.z < -6.5f) continue;   // (off the slab and out of the garden)
                 var b = kit.Block(p + Vector3.up * sz * 0.4f, new Vector3(sz * 1.4f, sz * 0.8f, sz), new Color(0.78f, 0.75f, 0.7f), "FallenStone", stone);
                 b.rotation = Quaternion.Euler(R() * 20f, R() * 360f, R() * 15f);
+                // (Not half inside a wall that's still standing.)
+                var mine = b.GetComponent<Renderer>().bounds;
+                for (int i = 0; i < kit.Root.childCount; i++)
+                {
+                    var w = kit.Root.GetChild(i);
+                    if ((w.name == "AbbeyWall" || w.name == "AbbeyFront") && w.GetComponent<Renderer>().bounds.Intersects(mine)) { b.gameObject.SetActive(false); break; }
+                }
             }
             // The bell tower, at the north-west corner: 13 m, with steps winding up the outside.
             Vector3 t = c + new Vector3(-8f, 0f, 9.2f);

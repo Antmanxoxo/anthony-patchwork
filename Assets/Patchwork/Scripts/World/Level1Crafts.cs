@@ -49,6 +49,7 @@ namespace Patchwork
         {
             var puffs = Puffballs.Ensure(kit);
             var rng = new System.Random(2024);
+            var pads = kit.Root.GetComponentsInChildren<BouncePad>();
             Vector3[] centres =
             {
                 new Vector3(75f, 0f, -100f), new Vector3(100f, 0f, 30f), new Vector3(100f, 0f, 95f), new Vector3(-6f, 0f, -101f),
@@ -68,8 +69,11 @@ namespace Patchwork
                     Vector3 want = c + new Vector3(Mathf.Cos(heading) * along - Mathf.Sin(heading) * side, 0f, Mathf.Sin(heading) * along + Mathf.Cos(heading) * side);
                     Vector3 p;
                     if (!Spot(want, 0.7f, out p)) continue;
-                    puffs.Add(kit, p, 0.75f + (float)rng.NextDouble() * 0.45f);
+                    float size = 0.75f + (float)rng.NextDouble() * 0.45f;
                     made++;
+                    bool onPad = false;   // (not growing up through a trampoline)
+                    foreach (var pad in pads) if (Flat(pad.transform.position - p) < 2.6f) { onPad = true; break; }
+                    if (!onPad) puffs.Add(kit, p, size);
                 }
             }
         }

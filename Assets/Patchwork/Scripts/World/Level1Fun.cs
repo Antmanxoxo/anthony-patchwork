@@ -101,9 +101,7 @@ namespace Patchwork
         static void LooseToys(LevelKit kit)
         {
             // Beach balls to kick about.
-            Grabbable.BeachBall(kit, new Vector3(9f, 0f, -6f), 0.75f);
-            Grabbable.BeachBall(kit, new Vector3(-1f, 0f, 64f), 0.9f);
-            Grabbable.BeachBall(kit, new Vector3(60.5f, 0f, -45f), 0.75f);
+            Grabbable.BeachBall(kit, new Vector3(-8f, 0f, 82f), 0.9f);
             Grabbable.BeachBall(kit, OnHill(new Vector3(-65f, 4f, 27.5f)), 0.7f);
             // A tower of building blocks in the park, just asking to be knocked over.
             Color[] cols = { new Color(0.9f, 0.35f, 0.35f), new Color(0.35f, 0.6f, 0.9f), new Color(1f, 0.8f, 0.3f), new Color(0.45f, 0.75f, 0.45f), new Color(0.75f, 0.5f, 0.85f) };

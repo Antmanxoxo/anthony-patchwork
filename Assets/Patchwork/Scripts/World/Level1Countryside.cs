@@ -126,7 +126,7 @@ namespace Patchwork
         static void Smithy(LevelKit kit)
         {
             int first = kit.Root.childCount;
-            var feet = new Vector3(Bailey.z - 3.6f, 0.05f, Bailey.w - 3f);
+            var feet = new Vector3(Bailey.z - 4.7f, 0.05f, Bailey.w - 3f);
             var g = kit.Group("Smithy", feet);
             var darkWood = PatchworkAssets.Wood(TownKit.DarkWood);
             var iron = PatchworkAssets.Plain(TownKit.Iron, 0.5f);

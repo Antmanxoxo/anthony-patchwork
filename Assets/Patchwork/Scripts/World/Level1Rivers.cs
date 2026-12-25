@@ -381,12 +381,19 @@ namespace Patchwork
                         {
                             Vector2 q = b + n * s * (hw + 0.5f + R() * 1.2f) + dir * (R() - 0.5f) * 1.6f;
                             float y = MeadowHeight(q.x, q.y);
+                            float along;
+                            bool underBridge = PathDistance(q, RoadIn, out along) < 4.4f;   // (or they'd grow up through the Weft Bridge)
                             for (int k = 0; k < 7; k++)
                             {
                                 float a2 = R() * Mathf.PI * 2f;
                                 Vector3 root = new Vector3(q.x + Mathf.Cos(a2) * R() * 0.6f, y, q.y + Mathf.Sin(a2) * R() * 0.6f);
-                                reeds.Blade(root, 1.1f + R() * 0.9f, 0.07f, new Vector3((R() - 0.5f) * 0.3f, 0f, (R() - 0.5f) * 0.3f), R() * 360f);
-                                if (k == 0 && R() < 0.6f) bulrush.Ball(root + Vector3.up * (1.5f + R() * 0.4f), new Vector3(0.12f, 0.4f, 0.12f), 3, 5);
+                                float tall = 1.1f + R() * 0.9f;
+                                Vector3 lean = new Vector3((R() - 0.5f) * 0.3f, 0f, (R() - 0.5f) * 0.3f);
+                                float turn = R() * 360f;
+                                if (!underBridge) reeds.Blade(root, tall, 0.07f, lean, turn);
+                                bool head = k == 0 && R() < 0.6f;
+                                float top = head ? 1.5f + R() * 0.4f : 0f;
+                                if (head && !underBridge) bulrush.Ball(root + Vector3.up * top, new Vector3(0.12f, 0.4f, 0.12f), 3, 5);
                             }
                         }
                         // Round river stones on the outside of the bends, half in the water.

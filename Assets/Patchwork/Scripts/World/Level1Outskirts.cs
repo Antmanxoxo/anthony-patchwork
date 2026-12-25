@@ -1097,18 +1097,12 @@ namespace Patchwork
         static void WildflowerMeadow(LevelKit kit)
         {
             var rng = new System.Random(88);
-            // Long felt grass tufts and drifts of flowers.
+            // Drifts of flowers (the ground cover brings the grass).
             for (int i = 0; i < 70; i++)
             {
                 Vector3 p = new Vector3(92f + (float)rng.NextDouble() * 21f, 0f, 14f + (float)rng.NextDouble() * 40f);
                 if (Taken(p, 0.4f)) continue;
                 if (i % 2 == 0) kit.Flower(p, FlowerColors[i % FlowerColors.Length]);
-                else
-                {
-                    var tuft = kit.Group("Tuft", p);
-                    for (int k = 0; k < 3; k++)
-                        kit.Deco(PrimitiveType.Cube, new Vector3((k - 1) * 0.08f, 0.35f, 0f), new Vector3(0.06f, 0.7f + k % 2 * 0.2f, 0.12f), PatchworkAssets.Felt(new Color(0.5f, 0.72f, 0.4f)), new Vector3(0f, k * 50f, (k - 1) * 14f), tuft);
-                }
             }
             // A beehive (a striped yarn skep) on a stand, with toy bees looping round it.
             if (Spot(new Vector3(106f, 0f, 44f), 1.5f, out Vector3 hive))
@@ -1501,7 +1495,7 @@ namespace Patchwork
             // Wild yarn horses, in ones and twos out in the open country. Hop on to ride!
             Color[] coats = { new Color(0.97f, 0.93f, 0.85f), new Color(0.72f, 0.45f, 0.3f), new Color(0.7f, 0.7f, 0.76f), new Color(1f, 0.75f, 0.82f), new Color(0.6f, 0.75f, 0.95f), new Color(0.3f, 0.26f, 0.3f) };
             Color[] manes = { new Color(1f, 0.6f, 0.7f), new Color(0.98f, 0.9f, 0.7f), new Color(0.4f, 0.4f, 0.5f), new Color(0.75f, 0.55f, 0.95f), new Color(1f, 0.85f, 0.4f), new Color(0.95f, 0.95f, 0.95f) };
-            Vector3[] herd = { new Vector3(100f, 0f, 38f), new Vector3(106f, 0f, 22f), new Vector3(104f, 0f, 84f), new Vector3(84f, 0f, -100f), new Vector3(-76f, 0f, -18f), new Vector3(-44f, 0f, 92f), new Vector3(-95f, 0f, 26f), new Vector3(54f, 0f, 128f) };
+            Vector3[] herd = { new Vector3(100f, 0f, 38f), new Vector3(106f, 0f, 22f), new Vector3(104f, 0f, 84f), new Vector3(84f, 0f, -100f), new Vector3(-76f, 0f, -18f), new Vector3(-44f, 0f, 92f), new Vector3(-99f, 0f, 24f), new Vector3(54f, 0f, 128f) };
             for (int i = 0; i < herd.Length; i++)
             {
                 if (!FindSpot(herd[i], 1.2f, out Vector3 hp)) continue;

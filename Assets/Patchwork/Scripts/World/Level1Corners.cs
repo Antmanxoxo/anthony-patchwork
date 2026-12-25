@@ -56,16 +56,16 @@ namespace Patchwork
             Color[] petal = { LevelKit.Palette.Rose, LevelKit.Palette.Butter, LevelKit.Palette.Sky, LevelKit.Palette.Lavender, new Color(1f, 0.6f, 0.35f), new Color(0.6f, 0.85f, 0.5f) };
             kit.Deco(PrimitiveType.Cylinder, c + Vector3.up * 0.014f, new Vector3(19f, 0.01f, 17f), PatchworkAssets.Grass(new Color(0.6f, 0.8f, 0.46f)));
             var placed = new System.Collections.Generic.List<Vector3>();
-            for (int i = 0; i < 26; i++)
+            for (int i = 0; i < 12; i++)
             {
                 // Pick a spot that keeps clear of the flowers already planted (so heads don't overlap).
                 Vector3 p = c;
-                for (int tries = 0; tries < 25; tries++)
+                for (int tries = 0; tries < 60; tries++)
                 {
                     float a = (float)rng.NextDouble() * Mathf.PI * 2f, r = 1.5f + (float)rng.NextDouble() * 8f;
                     p = c + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r * 0.85f);
-                    bool clear = true;
-                    foreach (var q in placed) if ((q - p).sqrMagnitude < 1.6f * 1.6f) { clear = false; break; }
+                    bool clear = p.z < c.z + 4.5f;   // (the north side is kept for the May Fair's helter-skelter)
+                    foreach (var q in placed) if ((q - p).sqrMagnitude < 3.1f * 3.1f) { clear = false; break; }
                     if (clear) break;
                 }
                 placed.Add(p);

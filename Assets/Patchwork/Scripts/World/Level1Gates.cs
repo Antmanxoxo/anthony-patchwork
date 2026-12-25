@@ -185,8 +185,10 @@ namespace Patchwork
             if (RoomFor(green + side * 17f - toRoad * 4f, 3.6f, out p, 2f, 2.5f))
             {
                 Haystack(kit, p, 1.6f);
-                // (Two crates to climb, stepped up against the stack on the side away from the green.)
-                for (int k = 0; k < 2; k++) TownKit.Crate(kit, p + side * (2.5f - k * 0.9f) + Vector3.up * (k * 0.9f), 0.9f, 15f * k);
+                // (Crates to climb, stepped up against the stack on the side away from the green.)
+                TownKit.Crate(kit, p + side * 3.2f, 0.9f, 8f);
+                TownKit.Crate(kit, p + side * 2.15f, 0.9f, 0f);
+                TownKit.Crate(kit, p + side * 2.15f + Vector3.up * 0.9f, 0.9f, 15f);
                 ribbons.Add(LostRibbon(kit, p + Vector3.up * 3.4f, ribbons.Count));
             }
             if (RoomFor(green - side * 17f - toRoad * 3f, 3.4f, out p, 2f, 2.5f))
@@ -273,8 +275,8 @@ namespace Patchwork
         {
             var bark = PatchworkAssets.Wood(new Color(0.5f, 0.36f, 0.26f));
             var planks = PatchworkAssets.Planks(new Color(0.66f, 0.5f, 0.34f));
-            kit.Deco(PrimitiveType.Cylinder, feet + Vector3.up * 2.6f, new Vector3(1f, 2.6f, 1f), bark);
-            kit.Block(feet + Vector3.up * 2.6f, new Vector3(0.9f, 5.2f, 0.9f), new Color(0.5f, 0.36f, 0.26f), "PearTrunk", bark).GetComponent<Renderer>().enabled = false;
+            kit.Deco(PrimitiveType.Cylinder, feet + Vector3.up * 3.5f, new Vector3(1f, 3.5f, 1f), bark);   // (right up into the leaves)
+            kit.Block(feet + Vector3.up * 3.5f, new Vector3(0.9f, 7f, 0.9f), new Color(0.5f, 0.36f, 0.26f), "PearTrunk", bark).GetComponent<Renderer>().enabled = false;
             for (int i = 0; i < 6; i++)
             {
                 float a = i * 70f;

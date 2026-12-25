@@ -42,6 +42,7 @@ namespace Patchwork
         // takes over.
         static Transform Ribbon(LevelKit kit, Transform parent, string name, Vector2[] path, float width, float y, Material mat, System.Func<Vector2, bool> skip = null)
         {
+            if (width >= 1.8f) laidRoads.Add(new LaidRoad { Path = path, Half = width * 0.5f });
             var verts = new List<Vector3>();
             var uvs = new List<Vector2>();
             var tris = new List<int>();
@@ -90,7 +91,7 @@ namespace Patchwork
             Vector2 bc = road[cross];
             Vector2 bdir = (road[cross + 1] - road[cross - 1]).normalized;
             const float span = 23f;
-            System.Func<Vector2, bool> onBridge = p => Vector2.Distance(p, bc) < span * 0.5f - 0.4f;
+            System.Func<Vector2, bool> onBridge = p => Vector2.Distance(p, bc) < span * 0.5f - 1.6f;   // (it tucks in under the foot of the bridge)
             Ribbon(kit, root, "RoadVerge", road, 6.6f, 0.025f, verge, onBridge);
             Ribbon(kit, root, "Road", road, 5f, 0.045f, earth, onBridge);
             StoneBridge(kit, root, new Vector3(bc.x, 0f, bc.y), Mathf.Atan2(bdir.x, bdir.y) * Mathf.Rad2Deg, span, 5.6f, 1.7f);

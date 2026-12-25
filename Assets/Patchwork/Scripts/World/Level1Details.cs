@@ -676,8 +676,6 @@ namespace Patchwork
                 }
                 if (i % 2 == 0) Barrel(kit, c + r * new Vector3(-3.8f, 0f, h.w * 0.5f + 0.7f), i * 40f);
             }
-            // A penny-farthing leaning by the bakery.
-            TownKit.ToyCart(kit, new Vector3(-16.6f, 0.06f, 22.4f), 90f);
             // Puddles on the cobbles.
             var puddle = PatchworkAssets.Water(new Color(0.55f, 0.7f, 0.88f));
             kit.Deco(PrimitiveType.Cylinder, new Vector3(-2.5f, 0.065f, -28f), new Vector3(1.6f, 0.005f, 1.1f), puddle);
