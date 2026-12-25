@@ -4,6 +4,30 @@ A dated record of every change to Patchwork, newest first. Each day lists the ch
 
 ## December 25, 2026
 
+### More to play with
+
+- Landings have weight: a hop is a pat, a drop off a tower is a thump. Turning at a run skids. Jumping
+  off the ox-cart or the train keeps its speed.
+- Hitting things that aren't the Fray does something: balls fly, pots and signs get knocked about (many
+  drop a coin the first time), plants grow tall when Water splashes them, and townsfolk have something
+  to say. Museum palms and lamps wobble too.
+- Five rope rides down from the Lookout Oak, the Old Watchtower, Spindle Hill, the Old Abbey and the
+  Keep's scaffold.
+- The Blanket Toss outside the Toybox Gate: press Jump as you land to go higher, up to the bell.
+- Ninepins by the Lists: three racks, two balls each.
+- Fixed: Yarn grumbled about anchors, and Wind gusted away, when you pressed Ability at a door or a horse.
+
+### Tidier town, less reading in the museum
+
+- Toybox Town: roads are clear of stones and flowers, trees no longer grow into roofs, towers or the
+  painted hills, and Whirligig Hill has room between its pinwheels. Reeds no longer come up through the
+  Weft Bridge.
+- The Pod's crater matches the ground it landed in, and its skid trench doesn't shimmer.
+- Museum: almost half the reading is gone. People say a line or two, plaques are one sentence, quest
+  notes are one line. Narrated lines are unchanged.
+- Stella now tells you where the star dial answers are. That line was being cut off.
+- Palms are off the walls, and the founder's bust and the life ring have moved out of the way.
+
 ### Riding, and a faster joust
 
 - Patch was stood inside the horse up to his middle. Now he sits on the blanket with his legs astride

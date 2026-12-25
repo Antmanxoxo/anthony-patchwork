@@ -1119,6 +1119,18 @@ Stuff I need to remember about how Patchwork is put together.
 - Riding: `YarnHorse.BackHeight` is the top of the blanket, `PatchModel.SeatHeight` how far his feet hang
   below it, and `PatchModel.SitPose` the pose. `YarnHorse.Carry` keeps him moving with the horse.
 
+- `Level1Toys.cs` (`Toys`, after `CornerCountry`) places the rope rides, blanket toss and ninepins. `RopeWay`
+  only strings a rope where `ClearRun` finds nothing in the way; the log says how many it managed (5).
+- `RopeRide.Move`, `BlanketToss.Next` and `SkittleAlley.Step` hold the sums. Blanket timing is `Beat`, `Spot`
+  and `Near`; heights are in `Heights`. Ninepins doesn't use Unity physics.
+- `Knocks.cs` passes strikes, gusts and heavy landings to toys, bushes and `ToyNpc.All`.
+- `Level1Tidy.cs` (`FinalTidy`) runs after the second `Declutter.Run`. It only moves or hides things: small
+  things on roads, flowers inside houses, trees reaching into roofs, towers or the box walls.
+- `LandedPod.Build` takes the material of the ground it landed in, for the crater's bank and clods.
+- The helter-skelter only just fits on Whirligig Hill. Look for "No room for the helter-skelter" in the log
+  after changing anything near there.
+- Museum speech stops at 3 lines of 170 characters, so put what the player needs first.
+
 ## The map (MapScreen.cs)
 - Painted once from an overhead camera. Outdoor levels get the felt look (`Stylize`);
   levels with `MapCameraHeight` under 20 (indoors) get `Lamplit`, which levels out the dark
