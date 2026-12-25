@@ -261,10 +261,16 @@ namespace Patchwork
 
         protected override void OnPlayerEnter(PatchworkPlayer player)
         {
-            if (Body == null || cooldown > 0f) return;
+            if (Body != null) Knock(player.transform.position);
+        }
+
+        // Set it wobbling, away from whatever bumped (or hit) it.
+        public void Knock(Vector3 from)
+        {
+            if (Body == null || cooldown > 0f || baseScale == Vector3.zero) return;
             amount = 1f;
             cooldown = 0.35f;
-            away = Body.position - player.transform.position;
+            away = Body.position - from;
             away.y = 0f;
             away = away.sqrMagnitude > 0.001f ? away.normalized : Vector3.forward;
             Sfx.PlayPitched(Sound, Volume, Random.Range(0.9f, 1.15f));

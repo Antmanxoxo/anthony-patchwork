@@ -114,9 +114,48 @@ namespace Patchwork
             Visuals.PunchScale(new Vector3(0.92f, 1.08f, 1.1f));
         }
 
+        // Turned on his heel at a run: a scuff, a spray of whatever he's made of, and he squashes
+        // into it. (He turns exactly as quickly as before; it just feels like he's got weight.)
+        void Skid()
+        {
+            Vector3 v = Motor.Velocity;
+            v.y = 0f;
+            Vector3 ahead = v.sqrMagnitude > 0.01f ? v.normalized : -transform.forward;
+            bool water = Forms.Current == FormType.Water;
+            FxBurst.Spawn(water ? FxBurst.Kind.Splash : FxBurst.Kind.Puff, transform.position + Vector3.up * 0.12f + ahead * 0.3f,
+                water ? new Color(0.75f, 0.9f, 1f) : new Color(0.93f, 0.88f, 0.8f), ahead + Vector3.up * 0.4f);
+            Sfx.PlayPitched(water ? SfxId.StepSquelch : SfxId.Rustle, 0.3f, 1.15f + Random.value * 0.15f);
+            Visuals.PunchScale(new Vector3(1.14f, 0.86f, 1.14f));
+            Haptics.Pulse(0.12f, 0.1f, 0.05f);
+        }
+
+        // Coming down. A hop is a pat; a drop off a tower is a thump that squashes him flat,
+        // dips the camera, throws up dust and makes everything (and everybody) nearby jump.
+        void TouchDown()
+        {
+            float k = Mathf.InverseLerp(6f, 24f, Motor.LandImpact);
+            float wide = Mathf.Lerp(1.14f, 1.48f, k);
+            Visuals.PunchScale(new Vector3(wide, Mathf.Lerp(0.86f, 0.52f, k), wide));
+            Sfx.PlayPitched(SfxId.Land, Mathf.Lerp(0.28f, 0.62f, k), Mathf.Lerp(1.1f, 0.8f, k) + Random.value * 0.06f);
+            Haptics.Pulse(Mathf.Lerp(0.16f, 0.6f, k), k > 0.6f ? 0.25f : 0f, Mathf.Lerp(0.06f, 0.14f, k));
+            if (k < 0.5f) return;
+            if (Game != null && Game.CameraRig != null) Game.CameraRig.Dip(Mathf.Lerp(0.08f, 0.3f, (k - 0.5f) * 2f));
+            Sfx.PlayPitched(SfxId.PlatformThunk, Mathf.Lerp(0.15f, 0.4f, k), 0.9f);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 d = Quaternion.Euler(0f, 45f + i * 90f, 0f) * transform.forward;
+                FxBurst.Spawn(FxBurst.Kind.Puff, transform.position + d * 0.4f + Vector3.up * 0.1f, new Color(0.95f, 0.9f, 0.82f), d);
+            }
+            Knocks.Thump(transform.position, k);
+        }
+
+        // Jumping off something that's moving (the ox-cart, the train) keeps its speed, so he
+        // comes down where he'd expect to instead of it driving out from under him.
+        Vector3 rideSpeed;
+
         public void Tick(PlayerInputFrame input, float dt)
         {
-            RideCarrier();
+            RideCarrier(dt);
             Forms.Tick(dt);
             Forms.Ability.PreMove(input, dt);
             PlayerVolume.UpdateAll(this, dt);
@@ -130,21 +169,19 @@ namespace Patchwork
             Motor.Step(input.MoveWorld, input.JumpPressed, input.JumpHeld, dt);
             Forms.Ability.PostMove(dt);
             if (Motor.JustSprinted) SprintKick();
+            if (Motor.JustTurned) Skid();
+            if (Game != null && Game.CameraRig != null) Game.CameraRig.Sprint = Motor.Sprint;
 
             if (Motor.JustJumped)
             {
+                if (rideSpeed.sqrMagnitude > 0.25f) Motor.AirCarry = Vector3.ClampMagnitude(rideSpeed, 6f);
                 Visuals.PunchScale(new Vector3(0.8f, 1.25f, 0.8f));
-                Sfx.Play(SfxId.Jump, 0.35f);
+                Sfx.PlayPitched(SfxId.Jump, 0.35f, 0.95f + Random.value * 0.12f);
                 // A little "hup" on about every other jump, so it never gets tiring.
                 if (Random.value < 0.45f) Sfx.Voice(SfxId.VoiceHup, Forms.Current, 0.28f);
                 Haptics.Pulse(0f, 0.1f, 0.05f);
             }
-            if (Motor.JustLanded)
-            {
-                Visuals.PunchScale(new Vector3(1.25f, 0.75f, 1.25f));
-                Sfx.Play(SfxId.Land, 0.4f);
-                Haptics.Pulse(0.28f, 0f, 0.08f);
-            }
+            if (Motor.JustLanded) TouchDown();
 
             Footsteps(dt);
             trail.Tick(dt);
@@ -152,14 +189,16 @@ namespace Patchwork
         }
 
         // Standing on something that moves (the toy train, a see-saw): move along with it.
-        void RideCarrier()
+        void RideCarrier(float dt)
         {
+            rideSpeed = Vector3.zero;
             if (!Motor.Grounded || Motor.ExternalControl || Motor.GroundCollider == null) return;
             var c = Motor.GroundCollider.GetComponentInParent<Carrier>();
             if (c == null || !c.HasDelta) return;
             Vector3 p = transform.position;
             Vector3 moved = c.CarryPoint(p) - p;
             if (moved.sqrMagnitude > 0f) Motor.Controller.Move(moved);
+            if (dt > 0.001f) rideSpeed = new Vector3(moved.x, 0f, moved.z) / dt;
             if (Mathf.Abs(c.DeltaYaw) > 0.0001f) transform.rotation = Quaternion.Euler(0f, c.DeltaYaw, 0f) * transform.rotation;
         }
 

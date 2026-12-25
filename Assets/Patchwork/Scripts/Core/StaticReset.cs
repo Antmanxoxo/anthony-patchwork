@@ -24,6 +24,7 @@ namespace Patchwork
             GlobeDetail.ResetStatics();
             ToyNpc.Focus = null;
             ToyNpc.Barking.Clear();
+            ToyNpc.All.Clear();
             FrayBodies.ResetStatics();
             GreyStain.ResetStatics();
             PatchworkHUD.ResetStatics();

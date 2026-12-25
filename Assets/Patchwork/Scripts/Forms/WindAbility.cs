@@ -88,6 +88,7 @@ namespace Patchwork
                     BlowToys(dir);
                     Monsters.Gust(Player, Motor.Center, dir);
                     FormChore.Gusted(Motor.Center, dir);
+                    Knocks.Gust(Motor.Center, dir);
                 }
                 else if (failToastTimer <= 0f)
                 {

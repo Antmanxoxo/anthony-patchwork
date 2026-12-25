@@ -24,6 +24,12 @@ namespace Patchwork
         public bool Sliding { get; private set; }
         public bool JustLanded { get; private set; }
         public bool JustJumped { get; private set; }
+        // How fast he was falling when he last landed (a plain jump is about 12 m/s), so a hop
+        // off a kerb and a drop off a tower can look, sound and feel different.
+        public float LandImpact { get; private set; }
+        // Running flat out one way and pushed the other: he digs his heels in this frame.
+        public bool JustTurned { get; private set; }
+        float turnCooldown;
 
         // When true another system (the yarn tether) moves the controller this frame.
         public bool ExternalControl;
@@ -184,6 +190,8 @@ namespace Patchwork
         {
             JustLanded = false;
             JustJumped = false;
+            JustTurned = false;
+            turnCooldown -= dt;
 
             if (ExternalControl || Params == null)
             {
@@ -204,6 +212,12 @@ namespace Patchwork
                 if (Sprinting && Grounded) run *= SprintBoost;
                 Vector3 target = moveWorld * Params.MoveSpeed * run * (1f + SpeedBoost) + (Grounded ? Vector3.zero : AirCarry);
                 float accel = Grounded || Swimming ? Params.GroundAcceleration * (1f + SpeedBoost) * (run > 1f ? 1.15f : 1f) : Params.AirAcceleration * (run > 1f ? 1.3f : 1f);
+                if (Grounded && !Swimming && turnCooldown <= 0f && moveWorld.sqrMagnitude > 0.25f
+                    && horizontal.sqrMagnitude > 5.2f * 5.2f && Vector3.Dot(horizontal.normalized, moveWorld.normalized) < -0.35f)
+                {
+                    JustTurned = true;
+                    turnCooldown = 0.35f;
+                }
                 horizontal = Vector3.MoveTowards(horizontal, target, accel * dt);
             }
 
@@ -282,8 +296,8 @@ namespace Patchwork
 
             if (Grounded)
             {
+                if (!wasGrounded && airTime > 0.15f) { JustLanded = true; LandImpact = Mathf.Max(0f, -Velocity.y); }
                 if (Velocity.y < 0f) Velocity = new Vector3(Velocity.x, GroundStick, Velocity.z);
-                if (!wasGrounded && airTime > 0.15f) JustLanded = true;
                 allowJumpCut = false;
                 launched = false;
                 AirCarry = Vector3.zero;

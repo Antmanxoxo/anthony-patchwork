@@ -48,6 +48,55 @@ namespace Patchwork
         float hopY, hopVel, noticeCooldown, copyDelay;
         bool wasNear;
 
+        // Everybody out and about just now (Knocks looks for who's been bopped).
+        public static readonly List<ToyNpc> All = new List<ToyNpc>();
+        void OnEnable() { All.Add(this); }
+        // Being bopped: the wobble left in them, a spin for a gust, and how long till the next.
+        float reel, twirl, knockCooldown;
+
+        // Patch has just walloped them. They're toys, so it doesn't hurt: they leap, reel about,
+        // and have something to say. False if they're busy (talking, or still reeling).
+        public bool Knocked(Vector3 from, FormType form)
+        {
+            if (Talking || knockCooldown > 0f) return false;
+            knockCooldown = 1.1f;
+            reel = 1f;
+            hopVel = 5f;
+            hopY = Mathf.Max(hopY, 0.01f);
+            Vector3 at = transform.position + Vector3.up * height * 0.6f;
+            string[] says;
+            if (form == FormType.Water)
+            {
+                says = Soaked;
+                FxBurst.Spawn(FxBurst.Kind.Drips, transform.position + Vector3.up * height * 0.4f, new Color(0.75f, 0.9f, 1f));
+            }
+            else if (form == FormType.Wind)
+            {
+                says = Blown;
+                twirl = 1f;
+                FxBurst.Spawn(FxBurst.Kind.Puff, at, Color.white, transform.position - from);
+            }
+            else
+            {
+                says = Bopped;
+                FxBurst.Spawn(FxBurst.Kind.Pompoms, at, new Color(1f, 0.85f, 0.5f));
+            }
+            Sfx.PlayNear(SfxId.Boing, at, 0.3f, 14f);
+            Blip();
+            if (BarkTime > 0f || Random.value < 0.35f) Emote.Show(HeadPosition + Vector3.up * 0.4f, Emote.Kind.Surprise);
+            else
+            {
+                BarkText = says[Random.Range(0, says.Length)];
+                BarkTime = 1.8f;
+                if (!Barking.Contains(this)) Barking.Add(this);
+            }
+            return true;
+        }
+
+        static readonly string[] Bopped = { "Oof!", "Oi!", "Mind my stuffing!", "That tickles!", "Steady on!" };
+        static readonly string[] Soaked = { "I'm soaked!", "Brrr!", "It's bath day already?", "Splish yourself!" };
+        static readonly string[] Blown = { "Wheee!", "My hat!", "Ooh, breezy!", "Hold on to something!" };
+
         public override string DisplayNameText { get { return Name; } }
         public override Color NameColor { get { return Tag; } }
         public override Vector3 HeadPosition { get { return transform.position + Vector3.up * (height + 0.2f); } }
@@ -599,6 +648,9 @@ namespace Patchwork
             t += dt;
             greetCooldown -= dt;
             talkPulse = Mathf.MoveTowards(talkPulse, 0f, dt * 6f);
+            knockCooldown -= dt;
+            reel = Mathf.MoveTowards(reel, 0f, dt * 1.1f);
+            twirl = Mathf.MoveTowards(twirl, 0f, dt * 1.6f);
 
             float want = baseYaw;
             var game = PatchworkGame.Instance;
@@ -678,7 +730,9 @@ namespace Patchwork
                 sway = Mathf.Sin(t * 0.9f) * 2.5f;
             }
             body.localPosition = new Vector3(0f, bob + hopY, 0f);
-            body.localRotation = Quaternion.Euler(-talkPulse * 4f, 0f, sway);
+            // (Bopped: rocking on their heels, round and round if it was a gust.)
+            if (reel > 0f) sway += Mathf.Sin(reel * 26f) * reel * 16f;
+            body.localRotation = Quaternion.Euler(-talkPulse * 4f + reel * reel * -14f, twirl * twirl * 720f, sway);
             if (head != null) head.localRotation = Quaternion.Euler(Playing ? Mathf.Sin(beat * Mathf.PI) * 6f : 0f, Mathf.Sin(t * 0.7f) * 10f + lookAway, 0f);
             if (arm != null && Playing) arm.localRotation = Quaternion.Euler(Mathf.Sin(beat * Mathf.PI * 2f) * 25f, 0f, 20f);
             if (instrumentRoot != null && Playing && instrument == Instrument.Trumpet)
@@ -747,6 +801,7 @@ namespace Patchwork
         {
             BarkTime = 0f;
             Barking.Remove(this);
+            All.Remove(this);
         }
 
         public override string[] NextLines()

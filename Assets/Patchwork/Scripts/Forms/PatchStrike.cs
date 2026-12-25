@@ -285,6 +285,8 @@ namespace Patchwork
             }
             // The world's own chores (fires to put out, sails to puff round...) hear about every strike.
             FormChore.Struck(moveForm, Move, c, aim);
+            // ...and so does everything else that isn't nailed down.
+            Knock(Move);
             if (wet) FxBurst.Spawn(FxBurst.Kind.Sparkle, c + aim, pale);
             if (hits > 0)
             {
@@ -332,6 +334,10 @@ namespace Patchwork
             Sfx.PlayPitched(SfxId.Whoosh, 0.6f, 1.3f);
             Sfx.Voice(SfxId.VoiceYay, moveForm, 0.4f);
             Shake(0.3f);
+            // The spin counts as his biggest hit for the world's chores and toys too.
+            aim = player.transform.forward;
+            FormChore.Struck(moveForm, 2, c, aim);
+            Knock(2);
             if (hits > 0)
             {
                 Connected(hits);
@@ -340,6 +346,14 @@ namespace Patchwork
             }
             rest = 0.3f;
             next = 0;
+        }
+
+        // Balls, bushes, townsfolk: a small stop so it feels like it connected.
+        void Knock(int move)
+        {
+            if (!Knocks.Strike(moveForm, move, player.Motor.Center, aim)) return;
+            if (player.Game != null) player.Game.HitStop(move == 2 ? 0.045f : 0.025f);
+            Haptics.Pulse(0.25f, 0.15f, 0.06f);
         }
 
         void Shake(float amount)

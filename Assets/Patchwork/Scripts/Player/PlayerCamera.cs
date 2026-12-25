@@ -11,6 +11,8 @@ namespace Patchwork
     // - looks a little ahead of where you're running
     // - backs out while swinging (and leans toward the anchor) or gliding, so you can see more
     // - after a few seconds without touching the camera, slowly swings round behind you
+    // - dips a touch when he lands hard, eases back as he sprints, and tips down in a long fall
+    //   so you can see where he's coming down
     // - camera zones in the level can add distance or tilt for a section
     // - it stays out of round things it can't see through (the landed Pod's egg): see AddBlocker
     // - when a level starts, it rises until it has a clear view of Patch over anything behind
@@ -42,6 +44,10 @@ namespace Patchwork
         [System.NonSerialized] public bool Swinging;
         [System.NonSerialized] public Vector3 SwingAnchor;
         [System.NonSerialized] public bool Gliding;
+        // Hanging from a rope ride: follows him down and comes round to look along the rope.
+        [System.NonSerialized] public bool RopeRiding;
+        // 0..1, how far into a full sprint he is.
+        [System.NonSerialized] public float Sprint;
         // Dance easter egg: a slow, low orbit around Patch like a little cutscene.
         [System.NonSerialized] public bool Cutscene;
         public float CutsceneBlend { get; private set; }
@@ -142,6 +148,7 @@ namespace Patchwork
                 }
             }
             lookAhead = Vector3.zero;
+            dip = dipVel = 0f;
             idleLookTime = 0f;
             currentDistance = Distance;
             Apply(1f);
@@ -176,20 +183,20 @@ namespace Patchwork
 
             // Slowly come round behind the player after a while without touching the camera.
             // Not while running toward the camera (that would spin it all the way round).
-            if (idleLookTime > RecenterDelay && speed > 2f && TargetGrounded && !Swinging && CutsceneBlend <= 0f)
+            if (idleLookTime > (RopeRiding ? 0.25f : RecenterDelay) && speed > 2f && (TargetGrounded || RopeRiding) && !Swinging && CutsceneBlend <= 0f)
             {
                 float moveYaw = Mathf.Atan2(flatVel.x, flatVel.z) * Mathf.Rad2Deg;
                 float diff = Mathf.DeltaAngle(yaw, moveYaw);
-                if (Mathf.Abs(diff) < 120f)
+                if (Mathf.Abs(diff) < 120f || RopeRiding)
                 {
-                    float rate = RecenterSpeed * Mathf.Clamp01(speed / 6.5f);
+                    float rate = RecenterSpeed * Mathf.Clamp01(speed / 6.5f) * (RopeRiding ? 2f : 1f);
                     yaw = Mathf.MoveTowardsAngle(yaw, moveYaw, rate * dt);
                 }
             }
 
             // Hold the height you jumped from unless you go well above or below it.
             float feetY = Target.position.y;
-            if (TargetGrounded || Swinging) heldGroundY = feetY;
+            if (TargetGrounded || Swinging || RopeRiding) heldGroundY = feetY;
             else heldGroundY = Mathf.Clamp(heldGroundY, feetY - HoldAbove, feetY + HoldBelow);
 
             // Look a little ahead of where you're running (never up or down).
@@ -208,11 +215,17 @@ namespace Patchwork
                                 Mathf.Lerp(focus.z, desiredFocus.z, fh));
 
             // Back out a bit for swings, glides and camera zones.
-            float wantExtraDist = (Swinging ? 1.5f : 0f) + (Gliding ? 1f : 0f) + (zone != null ? zone.ExtraDistance : 0f);
-            float wantExtraPitch = (Gliding ? 5f : 0f) + (zone != null ? zone.ExtraPitch : 0f);
+            // (And for a sprint; and in a long fall it tips down to show what's below.)
+            float falling = TargetGrounded || Swinging || Gliding || RopeRiding ? 0f : Mathf.InverseLerp(-13f, -24f, TargetVelocity.y);
+            float wantExtraDist = (Swinging ? 1.5f : 0f) + (Gliding || RopeRiding ? 1f : 0f) + Sprint * 0.7f + (zone != null ? zone.ExtraDistance : 0f);
+            float wantExtraPitch = (Gliding ? 5f : 0f) + falling * 9f + (zone != null ? zone.ExtraPitch : 0f);
             float fz = 1f - Mathf.Exp(-2.5f * dt);
             extraDistance = Mathf.Lerp(extraDistance, wantExtraDist, fz);
             extraPitch = Mathf.Lerp(extraPitch, wantExtraPitch, fz);
+            // The dip after a hard landing: a soft spring, down and back up once.
+            float sdt = Mathf.Min(dt, 0.033f);
+            dipVel += (-dip * 190f - dipVel * 19f) * sdt;
+            dip += dipVel * sdt;
             Apply(dt);
         }
 
@@ -235,7 +248,7 @@ namespace Patchwork
             if (wanted < currentDistance) currentDistance = wanted;
             else currentDistance = Mathf.Lerp(currentDistance, wanted, 1f - Mathf.Exp(-4f * dt));
 
-            Vector3 pos = focus + back * currentDistance;
+            Vector3 pos = focus + back * currentDistance + Vector3.up * dip;
             if (pos.y < MinY)
             {
                 pos.y = MinY;
@@ -285,6 +298,9 @@ namespace Patchwork
         static float Drift(float x, float y) { return (Mathf.PerlinNoise(x, y) - 0.5f) * 2f; }
         float kick;
         public void Kick(float amount) { kick = Mathf.Max(kick, amount); }
+        float dip, dipVel;
+        // Pushes the camera down by about this many metres for a moment (a hard landing).
+        public void Dip(float metres) { dipVel = Mathf.Min(dipVel, -metres * 42f); }
 
         // Jump straight to the showcase shot (no glide), e.g. when the game starts on the title screen.
         public void SnapShowcase()
